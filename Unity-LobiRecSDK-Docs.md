@@ -332,7 +332,7 @@ UnityのViewControllerを取得するために`Classes/UnityAppController.mm`に
   sourceApplication:(NSString *)sourceApplication
          annotation:(id)annotation
 {
-    if ([Nakamap handleOpenURL:url]) {
+    if ([NakamapRanking handleOpenURL:url]) {
         return YES;
     }
     return NO;

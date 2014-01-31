@@ -253,7 +253,7 @@ URLスキームによるイベントをハンドルするため、AppDelegateに
   sourceApplication:(NSString *)sourceApplication
          annotation:(id)annotation
 {
-    if ([Nakamap handleOpenURL:url]) {
+    if ([NakamapRanking handleOpenURL:url]) {
         return YES;
     }
     return NO;
