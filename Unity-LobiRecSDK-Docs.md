@@ -356,6 +356,7 @@ UnityのViewControllerを取得するために`Classes/UnityAppController.mm`に
 #include "iPhone_Profiler.h"
 
 // Lobi用にヘッダをインポートする
+#import "iPhone_View.h"
 #import "KLMVideoCapture.h"
 
 ...
