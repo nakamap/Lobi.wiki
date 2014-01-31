@@ -73,6 +73,22 @@ SDKが作成するアカウントはアプリ用のアカウントであり、Lo
 
 ## 2 インストール手順 - iOS 
 
+LobiRankingSDKは以下のファイル群で構成されています。
+
+1. libLobiRankingSDK.a  
+LobiRankingSDKのプログラムを含むライブラリ本体
+
+2. ヘッダーファイル  
+NakamapRanking.h  
+KLRRanking.h  
+KLRConfiguration.h  
+KLRAPI.h  
+KLRRankingViewController.h  
+KLMNavigationController.h  
+KLMPlayWebViewController.h  
+KLMPostVideoViewController.h  
+KLMVideoCapture.h  
+
 SDKを利用するにはクライアントIDを用意する必要があります。
 クライアントIDは開発者向けページ([http://developer.lobi.co](http://developer.lobi.co))から取得することができます。
 
@@ -85,17 +101,21 @@ Ranking アプリの登録
 
 ### 2.1 Xcodeプロジェクトへの追加
 
-`SDK/LobiRankingSDK` を Xcode プロジェクトに追加します。
+Xcode プロジェクトに追加します。
 
-また、ビルドターゲットの設定から Build Phases の Link Binary with Libraries に下記の framework を追加してください。
+libLobiRankingSDK.a / headerファイル をファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
+また、ビルドターゲットの設定からBuild PhasesのLink Binary with Librariesに下記のframeworkを追加してください。
 
-- StoreKit.framework
+- libsqlite3.0.dylib
+- OpenGLES.framework
+- QuartzCore.framework
+- CoreVideo.framework
+- CoreMedia.framework
+- AVFoundation.framework
 - Security.framework
-- libsqlite3.dylib
-
-追加後のプロジェクトは下図のようになります。
-
-<center><img src="images/ios/ranking_xcode_add_libs.png" /></center>
+- AudioToolbox.framework
+- MediaPlayer.framework
+- StoreKit.framework(optional)
 
 <a name="wiki-2.2"></a>
 
@@ -117,7 +137,7 @@ Lobi 本体アプリへのアカウントの接続やアプリ間連携のため
 アプリ起動時にLobiRankingSDKの設定を行います。
 
 ```objectivec
-#import "LobiRankingSDK/header/KLRConfiguration.h"
+#import "KLRConfiguration.h"
 ...
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
@@ -146,7 +166,7 @@ Lobi 本体との紐付け後の URL スキームによるイベントをハン�
 
 ```objectivec
 
-#import "LobiRankingSDK/header/NakamapRanking.h"
+#import "NakamapRanking.h"
 ...
 
 - (BOOL)application:(UIApplication *)application
@@ -171,7 +191,7 @@ Lobi 本体との紐付け後の URL スキームによるイベントをハン�
 
 ```objectivec
 
-#import "LobiRankingSDK/header/KLRAPI.h"
+#import "KLRAPI.h"
 ...
 
 [KLRAPI signupWithBaseName:@"<NAME>"
@@ -203,7 +223,7 @@ Lobi 本体との紐付け後の URL スキームによるイベントをハン�
 
 ```objectivec
 
-#import "LobiRankingSDK/header/KLRAPI.h"
+#import "KLRAPI.h"
 ...
 
 /* アカウントが作成済みかチェック */
@@ -242,7 +262,7 @@ else {
 
 ```objectivec
 
-#import "LobiRankingSDK/header/KLRAPI.h"
+#import "KLRAPI.h"
 ...
 
 /* アカウントが作成済みかチェック */
@@ -344,7 +364,7 @@ else {
 
 ```objectivec
 
-#import "LobiRankingSDK/header/KLRAPI.h"
+#import "KLRAPI.h"
 ...
 
 /* アカウントが作成済みかチェック */
@@ -439,7 +459,7 @@ else {
 
 ```objectivec
 
-#import "LobiRankingSDK/header/KLRRankingViewController.h"
+#import "KLRRankingViewController.h"
 ...
 
 KLRRankingViewController *next = [[KLRRankingViewController alloc] init];
@@ -486,7 +506,7 @@ else{
 
 ```objectivec
 
-#import "LobiRankingSDK/header/KLRRankingViewController.h"
+#import "KLRRankingViewController.h"
 ...
 
 KLRRankingViewController *next = [[KLRRankingViewController alloc] init];
