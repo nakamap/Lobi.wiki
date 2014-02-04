@@ -40,7 +40,7 @@ LobiRecSDKを利用することによりプレイ中のゲーム画面の録画�
 LobiRecSDKは動画一覧画面 - `KLMPlayWebViewController`と、  
 プレイ動画シェア画面 - `KLMPostVideoViewController`を提供します。
 
-<center>動画一覧画面 [KLMPlayWebViewController]</center>
+動画一覧画面 [KLMPlayWebViewController]  
 
 <center>
   <table cellspacing="10" border="0">
@@ -68,8 +68,7 @@ LobiRecSDKは動画一覧画面 - `KLMPlayWebViewController`と、
 - 動画の通報
 - 動画のシェア（Lobi/Line/Twitter/Facebook）
 
-<center>プレイ動画シェア画面 [KLMPostVideoViewController]</center>  
-
+プレイ動画シェア画面 [KLMPostVideoViewController]  
 <center><img src="images/rec/KLMPostVideoViewController.png" /></center>
 
 `KLMPostVideoViewController`は、ユーザによってプレイされたプレイ動画のプレビュー、投稿をすることができます。投稿には利用規約の同意が必要になります。  
@@ -348,7 +347,7 @@ withNumberOfSamples:(unsigned int)requestedSamples
 
 <a name="wiki-3.1.2"></a>
 
-#### 3.1.2 録画を実行するためのコード(`CCGLView`クラス)
+#### 3.1.2 録画を実行するためのコード(`CCGLView`クラス(Cocos2d-xの場合`EAGLView`クラス))
 
 - `KLMVideoCapture.h`をインポートします。
 
@@ -361,7 +360,7 @@ withNumberOfSamples:(unsigned int)requestedSamples
 <center><img src="images/rec/XCode-cocos2d_03.png" /></center>
 
 
-- レンダラが持つ `EAGLContext *context` と `CCGLView` インスタンスを  
+- レンダラが持つ `EAGLContext *context` と `CCGLView` インスタンス（Cocos2d-xの場合`EAGLView`）を  
 `- (void)setCurrentContext:(EAGLContext*)context withGLView:(UIView*)glView`  
 に渡します。
 
