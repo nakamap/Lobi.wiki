@@ -11,7 +11,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.6 Xcodeプロジェクトへの追加](#2.6)<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.7 Info.plistの設定](#2.7)<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.8 ソースコードの修正](#2.8)<br />
-
+[3 ゲーム録画におけるガイドライン](#3)<br />
 
 ----
 
@@ -474,4 +474,8 @@ void SetupUnityDefaultFBO(UnityRenderingSurface* surface)
 
 ```
 
+<a name="wiki-3"></a>
 
+## 3 ゲーム録画におけるガイドライン
+
+[https://github.com/kayac/Lobi/wiki/developmentGuideline](https://github.com/kayac/Lobi/wiki/developmentGuideline)
