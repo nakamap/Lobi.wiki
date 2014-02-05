@@ -18,7 +18,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.4 プレイ動画シェア画面 / 動画一覧画面 (Cocos2d)](#3.1.4)<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.5 ゲームプログラムの中での録画開始/終了 (Cocos2d-x)](#3.1.5)<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.6 プレイ動画シェア画面 / 動画一覧画面 (Cocos2d-x)](#3.1.6)<br />
-
+[4 ゲーム録画におけるガイドライン](#4)<br />
 
 ----
 
@@ -705,3 +705,9 @@ void HelloWorld::openWebViewCallback(CCObject* pSender)
 }
 
 ```
+
+<a name="wiki-4"></a>
+
+## 4 ゲーム録画におけるガイドライン
+[https://github.com/kayac/Lobi/wiki/developmentGuideline](https://github.com/kayac/Lobi/wiki/developmentGuideline)  
+
