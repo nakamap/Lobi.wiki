@@ -10,7 +10,7 @@
 ## 1 ゲーム録画におけるガイドライン
 
 アプリ制作のガイドラインとして以下に留意して実装をしてください。  
-[https://developer.apple.com/appstore/resources/approval/guidelines.html#privacy](https://developer.apple.com/appstore/resources/approval/guidelines.html#privacy)  
+[https://developer.apple.com/appstore/resources/approval/guidelines.html](https://developer.apple.com/appstore/resources/approval/guidelines.html)  
 
 抜粋    
 17.1 プライバシー(Privacy)  
