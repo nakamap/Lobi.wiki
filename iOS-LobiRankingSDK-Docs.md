@@ -75,7 +75,7 @@ SDKが作成するアカウントはアプリ用のアカウントであり、Lo
 
 LobiRankingSDKは以下のファイル群で構成されています。
 
-1. libLobiRankingSDK.a  
+1. libLobiRecSDK.a  
 LobiRankingSDKのプログラムを含むライブラリ本体
 
 2. ヘッダーファイル  
@@ -103,7 +103,7 @@ Ranking アプリの登録
 
 Xcode プロジェクトに追加します。
 
-libLobiRankingSDK.a / headerファイル をファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
+libLobiRecSDK.a / headerファイル をファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
 また、ビルドターゲットの設定からBuild PhasesのLink Binary with Librariesに下記のframeworkを追加してください。
 
 - libsqlite3.0.dylib

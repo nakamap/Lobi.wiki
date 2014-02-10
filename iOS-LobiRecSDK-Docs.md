@@ -120,7 +120,7 @@ LobiRecSDKは初回起動時にユニークなIDを発行し、これを元にLo
 
 LobiRecSDKは以下のファイル群で構成されています。
 
-1. libLobiRankingSDK.a  
+1. libLobiRecSDK.a  
 LobiRecSDKのプログラムを含むライブラリ本体
 
 2. ヘッダーファイル  
@@ -134,7 +134,7 @@ KLMPlayWebViewController.h
 KLMPostVideoViewController.h  
 KLMVideoCapture.h  
 
-3. LobiRanking.bundle  
+3. LobiRec.bundle  
 LobiRecSDKの画像ファイルやローカライズファイル含む、素材をまとめたファイル
 
 SDKを利用するには、これらの他にクライアントIDを用意する必要があります。  
@@ -145,7 +145,7 @@ SDKを利用するには、これらの他にクライアントIDを用意する
 
 ### 2.1 Xcodeプロジェクトへの追加
 
-libLobiRankingSDK.a / headerファイル / LobiRanking.bundle をファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
+libLobiRecSDK.a / headerファイル / LobiRec.bundle をファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
 また、ビルドターゲットの設定からBuild PhasesのLink Binary with Librariesに下記のframeworkを追加してください。
 
 - libsqlite3.0.dylib

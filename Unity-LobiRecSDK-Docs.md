@@ -133,7 +133,7 @@ LobiRecSDKとUnityプログラムとの連携を行うためのファイルが�
     * Scene/sample.unity  
     サンプルプロジェクトのシーンファイルです。
 
-- libLobiRankingSDK.a  
+- libLobiRecSDK.a  
 LobiRecSDKのプログラムを含むライブラリ本体
 
 - ヘッダーファイル  
@@ -147,7 +147,7 @@ KLMPlayWebViewController.h
 KLMPostVideoViewController.h  
 KLMVideoCapture.h  
 
-- LobiRanking.bundle  
+- LobiRec.bundle  
 LobiRecSDKの画像ファイルやローカライズファイル含む、素材をまとめたファイル
 
 SDKを利用するには、これらの他にクライアントIDを用意する必要があります。
@@ -251,7 +251,7 @@ public class Rec : object {
 
 ### 2.6 Xcodeプロジェクトへの追加
 
-libLobiRankingSDK.a / headerファイル / LobiRanking.bundle をファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
+libLobiRecSDK.a / headerファイル / LobiRec.bundle をファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
 また、ビルドターゲットの設定からBuild PhasesのLink Binary with Librariesに下記のframeworkを追加してください。
 
 - libsqlite3.0.dylib
