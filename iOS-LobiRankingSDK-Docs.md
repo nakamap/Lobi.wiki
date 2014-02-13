@@ -5,15 +5,16 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[1.2 ユーザーが体験するフローの典型例](#1.2)<br />
 [2 インストール手順 - iOS ](#2)<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.1 Xcodeプロジェクトへの追加](#2.1)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.2 Info.plistの設定](#2.2)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.2.1 SDKのセットアップ](#2.2.1)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.2.2 URLスキームへの対応](#2.2.2)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.2.3 アカウントの作成](#2.2.3)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.2.4 得点の送信](#2.2.4)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.2.5 ランキング詳細取得](#2.2.5)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.2.6 ランキング一覧の取得](#2.2.6)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.2.7 ランキング画面の表示](#2.2.7)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.2.8 AD ウォールの表示](#2.2.8)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.2 Other Linker Flags の修正(#2.2)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.3 Info.plistの設定](#2.3)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.4 SDKのセットアップ](#2.4)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.5 URLスキームへの対応](#2.5)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.6 アカウントの作成](#2.6)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.7 得点の送信](#2.7)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.8 ランキング詳細取得](#2.8)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.9 ランキング一覧の取得](#2.9)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.10 ランキング画面の表示](#2.10)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.11 AD ウォールの表示](#2.11)<br />
 
 
 ----
@@ -119,7 +120,13 @@ libLobiRecSDK.a / headerファイル をファイルシステムからドラッ�
 
 <a name="wiki-2.2"></a>
 
-### 2.2 Info.plistの設定
+### 2.2 Other Linker Flags の修正
+
+TARGETSのBuild SettingsのOther Linker Flags に`-ObjC`を追加してください。
+
+<a name="wiki-2.3"></a>
+
+### 2.3 Info.plistの設定
 
 Lobi 本体アプリへのアカウントの接続やアプリ間連携のため、URL スキームを設定します。
 
@@ -130,9 +137,9 @@ Lobi 本体アプリへのアカウントの接続やアプリ間連携のため
 
 <center><img src="images/ios/plist0.png" /></center>
 
-<a name="wiki-2.2.1"></a>
+<a name="wiki-2.4"></a>
 
-#### 2.2.1 SDKのセットアップ
+#### 2.4 SDKのセットアップ
 
 アプリ起動時にLobiRankingSDKの設定を行います。
 
@@ -158,9 +165,9 @@ LobiRankingSDKにサインアップする際のデフォルトのユーザー名
 アカウントの概念が存在しない場合には固定値を入れることも可能です。
 例えば、`accountBaseName`を"勇者"で固定とした場合、ユーザー名は"勇者1", "勇者2", "勇者3" ...となります。
 
-<a name="wiki-2.2.2"></a>
+<a name="wiki-2.5"></a>
 
-#### 2.2.2 URLスキームへの対応
+#### 2.5 URLスキームへの対応
 
 Lobi 本体との紐付け後の URL スキームによるイベントをハンドルするため、AppDelegateに以下のコードを記述してください。
 
@@ -183,9 +190,9 @@ Lobi 本体との紐付け後の URL スキームによるイベントをハン�
 
 ```
 
-<a name="wiki-2.2.3"></a>
+<a name="wiki-2.6"></a>
 
-#### 2.2.3 アカウントの作成
+#### 2.6 アカウントの作成
 
 アカウントを API を用いて作成する場合は以下のコードを使用してください。
 
@@ -215,9 +222,9 @@ Lobi 本体との紐付け後の URL スキームによるイベントをハン�
 > **NOTE**  
 > 既にアカウントが作成されている場合は新規アカウントが作成されません。
 
-<a name="wiki-2.2.4"></a>
+<a name="wiki-2.7"></a>
 
-#### 2.2.4 得点の送信
+#### 2.7 得点の送信
 
 得点を送信する際は以下のコードを記述してください。
 
@@ -254,9 +261,9 @@ else {
 - `SCORE`  
 整数形式で得点を送ります。詳しくは開発者向けページ([http://developer.lobi.co](http://developer.lobi.co))を確認してください。
 
-<a name="wiki-2.2.5"></a>
+<a name="wiki-2.8"></a>
 
-#### 2.2.5 ランキング詳細取得
+#### 2.8 ランキング詳細取得
 
 ランキング詳細を取得する場合は以下のコードを記述してください。
 
@@ -356,9 +363,9 @@ else {
 > `self_order`には自分のランキングデータが設定されます。もしユーザがランキングにスコアが投稿してない場合、`self_order`の値は空になります。
 
 
-<a name="wiki-2.2.6"></a>
+<a name="wiki-2.9"></a>
 
-#### 2.2.6 ランキング一覧の取得
+#### 2.9 ランキング一覧の取得
 
 指定したユーザのランキング一覧を取得する場合は以下のコードを記述してください。
 
@@ -448,9 +455,9 @@ else {
 > **NOTE**  
 > `order`には自分のランキングデータが設定されます。もしユーザがランキングにスコアが投稿してない場合、`order`の値は空になります。
 
-<a name="wiki-2.2.7"></a>
+<a name="wiki-2.10"></a>
 
-#### 2.2.7 ランキング画面の表示
+#### 2.10 ランキング画面の表示
 
 ランキング画面を表示させる場合は以下のコードを記述してください。
 
@@ -479,9 +486,9 @@ else{
 ...
 ```
 
-<a name="wiki-2.2.8"></a>
+<a name="wiki-2.11"></a>
 
-#### 2.2.8 AD ウォールの表示
+#### 2.11 AD ウォールの表示
 
 ランキング画面外から直接表示させる場合は以下のコードを記述してください。
 
