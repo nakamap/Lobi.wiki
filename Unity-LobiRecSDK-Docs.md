@@ -9,12 +9,12 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.4 動画一覧画面表示コードの挿入](#2.4)<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.5 Xcodeプロジェクトの出力](#2.5)<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.6 Xcodeプロジェクトへの追加](#2.6)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.7 Info.plistの設定](#2.7)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.8 ソースコードの修正](#2.8)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.7 Xcodeプロジェクトへの追加](#2.7)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.8 Info.plistの設定](#2.8)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.9 ソースコードの修正](#2.9)<br />
 [3 ゲーム録画におけるガイドライン](#3)<br />
 
 ----
-
 
 <a name="wiki-1"></a>
 
@@ -284,7 +284,13 @@ libLobiRecSDK.a / headerファイル / LobiRec.bundle をファイルシステ�
 
 <a name="wiki-2.7"></a>
 
-### 2.7 Info.plistの設定
+### 2.7 Other Linker Flags の修正
+
+TARGETSのBuild SettingsのOther Linker Flags に`-ObjC`を追加してください。
+
+<a name="wiki-2.8"></a>
+
+### 2.8 Info.plistの設定
 
 Lobi本体アプリへのアカウントの接続やアプリ間連携のため、URLスキームを設定します。
 
@@ -295,9 +301,9 @@ Lobi本体アプリへのアカウントの接続やアプリ間連携のため�
 
 <center><img src="images/rec/XCode-urlScheme.png" /></center>
 
-<a name="wiki-2.8"></a>
+<a name="wiki-2.9"></a>
 
-### 2.8 ソースコードの修正
+### 2.9 ソースコードの修正
 
 UnityのViewControllerを取得するために`Classes/UnityAppController.mm`に以下の修正を行ってください
 

@@ -6,10 +6,11 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[1.3 ユーザーが体験するフロー例](#1.3)<br />
 [2 インストール手順 - iOS ](#2)<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.1 Xcodeプロジェクトへの追加](#2.1)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.2 Info.plistの設定](#2.2)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.3 ソースコードの修正](#2.3)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.3.1 SDKのセットアップ](#2.3.1)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.3.2 URLスキームへの対応](#2.3.2)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.2 Other Linker Flags の修正](#2.2)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.3 Info.plistの設定](#2.3)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.4 ソースコードの修正](#2.4)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.4.1 SDKのセットアップ](#2.4.1)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.4.2 URLスキームへの対応](#2.4.2)<br />
 [3 録画コードの挿入](#3)<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1 Cocos2d / Cocos2d-x](#3.1)<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3.1.1 録画を実行するためのコードを挿入(`CCES2Renderer`クラス)](#3.1.1)<br />
@@ -180,7 +181,13 @@ libLobiRecSDK.a / headerファイル / LobiRec.bundle をファイルシステ�
 
 <a name="wiki-2.2"></a>
 
-### 2.2 Info.plistの設定
+### 2.2 Other Linker Flags の修正
+
+TARGETSのBuild SettingsのOther Linker Flags に`-ObjC`を追加してください。
+
+<a name="wiki-2.3"></a>
+
+### 2.3 Info.plistの設定
 
 Lobi本体アプリへのアカウントの接続やアプリ間連携のため、URLスキームを設定します。
 
@@ -192,9 +199,9 @@ Lobi本体アプリへのアカウントの接続やアプリ間連携のため�
 <center><img src="images/rec/XCode-urlScheme.png" /></center>
 
 
-<a name="wiki-2.3"></a>
+<a name="wiki-2.4"></a>
 
-### 2.3 ソースコードの修正
+### 2.4 ソースコードの修正
 
 LobiRecSDKの導入にあたって、Unity / Cocos2d / Cocos2d-xで導入方法に一部違いがあります。以下共通して修正する箇所を記述します。  
 LobiRecSDKを初期化するため、AppDelegateに対して以下のヘッダーファイルをインポートしてください。
@@ -206,9 +213,9 @@ LobiRecSDKを初期化するため、AppDelegateに対して以下のヘッダ�
 
 ```
 
-<a name="wiki-2.3.1"></a>
+<a name="wiki-2.4.1"></a>
 
-#### 2.3.1 SDKのセットアップ
+#### 2.4.1 SDKのセットアップ
 
 アプリ起動時にLobiRecSDKの設定を行います。  
 AppDelegateの`application:didFinishLaunchingWithOptions:`メソッドに以下のコードを挿入してください。
@@ -239,9 +246,9 @@ LobiRecSDKにサインアップする際のデフォルトのユーザー名と�
 - `KLMPlayWebViewController` / `KLMPostVideoViewController`を表示する
 
 
-<a name="wiki-2.3.2"></a>
+<a name="wiki-2.4.2"></a>
 
-#### 2.3.2 URLスキームへの対応
+#### 2.4.2 URLスキームへの対応
 
 URLスキームによるイベントをハンドルするため、AppDelegateに以下のようなコードを追加してください。
 
