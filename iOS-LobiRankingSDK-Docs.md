@@ -5,7 +5,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[1.2 ユーザーが体験するフローの典型例](#1.2)<br />
 [2 インストール手順 - iOS ](#2)<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.1 Xcodeプロジェクトへの追加](#2.1)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.2 Other Linker Flags の修正(#2.2)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.2 Other Linker Flags の修正](#2.2)<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.3 Info.plistの設定](#2.3)<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.4 SDKのセットアップ](#2.4)<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.5 URLスキームへの対応](#2.5)<br />
