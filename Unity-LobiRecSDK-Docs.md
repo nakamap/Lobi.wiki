@@ -213,7 +213,7 @@ public class Rec : object {
         LobiRec.OpenPostVideo("sample title",          // 動画タイトルを設定します。
                               "sample description",    // 動画詳細を設定します。
                               123,                     // ゲームで獲得した得点等を設定します。
-                              456                      // 得点に紐づくスコアIDを設定します。
+                              "456"                    // 得点に紐づくスコアIDを設定します。
                               );
     }
 }
