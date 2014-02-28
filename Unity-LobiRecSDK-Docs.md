@@ -4,14 +4,15 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[1.3 ユーザーが体験するフローの典型例](#1.3)<br />
 [2 インストール手順 - iOS Unity](#2)<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.1 Unityプロジェクトへの追加](#2.1)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.2 録画コードの挿入](#2.2)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.3 プレイ動画シェア画面表示コードの挿入](#2.3)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.4 動画一覧画面表示コードの挿入](#2.4)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.5 Xcodeプロジェクトの出力](#2.5)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.6 Xcodeプロジェクトへの追加](#2.6)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.2 AudioSettings.outputSampleRateの設定](#2.2)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.3 録画コードの挿入](#2.3)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.4 プレイ動画シェア画面表示コードの挿入](#2.4)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.5 動画一覧画面表示コードの挿入](#2.5)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.6 Xcodeプロジェクトの出力](#2.6)<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.7 Xcodeプロジェクトへの追加](#2.7)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.8 Info.plistの設定](#2.8)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.9 ソースコードの修正](#2.9)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.8 Other Linker Flags の修正](#2.8)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.9 Info.plistの設定](#2.9)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.10 ソースコードの修正](#2.10)<br />
 [3 ゲーム録画におけるガイドライン](#3)<br />
 
 ----
@@ -165,7 +166,24 @@ SDKを利用するには、これらの他にクライアントIDを用意する
 
 <a name="wiki-2.2"></a>
 
-### 2.2 録画コードの挿入
+### 2.2 AudioSettings.outputSampleRateの設定
+
+アプリの起動時に `AudioSettings.outputSampleRate = 44100` が行われるように以下のコードを記述してください。  
+
+```csharp
+
+public class Sample : MonoBehaviour {
+	// Use this for initialization
+	void Start () {
+		// Lobi REC SDK を使用する際は起動時に以下の設定を必ず行ってください。
+		AudioSettings.outputSampleRate = 44100;
+	}
+
+```
+
+<a name="wiki-2.3"></a>
+
+### 2.3 録画コードの挿入
 
 録画を開始及び停止したい箇所に以下のコードを記述してください。  
 
@@ -198,9 +216,9 @@ public class Rec : object {
 
 ```
 
-<a name="wiki-2.3"></a>
+<a name="wiki-2.4"></a>
 
-### 2.3 プレイ動画シェア画面表示コードの挿入
+### 2.4 プレイ動画シェア画面表示コードの挿入
 
 ```csharp
 
@@ -213,7 +231,7 @@ public class Rec : object {
         LobiRec.OpenPostVideo("sample title",          // 動画タイトルを設定します。
                               "sample description",    // 動画詳細を設定します。
                               123,                     // ゲームで獲得した得点等を設定します。
-                              456                      // 得点に紐づくスコアIDを設定します。
+                              "Category"               // 得点に紐づくカテゴリを設定します。
                               );
     }
 }
@@ -221,11 +239,11 @@ public class Rec : object {
 ```
 
 > **NOTE**  
-> スコアIDの詳細は開発者ページをご確認ください。
+> カテゴリの詳細は開発者ページをご確認ください。
 
-<a name="wiki-2.4"></a>
+<a name="wiki-2.5"></a>
 
-### 2.4 動画一覧画面表示コードの挿入
+### 2.5 動画一覧画面表示コードの挿入
 
 ```csharp
 
@@ -241,15 +259,15 @@ public class Rec : object {
 
 ```
 
-<a name="wiki-2.5"></a>
+<a name="wiki-2.6"></a>
 
-### 2.5 Xcodeプロジェクトの出力
+### 2.6 Xcodeプロジェクトの出力
 
 通常のUnityプロジェクトと同様にXcodeプロジェクトを出力してください。
 
-<a name="wiki-2.6"></a>
+<a name="wiki-2.7"></a>
 
-### 2.6 Xcodeプロジェクトへの追加
+### 2.7 Xcodeプロジェクトへの追加
 
 libLobiRecSDK.a / headerファイル / LobiRec.bundle をファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
 また、ビルドターゲットの設定からBuild PhasesのLink Binary with Librariesに下記のframeworkを追加してください。
@@ -282,15 +300,15 @@ libLobiRecSDK.a / headerファイル / LobiRec.bundle をファイルシステ�
   </table>
 </center>
 
-<a name="wiki-2.7"></a>
+<a name="wiki-2.8"></a>
 
-### 2.7 Other Linker Flags の修正
+### 2.8 Other Linker Flags の修正
 
 TARGETSのBuild SettingsのOther Linker Flags に`-ObjC`を追加してください。
 
-<a name="wiki-2.8"></a>
+<a name="wiki-2.9"></a>
 
-### 2.8 Info.plistの設定
+### 2.9 Info.plistの設定
 
 Lobi本体アプリへのアカウントの接続やアプリ間連携のため、URLスキームを設定します。
 
@@ -301,9 +319,9 @@ Lobi本体アプリへのアカウントの接続やアプリ間連携のため�
 
 <center><img src="images/rec/XCode-urlScheme.png" /></center>
 
-<a name="wiki-2.9"></a>
+<a name="wiki-2.10"></a>
 
-### 2.9 ソースコードの修正
+### 2.10 ソースコードの修正
 
 UnityのViewControllerを取得するために`Classes/UnityAppController.mm`に以下の修正を行ってください
 
@@ -325,6 +343,8 @@ UnityのViewControllerを取得するために`Classes/UnityAppController.mm`に
 {
     // UnityのViewControllerを取得する 
     KLR_set_root_view_controller_func(UnityGetGLViewController);
+    // UnityPause関数を取得する
+    KLR_set_unity_pause_func(UnityPause);
 
     // 初期化を行う
     KLRConfiguration *configuration = [KLRConfiguration currentConfiguration];
