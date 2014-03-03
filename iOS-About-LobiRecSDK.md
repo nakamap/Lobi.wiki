@@ -1,13 +1,14 @@
 - [Lobi Rec SDKでできる事](#1)  
 - [Lobi Rec SDK 機能一覧](#2)  
-- [ゲーム録画における留意事項](#3)  
+- [Lobi Rec SDKのスペック](#3)  
+- [ゲーム録画における留意事項](#4)  
 
 <a name="1"></a>
 
 # Lobi Rec SDKでできる事
 
-[![Lobi Rec SDKでできる事](http://img.youtube.com/vi/sii-JYsA-rk/0.jpg)](http://www.youtube.com/watch?v=sii-JYsA-rk)  
-[Lobi Rec SDKでできる事](http://www.youtube.com/watch?v=sii-JYsA-rk)  
+<a href="http://www.youtube.com/watch?v=sii-JYsA-rk" target="_blank"><img src="http://img.youtube.com/vi/sii-JYsA-rk/0.jpg"></a>  
+<a href="http://www.youtube.com/watch?v=sii-JYsA-rk" target="_blank">Lobi Rec SDKでできる事</a>
 
 ## ゲームの実況録画・SNSへシェア
 
@@ -75,18 +76,55 @@
 
 ### 5. リプレイ動画サイトの提供
 - シェアされたゲームリプレイ動画はリプレイ動画サイトに投稿され、ゲーム内で閲覧することができます。  
-<img src="./images/rec/list_screen.png">
-<img src="./images/rec/detail_screen.png">  
+<img src="./images/rec/game_to_list_screen.png">
+<img src="./images/rec/list_screen.png">  
+<img src="./images/rec/detail_screen.png">
+<img src="./images/rec/movie_screen.png">
 
-- ゲームリプレイ動画は[https://play.lobi.co/videos](https://play.lobi.co/videos)にて閲覧することができます。  
+- リプレイ動画サイトに投稿された動画にコメントをつけたり、SNSへシェアすることができます。  
+<img src="./images/rec/comment_on_list_screen.png">
+<img src="./images/rec/share_on_list_screen.png">
+
+
+- ゲームリプレイ動画はスマホのブラウザ、PCのブラウザより[https://play.lobi.co/videos](https://play.lobi.co/videos)にて閲覧することができます。  
 <img src="./images/rec/public_list_screen.png">  
 
 - リプレイ動画サイトではiTunes Store / Google Playへのリンクが表示されます。  
 <img src="./images/rec/store_screen.png">  
 <img src="./images/rec/pc_store_screen.png">  
 
-
 <a name="3"></a>
+
+## Lobi Rec SDKのスペック - iOS
+
+- 対応OS iOS 5.1以上（iPhone 4s以上 / iPad 3以上推奨）
+- 対応開発環境 unity / cocos2d v2.x以上 / cocos2d-x v2.x以上 / iOS GLKit
+- 録画時のCPU / メモリ使用量（参考値）
+	- CPU 8% - 18%増加
+	- メモリ使用量 1.7MB - 2.2MB増加
+- 動画の解像度
+	- iPhone5 640x1136を最大とした描画先のviewの大きさをそのまま取得し、320x568の動画をサーバに送信します。
+	- iPhone4s系 640x960を最大とした描画先のviewの大きさをそのまま取得し、320x480の動画をサーバに送信します。
+- エンコード
+	- h264リアルタイムエンコーディング
+- Lobi Rec SDK組み込みにおけるゲームipaバイナリサイズの増加参考値
+	- 1MB以下
+- Lobi Rec SDKにてサーバに送信する情報
+	- token : アプリとユーザを紐付けるID
+	- タイトル : 動画のタイトル
+	- 説明 : 動画の説明文
+	- スコア : ゲームのスコア
+	- スコアID : リプレイ動画サイトにて動画をカテゴリ化するID
+	- プレイ時間 : 動画の再生時間
+	- 動画サイズ : 動画のデータサイズ
+	- 実況有無フラグ : 実況ワイプの有無
+	- 音声有無フラグ : 実況音声の有無
+	― Facebook連携フラグ : Facebookへのシェア有無
+	― Twitter連携フラグ : Twitterへのシェア有無
+	― Youtube連携フラグ : Youtubeへのシェア有無
+	- 動画データ : 動画データ
+
+<a name="4"></a>
 
 ## ゲーム録画における留意事項
 
