@@ -125,7 +125,7 @@ Lobi本体アプリへのアカウントの接続やアプリ間連携のため�
 
 LobiRecSDKを初期化するため、AppDelegateに対して以下のヘッダーファイルをインポートしてください。  
 
-```
+```objectivec
 #import "KLRConfiguration.h"
 #import "NakamapRanking.h"
 ```  
@@ -135,7 +135,7 @@ LobiRecSDKを初期化するため、AppDelegateに対して以下のヘッダ�
 アプリ起動時に`KLRConfiguration`の設定を行います。  
 AppDelegateの`application:didFinishLaunchingWithOptions:`メソッドに以下のコードを挿入してください。  
 
-```
+```objectivec
 KLRConfiguration *configuration = [KLRConfiguration currentConfiguration];
 configuration.clientID = @"<クライアントID>";
 configuration.accountBaseName = @"<デフォルトのユーザー名>";
@@ -168,7 +168,7 @@ LobiRecSDKにサインアップする際のデフォルトのユーザー名と�
 
 URLスキームによるイベントをハンドルするため、AppDelegateに以下のコードを追加してください。
 
-```
+```objectivec
 - (BOOL)application:(UIApplication *)application
             openURL:(NSURL *)url
   sourceApplication:(NSString *)sourceApplication
@@ -213,7 +213,7 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 
 `KLMVideoCapture.h`をインポートします。  
 
-```
+```objectivec
 #import "KLMVideoCapture.h"
 ```  
 
@@ -230,7 +230,7 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 
 `CCES2Renderer`クラスの以下のメソッドに実装してください。
 
-```
+```objectivec
 - (id) initWithDepthFormat:(unsigned int)depthFormat 
 withPixelFormat:(unsigned int)pixelFormat 
 withSharegroup:(EAGLSharegroup*)sharegroup 
@@ -275,7 +275,7 @@ withNumberOfSamples:(unsigned int)requestedSamples
 
 `KLMVideoCapture.h`をインポートします。
 
-```
+```objectivec
 #import "KLMVideoCapture.h"
 ```  
 
@@ -292,7 +292,7 @@ withNumberOfSamples:(unsigned int)requestedSamples
 
 `CCGLView`クラスの以下のメソッドに実装してください。  
 
-```
+```objectivec
 -(BOOL) setupSurfaceWithSharegroup:(EAGLSharegroup*)sharegroup
 {
 // ... 中略    
@@ -329,7 +329,7 @@ withNumberOfSamples:(unsigned int)requestedSamples
 
 `CCGLView`クラスの以下のメソッドに実装してください。  
 
-```
+```objectivec
 - (void) swapBuffers
 {
     // IMPORTANT:
@@ -416,7 +416,7 @@ withNumberOfSamples:(unsigned int)requestedSamples
 
 CCMenuItemなどのアクションに録画開始処理を実装してください。  
 
-```
+```objectivec
     CCMenuItem *record = [CCMenuItemFont itemWithString:@"Record" block:^(id sender) {
 
         static int const offset   = 20;
@@ -464,7 +464,7 @@ CCMenuItemなどのアクションに録画開始処理を実装してくださ�
 
 CCMenuItemなどのアクションに録画終了処理を実装してください。  
 
-```
+```objectivec
     CCMenuItem *stop = [CCMenuItemFont itemWithString:@"Stop" block:^(id sender) {
         // 録画を終了します。
         [[KLMVideoCapture sharedInstance] stopCapturing];
@@ -479,7 +479,7 @@ CCMenuItemなどのアクションに録画終了処理を実装してくださ�
 
 ヘッダファイルのインポート  
 
-```
+```objectivec
 #import "KLMPostVideoViewController.h"
 #import "KLMNavigationController.h"
 ```  
@@ -494,7 +494,7 @@ CCMenuItemなどのアクションに録画終了処理を実装してくださ�
 
 CCMenuItemなどのアクションにシェア画面の表示を実装してください。  
 
-```
+```objectivec
     CCMenuItem *share = [CCMenuItemFont itemWithString:@"Share" block:^(id sender) {
         if ([[KLMVideoCapture sharedInstance] hasMovie])
         {
@@ -518,14 +518,14 @@ CCMenuItemなどのアクションにシェア画面の表示を実装してく�
 
 ヘッダファイルのインポート  
 
-```
+```objectivec
 #import "KLMPlayWebViewController.h"
 #import "KLMNavigationController.h"
 ```  
 
 CCMenuItemなどのアクションにリプレイ動画一覧表示処理を実装してください。  
 
-```
+```objectivec
     CCMenuItem *web = [CCMenuItemFont itemWithString:@"Web" block:^(id sender) {
         KLMPlayWebViewController *vc = [[[KLMPlayWebViewController alloc] init] autorelease];
         KLMNavigationController *nc = [[[KLMNavigationController alloc] initWithRootViewController:vc] autorelease];
@@ -548,7 +548,7 @@ Lobi Rec SDKでは以下のイベントで通知を行います。
 ゲーム録画ファイルの保存領域が100MB以下になった際に録画処理が停止され、userInfoにnilを格納して通知する通知名称です。  
 
 - `NSString *const KLMMovieCreatedNotification;`  
-ゲーム録画情報をサーバにPOSTした際に、userInfoに"url"をキーとしたhttp://play.lobi.coのプレビューURLを格納して通知する通知名称です。  
+ゲーム録画情報をサーバにPOSTした際に、userInfoに"url"をキーとした[http://play.lobi.co](http://play.lobi.co)のプレビューURLを格納して通知する通知名称です。  
 
 - `NSString *const KLMMovieCreatedErrorNotification;`  
 ゲーム録画情報をサーバにPOST中エラーが発生した際に、userInfoにnilを格納して通知する通知名称です。  
