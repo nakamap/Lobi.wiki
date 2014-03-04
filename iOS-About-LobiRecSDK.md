@@ -3,6 +3,8 @@
 - [Lobi Rec SDKのスペック](#3)  
 - [ゲーム録画における留意事項](#4)  
 
+＞次のドキュメントは[Lobi Rec SDK導入までのフロー](./iOS-Introduction-LobiRecSDK)です。  
+
 <a name="1"></a>
 
 # Lobi Rec SDKでできる事
@@ -147,3 +149,7 @@ LobiRecSDKでは、録画されたデータを"送信する前"に以下URL利�
 
 <img src="images/rec/conflict_guideline.png" />  
 
+
+----
+
+＞次のドキュメントは[Lobi Rec SDK導入までのフロー](./iOS-Introduction-LobiRecSDK)です。  
