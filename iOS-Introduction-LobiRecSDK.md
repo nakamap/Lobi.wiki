@@ -114,11 +114,11 @@ Lobi Rec SDKのご利用はアカウント登録後、[ダッシュボード](ht
 
 
 - [Unity](./Unity-LobiRecSDK-Docs)
-- [Cocos2d (v2.x)](./iOS-LobiRecSDK-Docs)
-- [Cocos2d (v3.x)](./iOS-LobiRecSDK-Docs)
-- [Cocos2d-x (v2.x)](./iOS-LobiRecSDK-Docs)
-- [Cocos2d-x (v3.x)](./iOS-LobiRecSDK-Docs)
-- [GLKit]()
+- [Cocos2d (v2.x)](./LobiRecSDK-Cocos2dv2)
+- [Cocos2d (v3.x)](./LobiRecSDK-Cocos2dv3)
+- [Cocos2d-x (v2.x)](./LobiRecSDK-Cocos2d-xv2)
+- [Cocos2d-x (v3.x)](./LobiRecSDK-Cocos2d-xv3)
+- [GLKit](./LobiRecSDK-GLKit)
 
 
 
