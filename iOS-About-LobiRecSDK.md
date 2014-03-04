@@ -1,7 +1,8 @@
 - [Lobi Rec SDKでできる事](#1)  
-- [Lobi Rec SDK 機能一覧](#2)  
-- [Lobi Rec SDKのスペック](#3)  
-- [ゲーム録画における留意事項](#4)  
+- [Lobi Rec SDK 機能一覧](#2) 
+- [導入済みアプリケーションの紹介](#3) 
+- [Lobi Rec SDKのスペック](#4)  
+- [ゲーム録画における留意事項](#5)  
 
 ＞次のドキュメントは[Lobi Rec SDK導入までのフロー](./iOS-Introduction-LobiRecSDK)です。  
 
@@ -97,7 +98,53 @@
 <img src="./images/rec/store_screen.png">  
 <img src="./images/rec/pc_store_screen.png">  
 
+
 <a name="3"></a>
+
+## 導入済みアプリケーションの紹介
+
+Lobi Rec SDKはゲームシステムを変更すること無く導入することができます。  
+録画開始から終了までをステージで区切るように実装をすることも、また、ユーザに録画開始終了インターフェイスを提供し、ゲームの任意の画面を録画することもできます。  
+
+以下の導入済みアプリよりLobi Rec SDKを体験することができます。  
+
+- <a href="https://itunes.apple.com/jp/app/id694499023?mt=8" target="_blank">姫騎士と最後の百竜戦争</a>  
+<a href="https://itunes.apple.com/jp/app/id694499023?mt=8" target="_blank"><img src="./images/rec/hime100.png" /></a>  
+斬るキル見切ル！快感カウンターバトルRPG  
+タイミングが命とりのバトルアクション！  
+モンスターとのバトルは、超シンプル！  
+[　　防　御　　]　と　[　　攻　撃　　]　をタイミングよく押して敵をフルボッコしよう！  
+
+- <a href="https://itunes.apple.com/jp/app/id654858084?mt=8" target="_blank">タップ忍者２</a>  
+<a href="https://itunes.apple.com/jp/app/id654858084?mt=8" target="_blank"><img src="./images/rec/tapnin2.png" /></a>  
+App Store Best of 2012で入賞したあのタップ忍者の続編がついに登場じゃ!!!!ハマりすぎに要注意じゃ！！  
+国内初！スマホゲーム実況録画機能追加じゃ！！  
+
+- <a href="https://itunes.apple.com/jp/app/id526347904?mt=8" target="_blank">タップ忍者</a>  
+<a href="https://itunes.apple.com/jp/app/id526347904?mt=8" target="_blank"><img src="./images/rec/tapnin1.png" /></a>  
+App Store Best of 2012のランニングゲーム部門入賞！！  
++ハマリすぎに要注意!!  
++ファミ通app、4gamer、Gamerなど多数メディアに掲載!  
+キミは、どこまで走れるか!?風よりも素早く、誰よりも遠くに駆けぬけろ!!  
+
+- <a href="https://itunes.apple.com/jp/app/id523994263?mt=8" target="_blank">ズバッと射て！</a>  
+<a href="https://itunes.apple.com/jp/app/id523994263?mt=8" target="_blank"><img src="./images/rec/shoot_the_monster.png" /></a>  
+森に迷い込んだでしまった狩人。しかし、そこはモンスターたちの巣だった!  
+襲いくるモンスターを、弓矢でズバズバうちまくろう!  
+
+
+- <a href="https://itunes.apple.com/jp/app/id588897432?mt=8" target="_blank">ボーナスステージ</a>  
+<a href="https://itunes.apple.com/jp/app/id588897432?mt=8" target="_blank"><img src="./images/rec/bonus_stage.png" /></a>  
+やばい、これはクセになる！車をボコボコに壊すって気持ちよすぎる！  
+さぁ連打するだけで、車をボコボコに壊してスッキリしよう。さらに車を壊し続けると、いろいろな技を覚られるぞ。  
+技は全部で、24種類！あの超必殺技も繰り出そう！  
+
+- <a href="https://itunes.apple.com/jp/app/id533736276?mt=8" target="_blank">なぞダン －なぞるだけダンジョン－</a>  
+<a href="https://itunes.apple.com/jp/app/id533736276?mt=8" target="_blank"><img src="./images/rec/nazodan.png" /></a>  
+RPG史上、最も速く動ける主人公!  
+コインや武器をゲットするのも、モンスターとのバトルも、ほんの一瞬。「なぞダン」は、あなたの指を熱くします!  
+
+<a name="4"></a>
 
 ## Lobi Rec SDKのスペック - iOS
 
@@ -128,7 +175,7 @@
 	- Youtube連携フラグ : Youtubeへのシェア有無
 	- 動画データ : 動画データ
 
-<a name="4"></a>
+<a name="5"></a>
 
 ## ゲーム録画における留意事項
 
