@@ -123,9 +123,9 @@
 	- 動画サイズ : 動画のデータサイズ
 	- 実況有無フラグ : 実況ワイプの有無
 	- 音声有無フラグ : 実況音声の有無
-	― Facebook連携フラグ : Facebookへのシェア有無
-	― Twitter連携フラグ : Twitterへのシェア有無
-	― Youtube連携フラグ : Youtubeへのシェア有無
+	- Facebook連携フラグ : Facebookへのシェア有無
+	- Twitter連携フラグ : Twitterへのシェア有無
+	- Youtube連携フラグ : Youtubeへのシェア有無
 	- 動画データ : 動画データ
 
 <a name="4"></a>
