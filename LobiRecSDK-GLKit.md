@@ -69,7 +69,7 @@ Lobi Rec SDKを利用するには、クライアントIDを用意する必要が
 ### LobiRecSDKライブラリの追加
 
 LobiRecSDKライブラリを含むLobiRecSDKディレクトリををファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
-<img src="./images/rec/drag_lib.png" />  
+<img src="./images/rec/gl_drag_lib.png" />  
 
 <a name="2.2"></a>
 
@@ -125,7 +125,7 @@ Lobi本体アプリへのアカウントの接続やアプリ間連携のため�
 
 LobiRecSDKを初期化するため、AppDelegateに対して以下のヘッダーファイルをインポートしてください。  
 
-```objectivec
+```
 #import "KLRConfiguration.h"
 #import "NakamapRanking.h"
 ```  
@@ -135,7 +135,7 @@ LobiRecSDKを初期化するため、AppDelegateに対して以下のヘッダ�
 アプリ起動時に`KLRConfiguration`の設定を行います。  
 AppDelegateの`application:didFinishLaunchingWithOptions:`メソッドに以下のコードを挿入してください。  
 
-```objectivec
+```
 KLRConfiguration *configuration = [KLRConfiguration currentConfiguration];
 configuration.clientID = @"<クライアントID>";
 configuration.accountBaseName = @"<デフォルトのユーザー名>";
@@ -168,7 +168,7 @@ LobiRecSDKにサインアップする際のデフォルトのユーザー名と�
 
 URLスキームによるイベントをハンドルするため、AppDelegateに以下のコードを追加してください。
 
-```objectivec
+```
 - (BOOL)application:(UIApplication *)application
             openURL:(NSURL *)url
   sourceApplication:(NSString *)sourceApplication
@@ -196,16 +196,21 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 
 ## プログラムの実装 - 録画コードの挿入
 
-- [CCES2Rendererクラスの確認](#4.1)
+- [録画実行クラスの確認](#4.1)
 - [KLMVideoCaptureのimport](#4.2)
-- [createFramebufferメソッドの実装](#4.3)
+- [setCurrentContextメソッドの実装](#4.3)
+- [createFramebufferメソッドの実装](#4.4)
+- [prepareFrameメソッドの実装](#4.5)
+- [appendFrameメソッドの実装](#4.6)
 
 <a name="4.1"></a>
 
-### CCES2Rendererクラスの確認
+### 録画実行クラスの確認
 
-`CCES2Renderer`クラスへの実装 (録画を実行するためのコードを挿入)  
-<img src="images/rec/CCES2Renderer_file.png" />  
+`GLKView`を保持するコントローラクラスへの実装 (録画を実行するためのコードを挿入)  
+`EAGLContext*`インスタンスと`GLKView`を保持するViewControllerクラスに録画コードを挿入します。  
+
+<img src="images/rec/GLView_file.png" />  
 
 <a name="4.2"></a>
 
@@ -213,160 +218,132 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 
 `KLMVideoCapture.h`をインポートします。  
 
-```objectivec
+```
 #import "KLMVideoCapture.h"
 ```  
 
-<img src="images/rec/import_on_CCES2Renderer.png" />  
+<img src="images/rec/import_on_GLKView.png" />  
 
 <a name="4.3"></a>
 
-### createFramebufferメソッドの実装
-
-`CCES2Renderer`の初期化で作られるフレームバッファ`_defaultFramebuffer`を  
-`KLMVideoCapture`クラスの  
-`- (void)createFramebuffer:(GLuint)framebufferRef`  
-のパラメータに渡します。  
-
-`CCES2Renderer`クラスの以下のメソッドに実装してください。
-
-```objectivec
-- (id) initWithDepthFormat:(unsigned int)depthFormat 
-withPixelFormat:(unsigned int)pixelFormat 
-withSharegroup:(EAGLSharegroup*)sharegroup 
-withMultiSampling:(BOOL)multiSampling 
-withNumberOfSamples:(unsigned int)requestedSamples
-{
-    self = [super init];
-    if (self)
-    {
-    
-// ... 中略
-    
-        // _defaultFramebufferを渡します。
-        [[KLMVideoCapture sharedInstance] createFramebuffer:_defaultFramebuffer];
-        CHECK_GL_ERROR_DEBUG();
-    }
-    return self;
-}
-```  
-
-<img src="images/rec/implement_on_CCES2Renderer.png" />
-
-----
-
-- [CCGLViewクラスの確認](#4.4)
-- [KLMVideoCaptureのimport](#4.5)
-- [setCurrentContextメソッドの実装](#4.6)
-- [prepareFrameメソッドの実装](#4.7)
-- [appendFrameメソッドの実装](#4.8)
-
-<a name="4.4"></a>
-
-### CCGLViewクラスの確認
-
-`CCGLView`クラスへの実装 (録画を実行するためのコードを挿入)  
-
-<img src="images/rec/CCGLView_file.png" />
-
-<a name="4.5"></a>
-
-### KLMVideoCaptureのimport
-
-`KLMVideoCapture.h`をインポートします。
-
-```objectivec
-#import "KLMVideoCapture.h"
-```  
-
-<img src="images/rec/import_on_CCGLView.png" />  
-
-<a name="4.6"></a>
-
 ### setCurrentContextメソッドの実装
 
-`CCES2Renderer`クラスが持つ `EAGLContext *context` と `CCGLView` のviewインスタンスを  
+`GLKView`コントローラクラスクラスが持つ `EAGLContext *context` と `CGKView` のviewインスタンスを  
 `KLMVideoCapture`クラスの  
 `- (void)setCurrentContext:(EAGLContext*)context withGLView:(UIView*)glView`  
 に渡します。  
 
-`CCGLView`クラスの以下のメソッドに実装してください。  
+`GLKView`コントローラクラスクラスにて、EAGLContextの生成後に実装してください。
 
-```objectivec
--(BOOL) setupSurfaceWithSharegroup:(EAGLSharegroup*)sharegroup
+```
+- (void)viewDidLoad
 {
-// ... 中略    
+    [super viewDidLoad];
     
-    _context = [_renderer context];
+    self.context = [[EAGLContext alloc] initWithAPI:kEAGLRenderingAPIOpenGLES2];
+
+    if (!self.context) {
+        NSLog(@"Failed to create ES context");
+    }
     
-    _discardFramebufferSupported = [[CCConfiguration sharedConfiguration] supportsDiscardFramebuffer];
+    GLKView *view = (GLKView *)self.view;
+    view.context = self.context;
+    view.drawableDepthFormat = GLKViewDrawableDepthFormat24;
+
+    [[KLMVideoCapture sharedInstance] setCurrentContext:self.context withGLView:self.view];
+```  
+
+<img src="images/rec/implement_GLKView1.png" />  
+
+<a name="4.4"></a>
+
+### createFramebufferメソッドの実装
+
+GLint型のframeBufferをクラスのメンバーに用意します。  
+
+```
+@interface RRViewController () {
+
+// 中略
     
-    // contetxとviewを渡します。
-    [[KLMVideoCapture sharedInstance] setCurrentContext:_context withGLView:self];
-    CHECK_GL_ERROR_DEBUG();
-    
-    return YES;
+    GLint _frameBuffer;
 }
 ```  
 
-<img src="images/rec/implement_on_CCGLView.png" />  
+<img src="images/rec/implement_GLKView_frameBuffer.png" />  
 
-<a name="4.7"></a>
+GLKViewのprotocolの  
+`- (void)glkView:(GLKView *)view drawInRect:(CGRect)rect;`  
+にて、用意したframeBufferクラスに現在バインドされているフレームバッファを退避し、  
+`KLMVideoCapture`クラスの`createFramebuffer`メソッドに渡します。
+
+```
+- (void)glkView:(GLKView *)view drawInRect:(CGRect)rect
+{
+    if (!_frameBuffer) {
+        glGetIntegerv(GL_FRAMEBUFFER_BINDING, &_frameBuffer);
+        [[KLMVideoCapture sharedInstance] createFramebuffer:_frameBuffer];
+    }
+
+```
+
+<img src="images/rec/implement_GLKView2.png" />  
+
+
+<a name="4.5"></a>
 
 ### prepareFrameメソッドの実装
 
-`[_context presentRenderbuffer:GL_RENDERBUFFER]`の直前に  
+GLKViewのprotocolの  
+`- (void)glkView:(GLKView *)view drawInRect:(CGRect)rect;`  
+の処理開始、[createFramebufferメソッドの実装](#4.4)直後に  
 `KLMVideoCapture`クラスの  
 `- (BOOL)prepareFrame`を挿入します。
 
-<a name="4.8"></a>
+<a name="4.6"></a>
 
 ### appendFrameメソッドの実装
 
-`[_context presentRenderbuffer:GL_RENDERBUFFER]`の直後に  
+GLKViewのprotocolの  
+`- (void)glkView:(GLKView *)view drawInRect:(CGRect)rect;`  
+の処理終了直前に  
 `KLMVideoCapture`クラスの  
 `- (BOOL)appendFrame:(GLuint)framebufferRef`を挿入します。
 
-`CCGLView`クラスの以下のメソッドに実装してください。  
-
-```objectivec
-- (void) swapBuffers
+```
+- (void)glkView:(GLKView *)view drawInRect:(CGRect)rect
 {
-    // IMPORTANT:
-    // - preconditions
-    //  -> _context MUST be the OpenGL context
-    //  -> renderbuffer_ must be the the RENDER BUFFER
-    
-    if (_multiSampling)
-    {
-        /* Resolve from msaaFramebuffer to resolveFramebuffer */
-        //glDisable(GL_SCISSOR_TEST);
-        glBindFramebuffer(GL_READ_FRAMEBUFFER_APPLE, [_renderer msaaFrameBuffer]);
-        glBindFramebuffer(GL_DRAW_FRAMEBUFFER_APPLE, [_renderer defaultFrameBuffer]);
-        glResolveMultisampleFramebufferAPPLE();
+    if (!_frameBuffer) {
+        glGetIntegerv(GL_FRAMEBUFFER_BINDING, &_frameBuffer);
+        [[KLMVideoCapture sharedInstance] createFramebuffer:_frameBuffer];
     }
     
-//... 中略
-    
-    // 録画用のフレームバッファを用意します。
     [[KLMVideoCapture sharedInstance] prepareFrame];
     
-    if(![_context presentRenderbuffer:GL_RENDERBUFFER])
-        CCLOG(@"cocos2d: Failed to swap renderbuffer in %s\n", __FUNCTION__);
+    glClearColor(0.65f, 0.65f, 0.65f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     
-    // デフォルトのフレームバッファをリバインドします。
-    [[KLMVideoCapture sharedInstance] appendFrame:[_renderer defaultFrameBuffer] ];
+    glBindVertexArrayOES(_vertexArray);
+
+    // Render the object with GLKit
+    [self.effect prepareToDraw];
     
-    // We can safely re-bind the framebuffer here, since this will be the
-    // 1st instruction of the new main loop
-    if( _multiSampling )
-        glBindFramebuffer(GL_FRAMEBUFFER, [_renderer msaaFrameBuffer]);
+    glDrawArrays(GL_TRIANGLES, 0, 36);
     
-    CHECK_GL_ERROR_DEBUG();
+    // Render the object again with ES2
+    glUseProgram(_program);
+    
+    glUniformMatrix4fv(uniforms[UNIFORM_MODELVIEWPROJECTION_MATRIX], 1, 0, _modelViewProjectionMatrix.m);
+    glUniformMatrix3fv(uniforms[UNIFORM_NORMAL_MATRIX], 1, 0, _normalMatrix.m);
+
+    glDrawArrays(GL_TRIANGLES, 0, 36);
+    
+    [[KLMVideoCapture sharedInstance] appendFrame:_frameBuffer];
+
 }
 ```  
 
-<img src="images/rec/implement_on_CCGLView2.png" />  
+<img src="images/rec/implement_GLKView3.png" />  
 
 <a name="5"></a>
 
@@ -414,47 +391,52 @@ withNumberOfSamples:(unsigned int)requestedSamples
 - `@property (nonatomic, assign) NSUInteger capturePerFrame;`  
 レンダリングループのフレームに対してゲーム録画ファイルに出力する回数を設定します。  
 
-CCMenuItemなどのアクションに録画開始処理を実装してください。  
+UIButtonなどのセレクタに録画開始処理を実装してください。  
 
-```objectivec
-    CCMenuItem *record = [CCMenuItemFont itemWithString:@"Record" block:^(id sender) {
+```
+- (void)startCapture
+{
+    static int const offset   = 20;
+    static int const wipesize = 100;
+    CGFloat width  = [UIScreen mainScreen].bounds.size.width;
+    CGFloat height = [UIScreen mainScreen].bounds.size.height;
+    
+    // ゲームに自撮りワイプを表示します。
+    [KLMVideoCapture sharedInstance].liveWipeStatus  = KLMWipeStatusInCamera;
+    
+    // ワイプのサイズを指定します。
+    [KLMVideoCapture sharedInstance].wipeSquareSize  = wipesize;
+    
+    // ワイプのX座標を指定します。
+    [KLMVideoCapture sharedInstance].wipePositionX   = MAX(width, height) -offset -wipesize;
+    
+    // ワイプのX座標を指定します。
+    [KLMVideoCapture sharedInstance].wipePositionY   = offset;
+    
+    // 実況録音にマイク仕様を許可します。
+    [KLMVideoCapture sharedInstance].micEnable       = YES;
+    
+    // 実況録音のマイクボリュームを指定します。
+    [KLMVideoCapture sharedInstance].micVolume       = 1;
+    
+    // 実況録音のゲームボリュームを指定します。
+    [KLMVideoCapture sharedInstance].gameSoundVolume = 1;
+    
+    // ゲーム画面のワイプを非表示にする場合、YESを指定します。
+    [KLMVideoCapture sharedInstance].hideFaceOnPreview = NO;
+    
+    // ゲーム録画にモザイクを掛ける場合 YESを指定します。
+    [KLMVideoCapture sharedInstance].preventSpoiler    = NO;
 
-        static int const offset   = 20;
-        static int const wipesize = 100;
-        CGFloat width  = [UIScreen mainScreen].bounds.size.width;
-        CGFloat height = [UIScreen mainScreen].bounds.size.height;
-
-        // ゲームに自撮りワイプを表示します。
-        [KLMVideoCapture sharedInstance].liveWipeStatus  = KLMWipeStatusInCamera;
-
-        // ワイプのサイズを指定します。
-        [KLMVideoCapture sharedInstance].wipeSquareSize  = wipesize;
-
-        // ワイプのX座標を指定します。
-        [KLMVideoCapture sharedInstance].wipePositionX   = MAX(width, height) -offset -wipesize;
-
-        // ワイプのX座標を指定します。
-        [KLMVideoCapture sharedInstance].wipePositionY   = offset;
-
-        // 実況録音にマイク仕様を許可します。
-        [KLMVideoCapture sharedInstance].micEnable       = YES;
-
-        // 実況録音のマイクボリュームを指定します。
-        [KLMVideoCapture sharedInstance].micVolume       = 1;
-        
-        // 実況録音のゲームボリュームを指定します。
-        [KLMVideoCapture sharedInstance].gameSoundVolume = 1;
-        
-        // ゲーム画面のワイプを非表示にする場合、YESを指定します。
-        [KLMVideoCapture sharedInstance].hideFaceOnPreview = NO;
-        
-        // ゲーム録画にモザイクを掛ける場合 YESを指定します。
-        [KLMVideoCapture sharedInstance].preventSpoiler    = NO;
-
-        // 録画開始します。
-        [[KLMVideoCapture sharedInstance] startCapturing];
-    }];
+    // フレームのキャプチャ単位を設定します。
+    [KLMVideoCapture sharedInstance].capturePerFrame   = 1;
+    
+    // 録画開始します。
+    [[KLMVideoCapture sharedInstance] startCapturing];
+}
 ```  
+
+<img src="images/rec/implement_GLKView4.png" />  
 
 ### 録画終了処理
 
@@ -462,27 +444,20 @@ CCMenuItemなどのアクションに録画開始処理を実装してくださ�
 `- (void)stopCapturing`  
 を呼びます。  
 
-CCMenuItemなどのアクションに録画終了処理を実装してください。  
+UIButtonなどのセレクタなどに録画終了処理を実装してください。  
 
-```objectivec
-    CCMenuItem *stop = [CCMenuItemFont itemWithString:@"Stop" block:^(id sender) {
-        // 録画を終了します。
-        [[KLMVideoCapture sharedInstance] stopCapturing];
-    }];
+```
+- (void)stopCapture
+{
+    [[KLMVideoCapture sharedInstance] stopCapturing];
+}
 ```  
 
-<img src="images/rec/implement_start_capture.png" />
+<img src="images/rec/implement_GLKView5.png" />  
 
 <a name="6"></a>
 
 ## プログラムの実装 - プレイ動画シェア画面
-
-ヘッダファイルのインポート  
-
-```objectivec
-#import "KLMPostVideoViewController.h"
-#import "KLMNavigationController.h"
-```  
 
 録画されたプレイ動画シェア画面の表示には、  
 `KLMPostVideoViewController`を利用してください。  
@@ -492,49 +467,44 @@ CCMenuItemなどのアクションに録画終了処理を実装してくださ�
 で判定することができ、`KLMPostVideoViewController`の表示可否の条件に含めてください。  
 `KLMPostVideoViewController`にはシェアタイトル、コメント、スコア、カテゴリを渡して表示することができます。  
 
-CCMenuItemなどのアクションにシェア画面の表示を実装してください。  
+UIButtonなどのセレクタにシェア画面の表示を実装してください。  
 
-```objectivec
-    CCMenuItem *share = [CCMenuItemFont itemWithString:@"Share" block:^(id sender) {
-        if ([[KLMVideoCapture sharedInstance] hasMovie])
-        {
-            // プレイ動画シェア画面の表示
-            KLMPostVideoViewController *vc = [[[KLMPostVideoViewController alloc] init] autorelease];
-            vc.postTitle = @"プレイ動画をシェアします！";
-            vc.postDescriotion = @"神懸ったこの華麗なプレイ。やばい。";
-            vc.postScore = 100;
-            vc.postCategory = @"stage1";
-            KLMNavigationController *nc = [[[KLMNavigationController alloc] initWithRootViewController:vc] autorelease];
-            AppController *app = (AppController*)[UIApplication sharedApplication].delegate;
-            [app.navController presentViewController:nc animated:YES completion:^{}];
-        }
-    }];
+```
+- (void)showPostViewController
+{
+    if (![KLMVideoCapture sharedInstance].isCapturing && [[KLMVideoCapture sharedInstance] hasMovie])
+    {
+        // プレイ動画シェア画面の表示
+        KLMPostVideoViewController *vc = [[KLMPostVideoViewController alloc] init];
+        vc.postTitle = @"プレイ動画をシェアします！";
+        vc.postDescriotion = @"神懸ったこの華麗なプレイ。やばい。";
+        vc.postScore = 100;
+        vc.postCategory = @"stage1";
+        KLMNavigationController *nc = [[KLMNavigationController alloc] initWithRootViewController:vc];
+        [self presentViewController:nc animated:YES completion:^{}];
+    }
+}
 ```  
-<img src="images/rec/implement_KLMPostVideoViewController.png" />
+<img src="images/rec/implement_GLKView6.png" />  
 
 <a name="7"></a>
 
 ## プログラムの実装 - リプレイ動画一覧画面
 
-ヘッダファイルのインポート  
+UIButtonなどのセレクタにリプレイ動画一覧表示処理を実装してください。  
 
-```objectivec
-#import "KLMPlayWebViewController.h"
-#import "KLMNavigationController.h"
+```
+- (void)showPlayList
+{
+    if (![[KLMVideoCapture sharedInstance] isCapturing]) {
+        KLMPlayWebViewController *vc = [[KLMPlayWebViewController alloc] init];
+        KLMNavigationController *nc = [[KLMNavigationController alloc] initWithRootViewController:vc];
+        [self presentViewController:nc animated:YES completion:^{}];
+    }
+}
 ```  
 
-CCMenuItemなどのアクションにリプレイ動画一覧表示処理を実装してください。  
-
-```objectivec
-    CCMenuItem *web = [CCMenuItemFont itemWithString:@"Web" block:^(id sender) {
-        KLMPlayWebViewController *vc = [[[KLMPlayWebViewController alloc] init] autorelease];
-        KLMNavigationController *nc = [[[KLMNavigationController alloc] initWithRootViewController:vc] autorelease];
-        AppController *app = (AppController*)[UIApplication sharedApplication].delegate;
-        [app.navController presentViewController:nc animated:YES completion:^{}];
-    }];
-```  
-
-<img src="images/rec/implement_KLMPlayWebViewController.png" />
+<img src="images/rec/implement_GLKView7.png" />  
 
 
 <a name="8"></a>
