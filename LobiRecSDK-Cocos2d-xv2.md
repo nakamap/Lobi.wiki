@@ -125,7 +125,7 @@ Lobi本体アプリへのアカウントの接続やアプリ間連携のため�
 
 LobiRecSDKを初期化するため、AppControllerに対して以下のヘッダーファイルをインポートしてください。  
 
-```
+```objectivec
 #import "KLRConfiguration.h"
 #import "NakamapRanking.h"
 ```  
@@ -135,7 +135,7 @@ LobiRecSDKを初期化するため、AppControllerに対して以下のヘッダ
 アプリ起動時に`KLRConfiguration`の設定を行います。  
 AppDelegateの`application:didFinishLaunchingWithOptions:`メソッドに以下のコードを挿入してください。  
 
-```
+```objectivec
 KLRConfiguration *configuration = [KLRConfiguration currentConfiguration];
 configuration.clientID = @"<クライアントID>";
 configuration.accountBaseName = @"<デフォルトのユーザー名>";
@@ -168,7 +168,7 @@ LobiRecSDKにサインアップする際のデフォルトのユーザー名と�
 
 URLスキームによるイベントをハンドルするため、AppDelegateに以下のコードを追加してください。
 
-```
+```objectivec
 - (BOOL)application:(UIApplication *)application
             openURL:(NSURL *)url
   sourceApplication:(NSString *)sourceApplication
@@ -213,7 +213,7 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 
 `KLMVideoCapture.h`をインポートします。  
 
-```
+```objectivec
 #import "KLMVideoCapture.h"
 ```  
 
@@ -230,7 +230,7 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 
 `CCES2Renderer`クラスの以下のメソッドに実装してください。
 
-```
+```objectivec
 - (id) initWithDepthFormat:(unsigned int)depthFormat 
 withPixelFormat:(unsigned int)pixelFormat 
 withSharegroup:(EAGLSharegroup*)sharegroup 
@@ -275,7 +275,7 @@ withNumberOfSamples:(unsigned int)requestedSamples
 
 `KLMVideoCapture.h`をインポートします。
 
-```
+```objectivec
 #import "KLMVideoCapture.h"
 ```  
 
@@ -292,7 +292,7 @@ withNumberOfSamples:(unsigned int)requestedSamples
 
 `EAGLView`クラスの以下のメソッドに実装してください。  
 
-```
+```objectivec
 -(BOOL) setupSurfaceWithSharegroup:(EAGLSharegroup*)sharegroup
 {
 // 中略...
@@ -331,7 +331,7 @@ withNumberOfSamples:(unsigned int)requestedSamples
 
 `EAGLView`クラスの以下のメソッドに実装してください。  
 
-```
+```objectivec
 - (void) swapBuffers
 {
     // IMPORTANT:
@@ -510,7 +510,7 @@ void KLRInterface::openPostViewController()
 
 ヘッダファイルのインポート  
 
-```
+```objectivec
 #import "KLMPostVideoViewController.h"
 #import "KLMNavigationController.h"
 ```  
@@ -520,7 +520,7 @@ void KLRInterface::openPostViewController()
 `KLMPostVideoViewController`にはシェアタイトル、コメント、スコア、カテゴリを渡して表示することができます。  
 
 
-```
+```objectivec
 - (void)openPostViewController
 {
     KLMPostVideoViewController *vc = [[[KLMPostVideoViewController alloc] init] autorelease];
@@ -569,7 +569,7 @@ void KLRInterface::openWebViewController()
 
 ヘッダファイルのインポート  
 
-```
+```objectivec
 #import "KLMPlayWebViewController.h"
 #import "KLMNavigationController.h"
 ```  
@@ -577,7 +577,7 @@ void KLRInterface::openWebViewController()
 リプレイ動画一覧画面の表示には、  
 `KLMPlayWebViewController`を利用してください。  
 
-```
+```objectivec
 - (void)openWebViewController
 {
     KLMPlayWebViewController *vc = [[[KLMPlayWebViewController alloc] init] autorelease];
