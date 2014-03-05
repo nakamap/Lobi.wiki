@@ -1,4 +1,13 @@
-# Cocos2d v.2.x Lobi Rec SDK 導入手順書
+# Cocos2d-x v.2.x Lobi Rec SDK 導入手順書
+
+- [Cocos2d-x v.2.x 導入準備](#1)
+- [Xcodeプロジェクトへのライブラリ追加・プロジェクト設定](#2)
+- [プログラムの実装 - Lobi Rec SDK初期化処理](#3)
+- [プログラムの実装 - 録画コードの挿入](#4)
+- [プログラムの実装 - 録画開始/終了](#5)
+- [プログラムの実装 - プレイ動画シェア画面](#6)
+- [プログラムの実装 - リプレイ動画一覧画面](#7)
+- [プログラムの実装 - 通知のハンドリング](#8)
 
 ## 事前にお読みください
 
@@ -7,7 +16,7 @@
 
 <a name="1"></a>
 
-## Cocos2d v.2.x 導入準備
+## Cocos2d-x v.2.x 導入準備
 
 - 事前に用意いただくファイル・情報
     - LobiRecSDKライブラリ
@@ -60,7 +69,7 @@ Lobi Rec SDKを利用するには、クライアントIDを用意する必要が
 ### LobiRecSDKライブラリの追加
 
 LobiRecSDKライブラリを含むLobiRecSDKディレクトリををファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
-<img src="./images/rec/drag_lib.png" />  
+<img src="./images/rec/x_drag_lib.png" />  
 
 <a name="2.2"></a>
 
@@ -114,14 +123,14 @@ Lobi本体アプリへのアカウントの接続やアプリ間連携のため�
 
 ### LobiRecSDKの初期化処理
 
-LobiRecSDKを初期化するため、AppDelegateに対して以下のヘッダーファイルをインポートしてください。  
+LobiRecSDKを初期化するため、AppControllerに対して以下のヘッダーファイルをインポートしてください。  
 
 ```
 #import "KLRConfiguration.h"
 #import "NakamapRanking.h"
 ```  
 
-<img src="images/rec/appdelegate_import.png" />  
+<img src="images/rec/x_appdelegate_import.png" />  
 
 アプリ起動時に`KLRConfiguration`の設定を行います。  
 AppDelegateの`application:didFinishLaunchingWithOptions:`メソッドに以下のコードを挿入してください。  
@@ -246,7 +255,7 @@ withNumberOfSamples:(unsigned int)requestedSamples
 
 ----
 
-- [CCGLViewクラスの確認](#4.4)
+- [EAGLViewクラスの確認](#4.4)
 - [KLMVideoCaptureのimport](#4.5)
 - [setCurrentContextメソッドの実装](#4.6)
 - [prepareFrameメソッドの実装](#4.7)
@@ -254,11 +263,11 @@ withNumberOfSamples:(unsigned int)requestedSamples
 
 <a name="4.4"></a>
 
-### CCGLViewクラスの確認
+### EAGLViewクラスの確認
 
-`CCGLView`クラスへの実装 (録画を実行するためのコードを挿入)  
+`EAGLView`クラスへの実装 (録画を実行するためのコードを挿入)  
 
-<img src="images/rec/CCGLView_file.png" />
+<img src="images/rec/EAGLView_file.png" />
 
 <a name="4.5"></a>
 
@@ -270,37 +279,39 @@ withNumberOfSamples:(unsigned int)requestedSamples
 #import "KLMVideoCapture.h"
 ```  
 
-<img src="images/rec/import_on_CCGLView.png" />  
+<img src="images/rec/import_on_EAGLView.png" />  
 
 <a name="4.6"></a>
 
 ### setCurrentContextメソッドの実装
 
-`CCES2Renderer`クラスが持つ `EAGLContext *context` と `CCGLView` のviewインスタンスを  
+`CCES2Renderer`クラスが持つ `EAGLContext *context` と `EAGLView` のviewインスタンスを  
 `KLMVideoCapture`クラスの  
 `- (void)setCurrentContext:(EAGLContext*)context withGLView:(UIView*)glView`  
 に渡します。  
 
-`CCGLView`クラスの以下のメソッドに実装してください。  
+`EAGLView`クラスの以下のメソッドに実装してください。  
 
 ```
 -(BOOL) setupSurfaceWithSharegroup:(EAGLSharegroup*)sharegroup
 {
-// ... 中略    
+// 中略...
+    if (!renderer_)
+        return NO;
     
-    _context = [_renderer context];
+    context_ = [renderer_ context];
     
-    _discardFramebufferSupported = [[CCConfiguration sharedConfiguration] supportsDiscardFramebuffer];
+    [[KLMVideoCapture sharedInstance] setCurrentContext:context_ withGLView:self];
+
+    //discardFramebufferSupported_ = [[CCConfiguration sharedConfiguration] supportsDiscardFramebuffer];
     
-    // contetxとviewを渡します。
-    [[KLMVideoCapture sharedInstance] setCurrentContext:_context withGLView:self];
-    CHECK_GL_ERROR_DEBUG();
+    CHECK_GL_ERROR();
     
     return YES;
 }
 ```  
 
-<img src="images/rec/implement_on_CCGLView.png" />  
+<img src="images/rec/implement_on_EAGLView.png" />  
 
 <a name="4.7"></a>
 
@@ -318,191 +329,102 @@ withNumberOfSamples:(unsigned int)requestedSamples
 `KLMVideoCapture`クラスの  
 `- (BOOL)appendFrame:(GLuint)framebufferRef`を挿入します。
 
-`CCGLView`クラスの以下のメソッドに実装してください。  
+`EAGLView`クラスの以下のメソッドに実装してください。  
 
 ```
 - (void) swapBuffers
 {
     // IMPORTANT:
     // - preconditions
-    //  -> _context MUST be the OpenGL context
-    //  -> renderbuffer_ must be the the RENDER BUFFER
+    //    -> context_ MUST be the OpenGL context
+    //    -> renderbuffer_ must be the the RENDER BUFFER
     
-    if (_multiSampling)
-    {
-        /* Resolve from msaaFramebuffer to resolveFramebuffer */
-        //glDisable(GL_SCISSOR_TEST);
-        glBindFramebuffer(GL_READ_FRAMEBUFFER_APPLE, [_renderer msaaFrameBuffer]);
-        glBindFramebuffer(GL_DRAW_FRAMEBUFFER_APPLE, [_renderer defaultFrameBuffer]);
-        glResolveMultisampleFramebufferAPPLE();
-    }
+// 中略...
+
+#endif // __IPHONE_4_0
     
-//... 中略
-    
-    // 録画用のフレームバッファを用意します。
     [[KLMVideoCapture sharedInstance] prepareFrame];
     
-    if(![_context presentRenderbuffer:GL_RENDERBUFFER])
-        CCLOG(@"cocos2d: Failed to swap renderbuffer in %s\n", __FUNCTION__);
-    
-    // デフォルトのフレームバッファをリバインドします。
-    [[KLMVideoCapture sharedInstance] appendFrame:[_renderer defaultFrameBuffer] ];
+
+     if(![context_ presentRenderbuffer:GL_RENDERBUFFER])
+        {
+//         CCLOG(@"cocos2d: Failed to swap renderbuffer in %s\n", __FUNCTION__);
+        }
+
+    [[KLMVideoCapture sharedInstance] appendFrame:[renderer_ defaultFrameBuffer]];
+
+#if COCOS2D_DEBUG
+    CHECK_GL_ERROR();
+#endif
     
     // We can safely re-bind the framebuffer here, since this will be the
     // 1st instruction of the new main loop
-    if( _multiSampling )
-        glBindFramebuffer(GL_FRAMEBUFFER, [_renderer msaaFrameBuffer]);
-    
-    CHECK_GL_ERROR_DEBUG();
+    if( multiSampling_ )
+        glBindFramebuffer(GL_FRAMEBUFFER, [renderer_ msaaFrameBuffer]);    
 }
 ```  
 
-<img src="images/rec/implement_on_CCGLView2.png" />  
+<img src="images/rec/implement_on_EAGLView2.png" />  
 
-<a name="wiki-3.1.3"></a>
+<a name="5"></a>
 
-#### 3.1.3 ゲームプログラムの中での録画開始/終了 (Cocos2d)
+## プログラムの実装 - 録画開始/終了
 
-- ゲーム録画は任意のタイミングで行えます。録画の開始をする場合は  
+### 録画開始処理
+
+ゲーム録画は任意のタイミングで行えます。録画の開始をする場合は  
+`KLMVideoCapture`クラスの  
 `- (void)startCapturing`  
 を呼びます。  
-録画の終了をする場合は  
-`- (void)stopCapturing`  
-を呼びます。  
 
-```objectivec
+録画開始までに以下の録画設定を行うことができます。  
 
-    CCMenuItem *record = [CCMenuItemFont itemWithString:@"Record" block:^(id sender) {
+- `@property (nonatomic, assign) KLMLiveWipeStatus liveWipeStatus;`  
+録画中に表示するワイプの状態を設定します。  
 
-        static int const offset   = 20;
-        static int const wipesize = 100;
-        CGFloat width  = [UIScreen mainScreen].bounds.size.width;
-        CGFloat height = [UIScreen mainScreen].bounds.size.height;
+- `@property (nonatomic, assign) CGFloat wipePositionX;`  
+録画中に表示するワイプのx座標を設定します。デバイス毎に設定する必要があります。  
 
-        // ゲームに自撮りワイプを表示します。
-        [KLMVideoCapture sharedInstance].liveWipeStatus  = KLMWipeStatusInCamera;
+- `@property (nonatomic, assign) CGFloat wipePositionY;`   
+録画中に表示するワイプのy座標を設定します。デバイス毎に設定する必要があります。  
 
-        // ワイプのサイズを指定します。
-        [KLMVideoCapture sharedInstance].wipeSquareSize  = wipesize;
+- `@property (nonatomic, assign) CGFloat wipeSquareSize;`  
+録画中に表示するワイプのサイズを設定します。  
 
-        // ワイプのX座標を指定します。
-        [KLMVideoCapture sharedInstance].wipePositionX   = MAX(width, height) -offset -wipesize;
+- `@property (nonatomic, assign) CGFloat gameSoundVolume;`  
+録画中のゲームボリュームの大きさを設定します。(0.0 - 1.0)  
 
-        // ワイプのX座標を指定します。
-        [KLMVideoCapture sharedInstance].wipePositionY   = offset;
+- `@property (nonatomic, assign) CGFloat afterRecordingVolume;`  
+アフレコ録画中のボリュームの大きさを設定します。(0.0 - 1.0)  
 
-        // 実況録音にマイク仕様を許可します。
-        [KLMVideoCapture sharedInstance].micEnable       = YES;
+- `@property (nonatomic, assign) CGFloat micVolume;`  
+録画中のマイク入力ボリュームの大きさを設定します。(0.0 - 1.0)  
 
-        // 実況録音のマイクボリュームを指定します。
-        [KLMVideoCapture sharedInstance].micVolume       = 1;
-        
-        // 実況録音のゲームボリュームを指定します。
-        [KLMVideoCapture sharedInstance].gameSoundVolume = 1;
-        
-        // ゲーム画面のワイプを非表示にする場合、YESを指定します。
-        [KLMVideoCapture sharedInstance].hideFaceOnPreview = NO;
-        
-        // ゲーム録画にモザイクを掛ける場合 YESを指定します。
-        [KLMVideoCapture sharedInstance].preventSpoiler    = NO;
+- `@property (nonatomic, assign) BOOL micEnable;`  
+録画中のマイク入力可否を設定します。  
 
-        // 録画開始します。
-        [[KLMVideoCapture sharedInstance] startCapturing];
-    }];
-    
+- `@property (nonatomic, assign) BOOL preventSpoiler;`  
+録画中このプロパティがtrueの間、ゲーム録画ファイルにモザイク処理がかかります。  
 
-    CCMenuItem *stop = [CCMenuItemFont itemWithString:@"Stop" block:^(id sender) {
-        // 録画を終了します。
-        [[KLMVideoCapture sharedInstance] stopCapturing];
-    }];
+- `@property (nonatomic, assign) BOOL hideFaceOnPreview;`  
+録画中このプロパティがtrueの間、ゲーム画面にワイプの表示がされません。  
+
+- `@property (nonatomic, assign) NSUInteger capturePerFrame;`  
+レンダリングループのフレームに対してゲーム録画ファイルに出力する回数を設定します。  
+
+インターフェイスを作成し、ゲーム実装からLobiRecSDKを呼び出せるようにします。(c++)
+
+録画開始処理のインターフェイス  
 
 ```
-
-<center><img src="images/rec/XCode-cocos2d_06.png" /></center>
-
-<a name="wiki-3.1.4"></a>
-
-#### 3.1.4 プレイ動画シェア画面 / 動画一覧画面 (Cocos2d)
-
-- ヘッダファイルのインポート  
-`KLMPostVideoViewController.h`  
-`KLMPlayWebViewController.h`  
-`KLMNavigationController.h`  
-をインポートします。
-
-```objectivec
-
-#import "KLMPostVideoViewController.h"
-#import "KLMPlayWebViewController.h"
-#import "KLMNavigationController.h"
-
-```
-
-- 録画されたプレイ動画シェア画面、動画一覧画面の表示には、  
-`KLMPostVideoViewController` / `KLMPlayWebViewController`を利用してください。  
-動画が存在しているかどうかを  
-`- (BOOL)hasMovie`  
-で判定することができ、`KLMPostVideoViewController`の表示可否の条件に含めてください。  
-`KLMPostVideoViewController`にはシェアタイトル、コメント、スコアを渡して表示することができます。
-
-```objectivec
-
-    CCMenuItem *share = [CCMenuItemFont itemWithString:@"Share" block:^(id sender) {
-        if ([[KLMVideoCapture sharedInstance] hasMovie])
-        {
-            // プレイ動画シェア画面の表示
-            KLMPostVideoViewController *vc = [[[KLMPostVideoViewController alloc] init] autorelease];
-            vc.postTitle = @"プレイ動画をシェアします！";
-            vc.postDescriotion = @"神懸ったこの華麗なプレイ。やばい。";
-            vc.postScore = 100;
-            KLMNavigationController *nc = [[[KLMNavigationController alloc] initWithRootViewController:vc] autorelease];
-            AppController *app = (AppController*)[UIApplication sharedApplication].delegate;
-            [app.navController presentViewController:nc animated:YES completion:^{}];
-        }
-    }];
-
-    CCMenuItem *web = [CCMenuItemFont itemWithString:@"Web" block:^(id sender) {
-        KLMPlayWebViewController *vc = [[[KLMPlayWebViewController alloc] init] autorelease];
-        KLMNavigationController *nc = [[[KLMNavigationController alloc] initWithRootViewController:vc] autorelease];
-        AppController *app = (AppController*)[UIApplication sharedApplication].delegate;
-        [app.navController presentViewController:nc animated:YES completion:^{}];
-    }];
-
-```
-
-<center><img src="images/rec/XCode-cocos2d_07.png" /></center>
-
-
-<a name="wiki-3.1.5"></a>
-
-#### 3.1.5 ゲームプログラムの中での録画開始/終了 (Cocos2d-x)
-
-- インターフェイスを作成し、ゲーム実装からLobiRecSDKを呼び出せるようにします。(c++)
-
-```objectivec
-
 namespace KLRInterface
 {
     void startCapturing();
-    void stopCapturing();
-    void openPostViewController();
-    void openWebViewController();
-    void resetAccount();
-}
+```  
+
+録画開始処理インターフェイスの実装    
 
 ```
-
-<center><img src="images/rec/XCode-cocos2d-x_01.png" /></center>
-
-- ゲーム録画は任意のタイミングで行えます。録画の開始をする場合は  
-`- (void)startCapturing`  
-を呼びます。  
-録画の終了をする場合は  
-`- (void)stopCapturing`  
-を呼びます。  
-
-```objectivec
-
 void KLRInterface::startCapturing()
 {
     static int const offset   = 20;
@@ -521,65 +443,57 @@ void KLRInterface::startCapturing()
     
     [[KLMVideoCapture sharedInstance] startCapturing];
 }
+```  
 
+<img src="images/rec/x_implement_start_capture.png" />
+
+### 録画終了処理
+
+録画の終了をする場合は  
+`- (void)stopCapturing`  
+を呼びます。  
+
+
+録画開始処理のインターフェイス  
+
+```
+namespace KLRInterface
+{
+// 中略...
+
+    void stopCapturing();
+```  
+
+録画終了処理インターフェイスの実装    
+
+```
 void KLRInterface::stopCapturing()
 {
     [[KLMVideoCapture sharedInstance] stopCapturing];
 }
+```  
+
+<img src="images/rec/x_implement_stop_capture.png" />
+
+
+<a name="6"></a>
+
+## プログラムの実装 - プレイ動画シェア画面
+
+プレイ動画シェア画面のインターフェイス  
 
 ```
-
-<center><img src="images/rec/XCode-cocos2d-x_02.png" /></center>
-
-```objectivec
-
-// ゲーム内に録画処理、停止処理を実装します。
-    CCMenuItemFont *record = CCMenuItemFont::create("Record", this, menu_selector(HelloWorld::recStartCallback));
-    CCMenuItemFont *stop   = CCMenuItemFont::create("Stop", this, menu_selector(HelloWorld::recStopCallback));
-
-// ... 中略
-
-void HelloWorld::recStartCallback(CCObject* pSender)
+namespace KLRInterface
 {
-    KLRInterface::startCapturing();
-}
+// 中略...
 
-void HelloWorld::recStopCallback(CCObject* pSender)
-{
-    KLRInterface::stopCapturing();
-}
+    void openPostViewController();
+```  
 
-```
-
-<a name="wiki-3.1.6"></a>
-
-#### 3.1.6 プレイ動画シェア画面 / 動画一覧画面 (Cocos2d-x)
-
-- ヘッダファイルのインクルード  
-`KLMPostVideoViewController.h`  
-`KLMPlayWebViewController.h`  
-`KLMNavigationController.h`  
-をインクルードします。
-
-```objectivec
-
-#include "KLMPostVideoViewController.h"
-#include "KLMPlayWebViewController.h"
-#include "KLMNavigationController.h"
+プレイ動画シェア画面の実装  
+ViewControllerのハンドリング処理をAppControllerに移譲します。
 
 ```
-
-- 録画されたプレイ動画シェア画面、動画一覧画面の表示には、  
-`KLMPostVideoViewController` / `KLMPlayWebViewController`を利用してください。  
-動画が存在しているかどうかを  
-`- (BOOL)hasMovie`  
-で判定することができ、`KLMPostVideoViewController`の表示可否の条件に含めてください。  
-`KLMPostVideoViewController`にはシェアタイトル、コメント、スコアを渡して表示することができます。
-
-- インターフェイスを作成し、ゲーム実装からLobiRecSDKを呼び出せるようにします。(c++)
-
-```objectivec
-
 void KLRInterface::openPostViewController()
 {
     AppController *app = (AppController*)[UIApplication sharedApplication].delegate;
@@ -587,6 +501,58 @@ void KLRInterface::openPostViewController()
         [app openPostViewController];
     }
 }
+```  
+
+<img src="images/rec/x_post_interface.png" />
+
+
+プレイ動画シェア画面のAppControllerでの実装  
+
+ヘッダファイルのインポート  
+
+```
+#import "KLMPostVideoViewController.h"
+#import "KLMNavigationController.h"
+```  
+
+録画されたプレイ動画シェア画面の表示には、  
+`KLMPostVideoViewController`を利用してください。  
+`KLMPostVideoViewController`にはシェアタイトル、コメント、スコア、カテゴリを渡して表示することができます。  
+
+
+```
+- (void)openPostViewController
+{
+    KLMPostVideoViewController *vc = [[[KLMPostVideoViewController alloc] init] autorelease];
+    vc.postTitle = @"タイトル";
+    vc.postDescriotion = @"説明";
+    vc.postScore = 100;
+    vc.postCategory = @"ステージ１";
+    KLMNavigationController *nc = [[KLMNavigationController alloc] initWithRootViewController:vc];
+    [viewController presentViewController:nc animated:YES completion:^{}];
+}
+```  
+
+<img src="images/rec/x_post_implement.png" />
+
+<a name="7"></a>
+
+## プログラムの実装 - リプレイ動画一覧画面
+
+リプレイ動画一覧画面のインターフェイス  
+
+```
+namespace KLRInterface
+{
+// 中略...
+
+    void openWebViewController();
+```  
+
+リプレイ動画一覧画面の実装  
+ViewControllerのハンドリング処理をAppControllerに移譲します。
+
+```
 void KLRInterface::openWebViewController()
 {
     AppController *app = (AppController*)[UIApplication sharedApplication].delegate;
@@ -594,33 +560,57 @@ void KLRInterface::openWebViewController()
         [app openWebViewController];
     }
 }
+```  
+
+<img src="images/rec/x_web_interface.png" />
+
+
+リプレイ動画一覧画面のAppControllerでの実装  
+
+ヘッダファイルのインポート  
 
 ```
+#import "KLMPlayWebViewController.h"
+#import "KLMNavigationController.h"
+```  
 
-<center><img src="images/rec/XCode-cocos2d-x_03.png" /></center>
-
-```objectivec
-
-// ゲーム内にプレイ動画シェア画面表示、動画一覧画面表示処理を実装します。
-    CCMenuItemFont *share  = CCMenuItemFont::create("Share", this, menu_selector(HelloWorld::openShareViewCallback));
-    CCMenuItemFont *web    = CCMenuItemFont::create("Web", this, menu_selector(HelloWorld::openWebViewCallback));
-
-// ... 中略
-
-void HelloWorld::openShareViewCallback(CCObject* pSender)
-{
-    KLRInterface::openPostViewController();
-}
-
-void HelloWorld::openWebViewCallback(CCObject* pSender)
-{
-    KLRInterface::openWebViewController();
-}
+リプレイ動画一覧画面の表示には、  
+`KLMPlayWebViewController`を利用してください。  
 
 ```
+- (void)openWebViewController
+{
+    KLMPlayWebViewController *vc = [[[KLMPlayWebViewController alloc] init] autorelease];
+    KLMNavigationController *nc = [[KLMNavigationController alloc] initWithRootViewController:vc];
+    [viewController presentViewController:nc animated:YES completion:^{}];
+}
+```  
 
-<a name="wiki-4"></a>
+<img src="images/rec/x_web_implement.png" />
 
-## 4 ゲーム録画におけるガイドライン
-[https://github.com/kayac/Lobi/wiki/developmentGuideline](https://github.com/kayac/Lobi/wiki/developmentGuideline)  
+
+<a name="8"></a>
+
+## プログラムの実装 - 通知のハンドリング
+
+Lobi Rec SDKでは以下のイベントで通知を行います。  
+適宜通知を受け取った際に処理してください。  
+
+- `NSString *const KLMDryingUpInStorageNotification;`  
+ゲーム録画ファイルの保存領域が100MB以下になった際に録画処理が停止され、userInfoにnilを格納して通知する通知名称です。  
+
+- `NSString *const KLMMovieCreatedNotification;`  
+ゲーム録画情報をサーバにPOSTした際に、userInfoに"url"をキーとした[http://play.lobi.co](http://play.lobi.co)のプレビューURLを格納して通知する通知名称です。  
+
+- `NSString *const KLMMovieCreatedErrorNotification;`  
+ゲーム録画情報をサーバにPOST中エラーが発生した際に、userInfoにnilを格納して通知する通知名称です。  
+
+- `NSString *const KLMMovieUploadedNotification;`  
+ゲーム録画ファイルをサーバにPOSTした際に、userInfoにnilを格納して通知する通知名称です。  
+
+- `NSString *const KLMMovieUploadedErrorNotification;`  
+ゲーム録画ファイルをサーバにPOSTエラーが発生した際に、userInfoにnilを格納して通知する通知名称です。  
+
+- `NSString *const KLMDismissingPostVideoViewControllerNotification;`  
+動画ポストviewControllerを閉じた時に、userInfoに動画のポスト処理の有無を格納して通知する通知名称です。  
 
