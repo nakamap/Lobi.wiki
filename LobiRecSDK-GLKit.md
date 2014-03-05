@@ -232,8 +232,7 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 `KLMVideoCapture`クラスの  
 `- (void)setCurrentContext:(EAGLContext*)context withGLView:(UIView*)glView`  
 に渡します。  
-
-`GLKView`コントローラクラスクラスにて、EAGLContextの生成後に実装してください。
+`GLKView`コントローラクラスクラスにて、EAGLContextの生成後、`EAGLContext`クラスの`setCurrentContext`が呼ばれた後に実装してください。  
 
 ```
 - (void)viewDidLoad
@@ -248,9 +247,13 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
     
     GLKView *view = (GLKView *)self.view;
     view.context = self.context;
-    view.drawableDepthFormat = GLKViewDrawableDepthFormat24;
 
+// 中略...
+
+    [self setupGL];
+    
     [[KLMVideoCapture sharedInstance] setCurrentContext:self.context withGLView:self.view];
+}
 ```  
 
 <img src="images/rec/implement_GLKView1.png" />  
@@ -398,8 +401,6 @@ UIButtonなどのセレクタに録画開始処理を実装してください。
 {
     static int const offset   = 20;
     static int const wipesize = 100;
-    CGFloat width  = [UIScreen mainScreen].bounds.size.width;
-    CGFloat height = [UIScreen mainScreen].bounds.size.height;
     
     // ゲームに自撮りワイプを表示します。
     [KLMVideoCapture sharedInstance].liveWipeStatus  = KLMWipeStatusInCamera;
@@ -408,14 +409,14 @@ UIButtonなどのセレクタに録画開始処理を実装してください。
     [KLMVideoCapture sharedInstance].wipeSquareSize  = wipesize;
     
     // ワイプのX座標を指定します。
-    [KLMVideoCapture sharedInstance].wipePositionX   = MAX(width, height) -offset -wipesize;
+    [KLMVideoCapture sharedInstance].wipePositionX   = offset;
     
     // ワイプのX座標を指定します。
     [KLMVideoCapture sharedInstance].wipePositionY   = offset;
     
     // 実況録音にマイク仕様を許可します。
     [KLMVideoCapture sharedInstance].micEnable       = YES;
-    
+
     // 実況録音のマイクボリュームを指定します。
     [KLMVideoCapture sharedInstance].micVolume       = 1;
     
