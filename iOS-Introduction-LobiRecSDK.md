@@ -8,6 +8,7 @@
 
 ## サンプルアプリケーションの確認
 
+Lobi Rec SDKは[https://github.com/kayac/Lobi](https://github.com/kayac/Lobi)にて管理されています。  
 Lobi Rec SDKが組み込まれたサンプルプロジェクトは以下の環境で用意されています。  
 
 - [Unity](#1.1)
