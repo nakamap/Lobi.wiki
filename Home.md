@@ -3,9 +3,9 @@ Lobi
 
 Rec SDK Document
 ----------------
-- [Rec SDK Development Guideline](./developmentGuideline)
-- [Cocos2d / Cocos2d-x](./iOS-LobiRecSDK-Docs)
-- [Unity](./Unity-LobiRecSDK-Docs)
+- [Lobi Rec SDKでできる事](./iOS-About-LobiRecSDK)
+- [Lobi Rec SDK導入までのフロー](./iOS-Introduction-LobiRecSDK)
+- [導入](./iOS-Introduction-LobiRecSDK#3)
 
 Ranking SDK Document
 --------------------

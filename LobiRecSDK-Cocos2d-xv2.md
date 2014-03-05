@@ -71,6 +71,9 @@ Lobi Rec SDKを利用するには、クライアントIDを用意する必要が
 LobiRecSDKライブラリを含むLobiRecSDKディレクトリををファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
 <img src="./images/rec/x_drag_lib.png" />  
 
+LobiRecSDKライブラリのheaderディレクトリをcocos2dx.xcodeprojに追加します。
+<img src="./images/rec/x_add_header.png" />  
+
 <a name="2.2"></a>
 
 ### 依存ライブラリの追加
