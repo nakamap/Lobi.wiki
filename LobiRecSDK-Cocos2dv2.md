@@ -492,23 +492,33 @@ CCMenuItemなどのアクションに録画終了処理を実装してくださ�
 で判定することができ、`KLMPostVideoViewController`の表示可否の条件に含めてください。  
 `KLMPostVideoViewController`にはシェアタイトル、コメント、スコア、カテゴリを渡して表示することができます。  
 
+また、プレイ動画シェア画面表示中はcocos2dのアニメーションを停止してください。  
+`presentViewController`メソッド、completionハンドラにてアニメーションの停止処理を実装してください。  
+`KLMPostVideoViewController`は、dismiss時にプロパティのcompletionBlockを実行します。  
+当該処理にてcocos2dのアニメーションの開始処理を実装してください。  
+
 CCMenuItemなどのアクションにシェア画面の表示を実装してください。  
 
 ```objectivec
     CCMenuItem *share = [CCMenuItemFont itemWithString:@"Share" block:^(id sender) {
-        if ([[KLMVideoCapture sharedInstance] hasMovie])
+        if (![[KLMVideoCapture sharedInstance] isCapturing] && [[KLMVideoCapture sharedInstance] hasMovie])
         {
-            // プレイ動画シェア画面の表示
             KLMPostVideoViewController *vc = [[[KLMPostVideoViewController alloc] init] autorelease];
             vc.postTitle = @"プレイ動画をシェアします！";
             vc.postDescriotion = @"神懸ったこの華麗なプレイ。やばい。";
             vc.postScore = 100;
-            vc.postCategory = @"stage1";
+            vc.postCategory = @"";
+            vc.hidePostAnotation = NO;
+            vc.completionBlock = ^{
+                [[CCDirector sharedDirector] startAnimation];
+            };
             KLMNavigationController *nc = [[[KLMNavigationController alloc] initWithRootViewController:vc] autorelease];
             AppController *app = (AppController*)[UIApplication sharedApplication].delegate;
-            [app.navController presentViewController:nc animated:YES completion:^{}];
+            [app.navController presentViewController:nc animated:YES completion:^{
+                [[CCDirector sharedDirector] stopAnimation];
+            }];
         }
-    }];
+	}];
 ```  
 <img src="images/rec/implement_KLMPostVideoViewController.png" />
 
@@ -523,15 +533,27 @@ CCMenuItemなどのアクションにシェア画面の表示を実装してく�
 #import "KLMNavigationController.h"
 ```  
 
+また、プレイ動画シェア画面表示中はcocos2dのアニメーションを停止してください。  
+`presentViewController`メソッド、completionハンドラにてアニメーションの停止処理を実装してください。  
+`KLMPlayWebViewController`は、dismiss時にプロパティのcompletionBlockを実行します。  
+当該処理にてcocos2dのアニメーションの開始処理を実装してください。  
+
 CCMenuItemなどのアクションにリプレイ動画一覧表示処理を実装してください。  
 
 ```objectivec
-    CCMenuItem *web = [CCMenuItemFont itemWithString:@"Web" block:^(id sender) {
-        KLMPlayWebViewController *vc = [[[KLMPlayWebViewController alloc] init] autorelease];
-        KLMNavigationController *nc = [[[KLMNavigationController alloc] initWithRootViewController:vc] autorelease];
-        AppController *app = (AppController*)[UIApplication sharedApplication].delegate;
-        [app.navController presentViewController:nc animated:YES completion:^{}];
-    }];
+	CCMenuItem *web = [CCMenuItemFont itemWithString:@"Web" block:^(id sender) {
+		if (![[KLMVideoCapture sharedInstance] isCapturing]) {
+			KLMPlayWebViewController *vc = [[[KLMPlayWebViewController alloc] init] autorelease];
+			KLMNavigationController *nc = [[[KLMNavigationController alloc] initWithRootViewController:vc] autorelease];
+			vc.completionBlock = ^{
+				[[CCDirector sharedDirector] startAnimation];
+			};
+			AppController *app = (AppController*)[UIApplication sharedApplication].delegate;
+			[app.navController presentViewController:nc animated:YES completion:^{
+				[[CCDirector sharedDirector] stopAnimation];
+			}];
+		}
+	}];
 ```  
 
 <img src="images/rec/implement_KLMPlayWebViewController.png" />

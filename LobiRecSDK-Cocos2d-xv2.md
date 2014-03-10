@@ -522,6 +522,11 @@ void KLRInterface::openPostViewController()
 `KLMPostVideoViewController`を利用してください。  
 `KLMPostVideoViewController`にはシェアタイトル、コメント、スコア、カテゴリを渡して表示することができます。  
 
+また、プレイ動画シェア画面表示中はcocos2dのアニメーションを停止してください。  
+`presentViewController`メソッド、completionハンドラにてアニメーションの停止処理を実装してください。  
+`KLMPostVideoViewController`は、dismiss時にプロパティのcompletionBlockを実行します。  
+当該処理にてcocos2dのアニメーションの開始処理を実装してください。
+
 
 ```objectivec
 - (void)openPostViewController
@@ -531,8 +536,13 @@ void KLRInterface::openPostViewController()
     vc.postDescriotion = @"説明";
     vc.postScore = 100;
     vc.postCategory = @"ステージ１";
+    vc.completionBlock = ^{
+        cocos2d::CCDirector::sharedDirector()->startAnimation();
+    };
     KLMNavigationController *nc = [[KLMNavigationController alloc] initWithRootViewController:vc];
-    [viewController presentViewController:nc animated:YES completion:^{}];
+    [viewController presentViewController:nc animated:YES completion:^{
+        cocos2d::CCDirector::sharedDirector()->stopAnimation();
+    }];
 }
 ```  
 
@@ -580,12 +590,22 @@ void KLRInterface::openWebViewController()
 リプレイ動画一覧画面の表示には、  
 `KLMPlayWebViewController`を利用してください。  
 
+また、プレイ動画シェア画面表示中はcocos2dのアニメーションを停止してください。  
+`presentViewController`メソッド、completionハンドラにてアニメーションの停止処理を実装してください。  
+`KLMPlayWebViewController`は、dismiss時にプロパティのcompletionBlockを実行します。  
+当該処理にてcocos2dのアニメーションの開始処理を実装してください。
+
 ```objectivec
 - (void)openWebViewController
 {
     KLMPlayWebViewController *vc = [[[KLMPlayWebViewController alloc] init] autorelease];
+    vc.completionBlock = ^{
+        cocos2d::CCDirector::sharedDirector()->startAnimation();
+    };
     KLMNavigationController *nc = [[KLMNavigationController alloc] initWithRootViewController:vc];
-    [viewController presentViewController:nc animated:YES completion:^{}];
+    [viewController presentViewController:nc animated:YES completion:^{
+        cocos2d::CCDirector::sharedDirector()->stopAnimation();
+    }];
 }
 ```  
 

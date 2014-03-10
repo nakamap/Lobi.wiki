@@ -489,23 +489,33 @@ CCButtonなどのセレクタに録画終了処理を実装してください。
 で判定することができ、`KLMPostVideoViewController`の表示可否の条件に含めてください。  
 `KLMPostVideoViewController`にはシェアタイトル、コメント、スコア、カテゴリを渡して表示することができます。  
 
+また、プレイ動画シェア画面表示中はcocos2dのアニメーションを停止してください。  
+`presentViewController`メソッド、completionハンドラにてアニメーションの停止処理を実装してください。  
+`KLMPlayWebViewController`は、dismiss時にプロパティのcompletionBlockを実行します。  
+当該処理にてcocos2dのアニメーションの開始処理を実装してください。  
+
 CCButtonなどのセレクタにシェア画面の表示を実装してください。  
 
 ```objectivec
     if ([[KLMVideoCapture sharedInstance] hasMovie])
     {
-        // プレイ動画シェア画面の表示
-        KLMPostVideoViewController *vc = [[[KLMPostVideoViewController alloc] init] autorelease];
+		KLMPostVideoViewController *vc = [[[KLMPostVideoViewController alloc] init] autorelease];
         vc.postTitle = @"プレイ動画をシェアします！";
         vc.postDescriotion = @"神懸ったこの華麗なプレイ。やばい。";
         vc.postScore = 100;
-        vc.postCategory = @"stage1";
+        vc.postCategory = @"";
+        vc.hidePostAnotation = NO;
+        vc.completionBlock = ^{
+            [[CCDirector sharedDirector] startAnimation];
+        };
         KLMNavigationController *nc = [[[KLMNavigationController alloc] initWithRootViewController:vc] autorelease];
         AppController *app = (AppController*)[UIApplication sharedApplication].delegate;
-        [app.navController presentViewController:nc animated:YES completion:^{}];
+        [app.navController presentViewController:nc animated:YES completion:^{
+            [[CCDirector sharedDirector] stopAnimation];
+        }];
     }
 ```  
-<img src="images/rec/v3_implement_KLMPostVideoViewController.png" />
+<img src="images/rec/x_post_implement.png" />
 
 <a name="7"></a>
 
@@ -523,11 +533,16 @@ CCButtonなどのセレクタにリプレイ動画一覧表示処理を実装し
 ```objectivec
 	KLMPlayWebViewController *vc = [[[KLMPlayWebViewController alloc] init] autorelease];
 	KLMNavigationController *nc = [[[KLMNavigationController alloc] initWithRootViewController:vc] autorelease];
+	vc.completionBlock = ^{
+		[[CCDirector sharedDirector] startAnimation];
+	};
 	AppController *app = (AppController*)[UIApplication sharedApplication].delegate;
-	[app.navController presentViewController:nc animated:YES completion:^{}];
+	[app.navController presentViewController:nc animated:YES completion:^{
+		[[CCDirector sharedDirector] stopAnimation];
+	}];
 ```  
 
-<img src="images/rec/v3_implement_KLMPlayWebViewController.png" />
+<img src="images/rec/x_web_implement.png" />
 
 
 <a name="8"></a>
