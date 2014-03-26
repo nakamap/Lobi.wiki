@@ -1,13 +1,13 @@
 - [Lobi SDKでできる事](#1)  
-	- [Lobi チャット SDKでできる事](#2)  
-	- [Lobi Rec SDKでできる事](#3)  
-	- [Lobi ランキング SDKでできる事](#4)  
+	- [Lobi チャットでできる事](#2)  
+	- [Lobi Recでできる事](#3)  
+	- [Lobi ランキングでできる事](#4)  
 
 <a name="1"></a>
 
 # Lobi SDKでできる事
 
-Lobi SDKは、ゲームアプリ開発者の皆様向けに開発・運用をサポートする３つのフレームワークを用意しています。  
+Lobi SDKでは、ゲームアプリ開発者の皆様向けに開発・運用をサポートする３つのフレームワークを用意しています。  
 
 ## ３つのフレームワーク
 
@@ -53,25 +53,26 @@ Lobi SDKは、ゲームアプリ開発者の皆様向けに開発・運用をサ
 - ランキング
 
 <img src="./images/modularize/profile01.png">
-<img src="./images/modularize/profile02.png">
+<img src="./images/modularize/profile02.png">  
+
 <img src="./images/modularize/profile03.png">
-<img src="./images/modularize/profile04.png">
+<img src="./images/modularize/profile04.png">  
 
 <a name="2"></a>
-## Lobi チャット SDK
+## Lobi チャット
 
 ゲームの中で使えるチャットツールを提供します。  
-[Lobi チャット SDKでできる事](./iOS-About-LobiChatSDK)
+[Lobi チャットでできる事](./iOS-About-LobiChatSDK)
 
 <a name="3"></a>
-## Lobi Rec SDK
+## Lobi Rec
 
 ゲーム実況録画機能を提供します。  
-[Lobi Rec SDKでできる事](./iOS-About-LobiRecSDK)
+[Lobi Recでできる事](./iOS-About-LobiRecSDK)
 
 <a name="4"></a>
-## Lobi ランキング SDK
+## Lobi ランキング
 
 iOS / Android 両プラットフォームで見られるゲームランキングを提供します。  
-[Lobi ランキング SDKでできる事](./iOS-About-LobiRankingSDK)
+[Lobi ランキングでできる事](./iOS-About-LobiRankingSDK)
 

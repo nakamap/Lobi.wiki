@@ -1,0 +1,103 @@
+- [Lobi ランキングSDKでできる事](#1)  
+- [Lobi ランキングSDK 機能一覧](#2) 
+- [導入済みアプリケーションの紹介](#3) 
+
+＞次のドキュメントは[Lobi ランキングSDK導入までのフロー](./iOS-Introduction-LobiRankingSDK)です。  
+
+<a name="1"></a>
+
+# Lobi ランキングSDKでできる事
+
+Lobi ランキングではゲームシステムを変更すること無くiOS / Android 両プラットフォームで見られるゲームランキングを提供します。  
+
+<img src="./images/ranking/all.png" />
+
+<a name="2"></a>
+
+## Lobi Rec SDK 機能
+
+- [1. ランキング一覧表示](#2.1)  
+- [2. ランキング詳細表示](#2.2)  
+- [3. ランキングAPIの利用](#2.3)  
+- [4. 追い抜き通知](#2.4)  
+
+----
+
+<a name="2.1"></a>
+
+### 1. ランキング一覧表示
+
+- ゲーム内のランキング全てを一覧で表示します。各ランキングにはタイトルとアイコンを設定することができます。  
+
+<img src="./images/ranking/rankinglist.png">  
+
+
+<a name="2.2"></a>
+
+### 2. ランキング詳細表示
+
+- ランキングの種類
+	- 全て
+	- 今日
+	- 今週
+	- 先週
+
+<img src="./images/ranking/all.png">
+<img src="./images/ranking/today.png">  
+<img src="./images/ranking/thisweek.png">
+<img src="./images/ranking/lastweek.png">  
+
+- 表示形式
+	- 整数値: (123)
+	- 固定小数点: (小数点第1桁 0.1)
+	- 固定小数点: (小数点第2桁 0.01)
+	- 固定小数点: (小数点第3桁 0.001)
+	- 時間: (分 00:00)
+	- 時間: (秒 00:00:00)
+	- 時間: (ミリ秒 固定小数点第3桁 00:00:00.000)
+
+<a name="2.3"></a>
+
+### 3. ランキングAPIの利用
+
+ランキングの送受信はLobiランキングフレームワークの公開APIをご利用いただけます。  
+APIによるランキング取得機能により、デフォルトのリーダーボードを使わずに、カスタマイズしたリーダーボードを実装することができます。
+
+<img src="./images/ranking/api.png">  
+<img src="./images/ranking/tapnin2.png">  
+
+
+<a name="2.4"></a>
+
+### 4. 追い抜き通知
+
+友だちのプレイヤーのスコアを追い抜いたり、追いぬかれたりするとお知らせ機能で対象のプレイヤーに通知されます。  
+
+<img src="./images/ranking/notice.png">  
+
+<a name="3"></a>
+
+## 導入済みアプリケーションの紹介
+
+以下の導入済みアプリよりLobi Ranking SDKを体験することができます。  
+
+
+- <a href="https://itunes.apple.com/jp/app/id654858084?mt=8" target="_blank">タップ忍者２</a>  
+<a href="https://itunes.apple.com/jp/app/id654858084?mt=8" target="_blank"><img src="./images/ranking/tapnin2.png" /></a>  
+App Store Best of 2012で入賞したあのタップ忍者の続編がついに登場じゃ!!!!ハマりすぎに要注意じゃ！！  
+
+- <a href="https://itunes.apple.com/jp/app/id655517893?mt=8" target="_blank">すぐツモ</a>  
+<a href="https://itunes.apple.com/jp/app/id655517893?mt=8" target="_blank"><img src="./images/ranking/sugutsumo.jpg" /></a>  
+1分でツモォ！？  
+今すぐツモって点棒ざくざく！！  
+速攻タイプの麻雀ゲームが登場！  
+
+
+- <a href="https://itunes.apple.com/jp/app/id649640491?mt=8" target="_blank">英雄になりたい！ダッシュ</a>  
+<a href="https://itunes.apple.com/jp/app/id649640491?mt=8" target="_blank"><img src="./images/ranking/herodash.jpg" /></a>  
+登録不要&無料で楽しめる、指一本で遊ぶ  
+新感覚のバトル×ジャンプアクションゲーム！！  
+
+----
+
+＞次のドキュメントは[Lobi Ranking SDK導入までのフロー](./iOS-Introduction-LobiRankingSDK)です。  

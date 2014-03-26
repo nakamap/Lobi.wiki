@@ -91,7 +91,7 @@
 <img src="./images/rec/share_on_list_screen.png">
 
 
-- ゲームリプレイ動画はスマホのブラウザ、PCのブラウザより[https://play.lobi.co/videos](https://play.lobi.co/videos)にて閲覧することができます。  
+- ゲームリプレイ動画はスマホのブラウザ、PCのブラウザより[Lobi Play](https://play.lobi.co/videos)にて閲覧することができます。  
 <img src="./images/rec/public_list_screen.png">  
 
 - リプレイ動画サイトではiTunes Store / Google Playへのリンクが表示されます。  
