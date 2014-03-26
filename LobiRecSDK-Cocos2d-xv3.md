@@ -593,12 +593,15 @@ void KLRInterface::openWebViewController()
 また、プレイ動画シェア画面表示中はcocos2dのアニメーションを停止してください。  
 `presentViewController`メソッド、completionハンドラにてアニメーションの停止処理を実装してください。  
 `KLMPlayWebViewController`は、dismiss時にプロパティのcompletionBlockを実行します。  
+`KLMPlayWebViewController`は、defaultViewをプロパティに保持し、起動画面の初期表示を指定することができます。  
+
 当該処理にてcocos2dのアニメーションの開始処理を実装してください。
 
 ```objectivec
 - (void)openWebViewController
 {
     KLMPlayWebViewController *vc = [[[KLMPlayWebViewController alloc] init] autorelease];
+    vc.defaultView = KLMPlayWebViewProfile;
     vc.completionBlock = ^{
         cocos2d::CCDirector::sharedDirector()->startAnimation();
     };

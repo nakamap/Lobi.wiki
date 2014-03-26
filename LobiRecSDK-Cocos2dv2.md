@@ -536,6 +536,8 @@ CCMenuItemなどのアクションにシェア画面の表示を実装してく�
 また、プレイ動画シェア画面表示中はcocos2dのアニメーションを停止してください。  
 `presentViewController`メソッド、completionハンドラにてアニメーションの停止処理を実装してください。  
 `KLMPlayWebViewController`は、dismiss時にプロパティのcompletionBlockを実行します。  
+`KLMPlayWebViewController`は、defaultViewをプロパティに保持し、起動画面の初期表示を指定することができます。  
+
 当該処理にてcocos2dのアニメーションの開始処理を実装してください。  
 
 CCMenuItemなどのアクションにリプレイ動画一覧表示処理を実装してください。  
@@ -543,7 +545,8 @@ CCMenuItemなどのアクションにリプレイ動画一覧表示処理を実�
 ```objectivec
 	CCMenuItem *web = [CCMenuItemFont itemWithString:@"Web" block:^(id sender) {
 		if (![[KLMVideoCapture sharedInstance] isCapturing]) {
-			KLMPlayWebViewController *vc = [[[KLMPlayWebViewController alloc] init] autorelease];
+			KLMPlayWebViewController *vc = [[[KLMPlayWebViewController alloc] init] 			autorelease];
+			vc.defaultView = KLMPlayWebViewProfile;
 			KLMNavigationController *nc = [[[KLMNavigationController alloc] initWithRootViewController:vc] autorelease];
 			vc.completionBlock = ^{
 				[[CCDirector sharedDirector] startAnimation];
