@@ -2,7 +2,7 @@
 - [Lobi ランキングSDK 機能一覧](#2) 
 - [導入済みアプリケーションの紹介](#3) 
 
-＞次のドキュメントは[Lobi ランキングSDK導入までのフロー](./iOS-Introduction-LobiSDK)です。  
+＞次のドキュメントは[Lobi SDK導入までのフロー](./iOS-Introduction-LobiSDK)です。  
 
 <a name="1"></a>
 
@@ -102,4 +102,4 @@ App Store Best of 2012で入賞したあのタップ忍者の続編がついに�
 
 ----
 
-＞次のドキュメントは[Lobi Ranking SDK導入までのフロー](./iOS-Introduction-LobiSDK)です。  
+＞次のドキュメントは[Lobi SDK導入までのフロー](./iOS-Introduction-LobiSDK)です。  

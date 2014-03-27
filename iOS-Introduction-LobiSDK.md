@@ -1,18 +1,28 @@
 # Lobi SDK導入までのフロー
-
-- [サンプルアプリケーションの確認](#1)
-- [Lobi Developer アカウント登録](#2)
-- [導入](#3)
+- [対応開発環境について](#1)
+- [サンプルアプリケーションの確認](#2)
+- [Lobi Developer アカウント登録](#3)
+- [導入](#4)
 
 <a name="1"></a>
+
+## 対応開発環境について
+
+Lobi SDKはCocoa Touch Frameworkを始め、Unity / Cocos2d / Cocos2d-x などの開発環境に対応しています。  
+
+<img src="./images/modularize/support.png" />  
+
+※Lobi RecフレームワークはOpenGLでの描画処理を行ったアプリケーションに対応しています。
+
+<a name="2"></a>
 
 ## サンプルアプリケーションの確認
 
 Lobi SDKは[https://github.com/kayac/Lobi](https://github.com/kayac/Lobi)にて管理されています。  
 Lobi SDKが組み込まれたサンプルプロジェクトは以下の環境で用意されています。  
 
-- [Cocos2d / Cocos2d-x](#1.1)
-- [GLKit](#1.2)
+- [Cocos2d / Cocos2d-x](#2.1)
+- [GLKit](#2.2)
 
 [zipファイルでダウンロード](https://github.com/kayac/Lobi/archive/master.zip)  
 または  
@@ -21,7 +31,7 @@ git clone git@github.com:kayac/Lobi.git
 ```  
 コマンドにてcloneしてご利用ください。  
 
-<a name="1.1"></a>
+<a name="2.1"></a>
 
 ### Cocos2d / Cocos2d-x サンプルプロジェクトの確認について
 
@@ -33,7 +43,7 @@ git clone git@github.com:kayac/Lobi.git
 <img src="./images/modularize/cocos2d_sample.png" />  
 
 
-<a name="1.2"></a>
+<a name="2.2"></a>
 
 ### GLKitサンプルプロジェクトの確認について
 
@@ -42,14 +52,14 @@ GLKit/GLKitTest.xcodeprojよりご確認いただけます。
 <img src="./images/modularize/GLKit_sample.png" />  
 
 
-<a name="2"></a>
+<a name="3"></a>
 
 ## Lobi Developer アカウント登録
 
-- [アカウント登録 / アプリケーション登録](#2.1)
-- [Client IDの発行](#2.2)
+- [アカウント登録 / アプリケーション登録](#3.1)
+- [Client IDの発行](#3.2)
 
-<a name="2.1"></a>
+<a name="3.1"></a>
 
 ### アカウント登録 / アプリケーション登録
 
@@ -65,7 +75,7 @@ LobiSDKのアカウント登録は
 
 Lobi SDKのご利用はアカウント登録後、[ダッシュボード](https://developer.lobi.co/myapps)ページ内にて利用する機能（チャット・REC・ランキング）を登録してください。
 
-<a name="2.2"></a>
+<a name="3.2"></a>
 
 ### Client IDの発行 
 
@@ -75,7 +85,7 @@ Lobi SDKのご利用はアカウント登録後、[ダッシュボード](https:
 このClient IDは、導入時にプログラムコード内に記述する必要があるIDです。  
 
 
-<a name="3"></a>
+<a name="4"></a>
 
 ## 導入
 
