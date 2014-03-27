@@ -124,4 +124,4 @@ App Store Best of 2012で入賞したあのタップ忍者の続編がついに�
 <a name="6"></a>
 ## Lobi SDK導入までのフロー
 
-[Lobi SDK導入フローについてもっと詳しく！(iOS)](./iOS/Introduction-LobiSDK)  
+[Lobi SDK導入フローについてもっと詳しく！(iOS)](./iOS-Introduction-LobiSDK)  
