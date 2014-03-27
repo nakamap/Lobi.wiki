@@ -62,17 +62,24 @@ Lobi SDKでは、ゲームアプリ開発者の皆様向けに開発・運用を
 ## Lobi チャット
 
 ゲームの中で使えるチャットツールを提供します。  
-[Lobi チャットでできる事](./iOS-About-LobiChatSDK)
+[Lobi チャットでできる事](./iOS-About-LobiChatSDK)  
+[Lobi SDK導入までのフロー](./iOS-Introduction-LobiSDK)  
+[導入]()  
 
 <a name="3"></a>
 ## Lobi Rec
 
 ゲーム実況録画機能を提供します。  
-[Lobi Recでできる事](./iOS-About-LobiRecSDK)
+[Lobi Recでできる事](./iOS-About-LobiRecSDK)  
+[Lobi SDK導入までのフロー](./iOS-Introduction-LobiSDK)  
+[導入]()  
 
 <a name="4"></a>
 ## Lobi ランキング
 
 iOS / Android 両プラットフォームで見られるゲームランキングを提供します。  
-[Lobi ランキングでできる事](./iOS-About-LobiRankingSDK)
+[Lobi ランキングでできる事](./iOS-About-LobiRankingSDK)  
+[Lobi SDK導入までのフロー](./iOS-Introduction-LobiSDK)  
+[導入]()  
+
 
