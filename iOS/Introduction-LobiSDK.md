@@ -10,7 +10,7 @@
 
 Lobi SDKはCocoa Touch Frameworkを始め、Unity / Cocos2d / Cocos2d-x などの開発環境に対応しています。  
 
-<img src="./images/modularize/support.png" />  
+<img src="images/modularize/support.png" />  
 
 ※Lobi RecフレームワークはOpenGLでの描画処理を行ったアプリケーションに対応しています。
 
@@ -40,7 +40,7 @@ git clone git@github.com:kayac/Lobi.git
 - Cocos2d-x
 	- cocos2d-x/projects/LobiSDKSample/proj.ios/LobiSDKSample.xcodeprojよりご確認いただけます。 
 	 
-<img src="./images/modularize/cocos2d_sample.png" />  
+<img src="images/modularize/cocos2d_sample.png" />  
 
 
 <a name="2.2"></a>
@@ -49,7 +49,7 @@ git clone git@github.com:kayac/Lobi.git
 
 GLKit/GLKitTest.xcodeprojよりご確認いただけます。  
 
-<img src="./images/modularize/GLKit_sample.png" />  
+<img src="images/modularize/GLKit_sample.png" />  
 
 
 <a name="3"></a>

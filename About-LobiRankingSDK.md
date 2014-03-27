@@ -111,19 +111,17 @@ App Store Best of 2012で入賞したあのタップ忍者の続編がついに�
 
 ゲームの中で使えるチャットツールを提供します。  
 
-[Lobi チャットでできる事をもっと詳しく！](./iOS-About-LobiChatSDK)  
+[Lobi チャットでできる事をもっと詳しく！](./About-LobiChatSDK)  
 
 <a name="5"></a>
 ## Lobi Rec
 
 ゲーム実況録画機能を提供します。  
 
-[Lobi Recでできる事もっと詳しく！](./iOS-About-LobiRecSDK)  
+[Lobi Recでできる事もっと詳しく！](./About-LobiRecSDK)  
 
 
 <a name="6"></a>
 ## Lobi SDK導入までのフロー
 
-[Lobi SDK導入フローについてもっと詳しく！](./iOS-Introduction-LobiSDK)  
-
-
+[Lobi SDK導入フローについてもっと詳しく！(iOS)](./iOS/Introduction-LobiSDK)  
