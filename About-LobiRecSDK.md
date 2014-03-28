@@ -6,10 +6,9 @@
 
 ----
 
-- [Lobi チャットでできる事](#6)  
-- [Lobi ランキングでできる事](#7)  
-- [Lobi SDK導入までのフロー](#8)  
-
+- [Lobi SDK導入までのフロー](#6)  
+- [Lobi チャットでできる事](#7)  
+- [Lobi ランキングでできる事](#8)  
 
 <a name="1"></a>
 
@@ -83,7 +82,7 @@
 <a name="2.5"></a>
 
 ### 5. リプレイ動画サイトの提供
-- シェアされたゲームリプレイ動画はリプレイ動画サイトに投稿され、ゲーム内で閲覧することができます。  
+- シェアされたゲームリプレイ動画は[Lobi Play](https://play.lobi.co/videos)に投稿され、ゲーム内で閲覧することができます。  
 <img src="./images/rec/game_to_list_screen.png">
 <img src="./images/rec/list_screen.png">  
 <img src="./images/rec/detail_screen.png">
@@ -182,7 +181,7 @@ RPG史上、最も速く動ける主人公!
 
 ## ゲーム録画における留意事項(iOS)
 
-アプリ制作のガイドラインとして以下に留意して実装をしてください。  
+アプリの制作において以下のAppleのガイドラインに留意して実装をしてください。  
 [https://developer.apple.com/appstore/resources/approval/guidelines.html](https://developer.apple.com/appstore/resources/approval/guidelines.html)  
 
 抜粋    
@@ -201,20 +200,24 @@ LobiRecSDKでは、録画されたデータを"送信する前"に以下URL利�
 
 
 <a name="6"></a>
+## Lobi SDK導入までのフロー
+
+[Lobi SDK導入フローについてもっと詳しく！(iOS)](./iOS-Introduction-LobiSDK)  
+[Lobi RECの実装・導入(iOS)](./iOS-Implement-LobiRecSDK)  
+
+----
+
+<a name="7"></a>
 ## Lobi チャット
 
 ゲームの中で使えるチャットツールを提供します。  
 
 [Lobi チャットでできる事をもっと詳しく！](./About-LobiChatSDK)  
 
-<a name="7"></a>
+<a name="8"></a>
 ## Lobi ランキング
 
 iOS / Android 両プラットフォームで見られるゲームランキングを提供します。  
 
 [Lobi ランキングでできる事もっと詳しく！](./About-LobiRankingSDK)  
 
-<a name="8"></a>
-## Lobi SDK導入までのフロー
-
-[Lobi SDK導入フローについてもっと詳しく！(iOS)](./iOS-Introduction-LobiSDK)  

@@ -21,17 +21,29 @@ Lobi SDKはCocoa Touch Frameworkを始め、Unity / Cocos2d / Cocos2d-x など�
 Lobi SDKは[https://github.com/kayac/Lobi](https://github.com/kayac/Lobi)にて管理されています。  
 Lobi SDKが組み込まれたサンプルプロジェクトは以下の環境で用意されています。  
 
-- [Cocos2d / Cocos2d-x](#2.1)
-- [GLKit](#2.2)
+- [Unity](#2.1)  
+- [Cocos2d / Cocos2d-x](#2.2)  
+- [Cocoa Touch Framework GLKit](#2.3)  
+
 
 [zipファイルでダウンロード](https://github.com/kayac/Lobi/archive/master.zip)  
 または  
 ```
 git clone git@github.com:kayac/Lobi.git
 ```  
-コマンドにてcloneしてご利用ください。  
+gitコマンドにてcloneしてご利用ください。  
 
 <a name="2.1"></a>
+
+### Unityサンプルプロジェクトの確認について
+
+gitのファイルサイズの制限のため分割ファイルで提供させて頂いています。  
+Unity_Xcodeディレクトリ内の cat_sample.sh を起動し、sample.zipを生成してください。  
+sample.zipを解凍し、sampleディレクトリ内のUnity-iPhone.xcodeprojよりご確認いただけます。  
+
+<img src="images/rec/unity_sample.png" />  
+
+<a name="2.2"></a>
 
 ### Cocos2d / Cocos2d-x サンプルプロジェクトの確認について
 
@@ -43,7 +55,7 @@ git clone git@github.com:kayac/Lobi.git
 <img src="images/modularize/cocos2d_sample.png" />  
 
 
-<a name="2.2"></a>
+<a name="2.3"></a>
 
 ### GLKitサンプルプロジェクトの確認について
 
@@ -103,13 +115,8 @@ Lobi SDKのご利用はアカウント登録後、[ダッシュボード](https:
 - Client IDの発行  
 
 の完了後、導入アプリへのプログラム実装詳細の説明を行います。  
-導入するアプリの開発環境を以下から参照してください。
 
-- [Cocos2d (v2.x)](./LobiRecSDK-Cocos2dv2)
-- [Cocos2d (v3.x)](./LobiRecSDK-Cocos2dv3)
-- [Cocos2d-x (v2.x)(v3.x)](./LobiRecSDK-Cocos2d-xv2)
-- [GLKit](./LobiRecSDK-GLKit)
-
-
-
+- [Lobi チャットの実装・導入(iOS)](./iOS-Implement-LobiChatSDK)  
+- [Lobi RECの実装・導入(iOS)](./iOS-Implement-LobiRecSDK)  
+- [Lobi ランキングの実装・導入(iOS)](./iOS-Implement-LobiRankingSDK)  
 

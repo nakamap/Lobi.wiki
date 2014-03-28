@@ -3,11 +3,9 @@
 - [導入済みアプリケーションの紹介](#3) 
 
 ----
-
-- [Lobi チャットでできる事](#4)  
-- [Lobi Recでできる事](#5)  
-- [Lobi SDK導入までのフロー](#6)  
-
+- [Lobi SDK導入までのフロー](#4)  
+- [Lobi チャットでできる事](#5)  
+- [Lobi Recでできる事](#6)  
 
 <a name="1"></a>
 
@@ -105,15 +103,22 @@ App Store Best of 2012で入賞したあのタップ忍者の続編がついに�
 登録不要&無料で楽しめる、指一本で遊ぶ  
 新感覚のバトル×ジャンプアクションゲーム！！  
 
-
 <a name="4"></a>
+## Lobi SDK導入までのフロー
+
+[Lobi SDK導入フローについてもっと詳しく！(iOS)](./iOS-Introduction-LobiSDK)  
+[Lobi ランキングの実装・導入(iOS)](./iOS-Implement-LobiRankingSDK)  
+
+----
+
+<a name="5"></a>
 ## Lobi チャット
 
 ゲームの中で使えるチャットツールを提供します。  
 
 [Lobi チャットでできる事をもっと詳しく！](./About-LobiChatSDK)  
 
-<a name="5"></a>
+<a name="6"></a>
 ## Lobi Rec
 
 ゲーム実況録画機能を提供します。  
@@ -121,7 +126,3 @@ App Store Best of 2012で入賞したあのタップ忍者の続編がついに�
 [Lobi Recでできる事もっと詳しく！](./About-LobiRecSDK)  
 
 
-<a name="6"></a>
-## Lobi SDK導入までのフロー
-
-[Lobi SDK導入フローについてもっと詳しく！(iOS)](./iOS-Introduction-LobiSDK)  
