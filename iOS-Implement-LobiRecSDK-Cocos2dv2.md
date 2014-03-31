@@ -337,7 +337,7 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 }
 ```  
 
-<img src="images/modularize/rec-common06.png" />  
+<img src="images/modularize/rec-common10.png" />  
 
 <a name="4.7"></a>
 
@@ -383,7 +383,7 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 }
 ```  
 
-<img src="images/modularize/rec-common07.png" />  
+<img src="images/modularize/rec-common11.png" />  
 
 <a name="5"></a>
 
