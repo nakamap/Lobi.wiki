@@ -19,6 +19,10 @@
 
 ## GLKit 導入準備
 
+LobiRECフレームワークではiOSアプリにゲーム実況録画機能を提供します。  
+
+- 対応OS: iOS 5.1 またはそれ以降のバージョン  
+- 対応アーキテクチャ: armv7, armv7s, arm64
 - 事前に用意いただくファイル・情報
     - LobiCoreフレームワーク・バンドル (LobiSDK統合フレームワーク)
     - LobiRecフレームワーク・バンドル
@@ -173,8 +177,6 @@ LobiSDKのチャットやプロフィール画面などを表示するために�
     [LobiCore setRootViewController:viewController];
 
 ```  
-
-<img src="images/modularize/common06.png" />  
 
 
 <a name="3.3"></a>
