@@ -1,8 +1,8 @@
-# Cocos2d v2.x Lobi Rec SDK 導入手順書
+# Cocos2d Lobi Rec SDK 導入手順書
 
 <img src="images/modularize/rec-common08.png" />  
 
-- [Cocos2d v2.x 導入準備](#1)
+- [Cocos2d 導入準備](#1)
 - [Xcodeプロジェクトへのライブラリ追加・プロジェクト設定](#2)
 - [プログラムの実装 - Lobi Rec初期化処理](#3)
 - [プログラムの実装 - 録画コードの挿入](#4)
@@ -18,7 +18,7 @@
 - [Lobi SDK導入までのフロー](./iOS-Introduction-LobiSDK)  
 <a name="1"></a>
 
-## Cocos2d (v2.x) 導入準備
+## Cocos2d 導入準備
 
 - 事前に用意いただくファイル・情報
     - LobiCoreフレームワーク・バンドル (LobiSDK統合フレームワーク)
@@ -431,7 +431,8 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 - `@property (nonatomic, assign) NSUInteger capturePerFrame;`  
 レンダリングループのフレームに対してゲーム録画ファイルに出力する回数を設定します。  
 
-CCMenuItemなどのアクションに録画開始処理を実装してください。  
+v2.x - CCMenuItemなどのアクションに録画開始処理を実装してください。  
+v3.x - CCButtonなどのアクションに録画開始処理を実装してください。  
 
 ```objectivec
     CCMenuItem *record = [CCMenuItemFont itemWithString:@"Record" block:^(id sender) {
@@ -458,7 +459,8 @@ CCMenuItemなどのアクションに録画開始処理を実装してくださ�
 `+ (void)stopCapturing`  
 を呼びます。  
 
-CCMenuItemなどのアクションに録画終了処理を実装してください。  
+v2.x - CCMenuItemなどのアクションに録画終了処理を実装してください。  
+v3.x - CCButtonなどのアクションに録画開始処理を実装してください。  
 
 ```objectivec
     CCMenuItem *stop = [CCMenuItemFont itemWithString:@"Stop" block:^(id sender) {

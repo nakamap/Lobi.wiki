@@ -8,140 +8,139 @@
 - [プログラムの実装 - プレイ動画シェア画面](#6)
 - [プログラムの実装 - リプレイ動画一覧画面](#7)
 - [プログラムの実装 - 通知のハンドリング](#8)
+- [Lobiチャット・ランキングの実装・導入](#9)
 
 ## 事前にお読みください
 
-- [Lobi Rec SDKでできる事](./iOS-About-LobiRecSDK)
-- [Lobi Rec SDK導入までのフロー](./iOS-Introduction-LobiRecSDK)
+- [Lobi Recでできる事](./About-LobiRecSDK)
+- [Lobi SDK導入までのフロー](./iOS-Introduction-LobiSDK)  
 
 <a name="1"></a>
 
 ## GLKit 導入準備
 
 - 事前に用意いただくファイル・情報
-    - LobiRecSDKライブラリ
+    - LobiCoreフレームワーク・バンドル (LobiSDK統合フレームワーク)
+    - LobiRecフレームワーク・バンドル
     - Client ID
 
-### LobiRecSDKライブラリ構成  
+### LobiRecフレームワーク構成  
 
-LobiRecSDKは以下のファイル群で構成されています。  
+LobiRecフレームワークは以下のファイル群で構成されています。  
 
-#### ライブラリファイル
-- libLobiRecSDK.a  
-LobiRecSDKのプログラムを含むライブラリ本体  
+#### フレームワークファイル
+- LobiRec.framework  
+LobiRecのプログラムを含むフレームワーク本体  
 
 #### ヘッダーファイル
-- KLMNavigationController.h  
-- KLRConfiguration.h  
-- KLMPlayWebViewController.h  
-- KLRRanking.h  
-- KLMPostVideoViewController.h  
-- KLRRankingViewController.h  
-- KLMVideoCapture.h  
-- NakamapRanking.h  
-- KLRAPI.h  
+- LobiRec.h (LobiRecフレームワーク同梱)
 
 #### バンドルファイル
 - LobiRec.bundle  
-LobiRecSDKの画像ファイルやローカライズファイル含む、素材をまとめたファイルです。  
-
-#### ドキュメント  
-- docディレクトリ  
-LobiRecSDKのクラスリファレンスです。  
+LobiRecの画像ファイルやローカライズファイル含む、素材をまとめたファイルです。  
 
 ### Client ID
 
-Lobi Rec SDKを利用するには、クライアントIDを用意する必要があります。  
+Lobi SDKを利用するには、クライアントIDを用意する必要があります。  
 クライアントIDは[開発者向けページ](http://developer.lobi.co)にて取得することができます。  
-詳しくは[Lobi Rec SDK導入までのフロー](./iOS-Introduction-LobiRecSDK)を参照してください。  
+詳しくは[Lobi SDK導入までのフロー](./iOS-Introduction-LobiSDK)を参照してください。  
 
 <a name="2"></a>
 
-## Xcodeプロジェクトへのライブラリ追加・プロジェクト設定
+## Xcodeプロジェクトへのフレームワーク追加・プロジェクト設定
 
-- [LobiRecSDKライブラリの追加](#2.1)
-- [依存ライブラリの追加](#2.2)
-- [Other Linker Flags の設定](#2.3)
-- [Info.plistの設定](#2.4)
+- [LobiCoreフレームワークの追加](#2.1)
+- [Other Linker Flags の設定](#2.2)
+- [Info.plistの設定](#2.3)
+- [LobiRecフレームワークの追加](#2.4)
+- [依存ライブラリの追加](#2.5)  
 
 <a name="2.1"></a>
 
-### LobiRecSDKライブラリの追加
+### LobiCoreフレームワークの追加
 
-LobiRecSDKライブラリを含むLobiRecSDKディレクトリををファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
-<img src="./images/rec/gl_drag_lib.png" />  
+LobiSDKでは、各機能のチャット / Rec / ランキングを利用する際にLobiCoreフレームワークが必要になります。  
+LobiCore.framework、LobiCore.bundleをファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
+
+<img src="images/modularize/common01.png" />  
+
 
 <a name="2.2"></a>
-
-### 依存ライブラリの追加
-
-プロジェクトのTARGETの設定 -> Build PhasesのLink Binary with Librariesに下記のframeworkを追加してください。
-
-- libsqlite3.0.dylib
-- OpenGLES.framework
-- QuartzCore.framework
-- CoreVideo.framework
-- CoreMedia.framework
-- AVFoundation.framework
-- Security.framework
-- AudioToolbox.framework
-- MediaPlayer.framework
-- StoreKit.framework
-
-追加後のライブラリは以下のイメージになります。  
-
-<img src="./images/rec/dependencies_libs.png" />  
-
-<a name="2.3"></a>
  
 ### Other Linker Flags の設定
 
 TARGETSの設定 -> Build SettingsのOther Linker Flags に`-ObjC`が無ければ追加してください。  
 
-<img src="./images/rec/other_linker_flag.png" />  
+<img src="images/modularize/common02.png" />  
 
-<a name="2.4"></a>
+<a name="2.3"></a>
 
 ### Info.plistの設定
 
 Lobi本体アプリへのアカウントの接続やアプリ間連携のため、URLスキームを設定します。  
 `nakamapapp-<クライアントID>`という形式のURLスキームを登録してください。  
-クライアントIDの取得は[Lobi Rec SDK導入までのフロー](./iOS-Introduction-LobiRecSDK)を参照してください。  
+クライアントIDの取得は[Lobi SDK導入までのフロー](./iOS-Introduction-LobiSDK)を参照してください。  
 
-<img src="images/rec/urlscheme_client_id.png" />
+<img src="images/modularize/common03.png" />  
+
+
+<a name="2.4"></a>
+
+### LobiRecフレームワークの追加
+
+LobiRec.framework、LobiRec.bundleをファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
+
+<img src="images/modularize/rec-common02.png" />  
+
+
+<a name="2.5"></a>
+
+### 依存ライブラリの追加
+
+プロジェクトのTARGETの設定 -> Build PhasesのLink Binary with Librariesに下記のframeworkを追加してください。
+
+- LobiCore.framework
+- libsqlite3.0.dylib
+- OpenGLES.framework
+- QuartzCore.framework
+- AVFoundation.framework
+- AudioToolbox.framework
+
+追加後のライブラリは以下のイメージになります。  
+
+<img src="images/modularize/rec-common01.png" />  
 
 
 <a name="3"></a>
 
-## プログラムの実装 - Lobi Rec SDK初期化処理
+## プログラムの実装 - Lobi SDK初期化処理
 
-- [LobiRecSDKの初期化処理](#3.1)
-- [URLスキームへの対応処理](#3.2)
-- [処理の確認](#3.3)
+- [LobiSDKの初期化処理](#3.1)
+- [viewControllerの設定](#3.2)
+- [URLスキームへの対応処理](#3.3)
+- [処理の確認](#3.4)
 
 <a name="3.1"></a>
 
-### LobiRecSDKの初期化処理
+### Lobi SDKの初期化処理
 
-LobiRecSDKを初期化するため、AppDelegateに対して以下のヘッダーファイルをインポートしてください。  
+Lobi SDKを初期化するため、AppControllerに対して以下のヘッダーファイルをインポートしてください。  
 
-```
-#import "KLRConfiguration.h"
-#import "NakamapRanking.h"
+```objectivec
+#import <LobiCore/LobiCore.h>
 ```  
 
-<img src="images/rec/appdelegate_import.png" />  
-
-アプリ起動時に`KLRConfiguration`の設定を行います。  
+アプリ起動時にLobiSDKの初期化設定を行います。  
 AppDelegateの`application:didFinishLaunchingWithOptions:`メソッドに以下のコードを挿入してください。  
 
-```
-KLRConfiguration *configuration = [KLRConfiguration currentConfiguration];
-configuration.clientID = @"<クライアントID>";
-configuration.accountBaseName = @"<デフォルトのユーザー名>";
+```objectivec
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+    [LobiCore setupClientId:@"クライアントID" accountBaseName:@"デフォルトのユーザ名"];
+
 ```  
 
-<img src="images/rec/initconfigure.png" />  
+<img src="images/modularize/common04.png" />  
 
 
 - `clientID` (必須)  
@@ -149,41 +148,57 @@ configuration.accountBaseName = @"<デフォルトのユーザー名>";
 
 - `accountBaseName` (必須)  
 
-LobiRecSDKにサインアップする際のデフォルトのユーザー名となります。  
+LobiSDKにサインアップする際のデフォルトのユーザー名となります。  
 ユーザー名が重複している場合には自動的に異なるユーザー名に変更されます。  
-提供先アプリにアカウントの概念が存在する場合、そのアカウント名を`accountBaseName`とすることを推奨します。  
+例えば、`accountBaseName`を"勇者"とした場合、ユーザー名は"勇者1", "勇者2", "勇者3" ...となります。  
+製作アプリにアカウントの概念が存在する場合、そのアカウント名を`accountBaseName`とすることを推奨します。  
 アカウントの概念が存在しない場合には固定値を入れることも可能です。  
-例えば、`accountBaseName`を"勇者"で固定とした場合、ユーザー名は"勇者1", "勇者2", "勇者3" ...となります。  
 
+#### ※LobiSDKの初期化設定は必ず以下のイベントが発生する前までに完了させてください。  
 
-#### ※`KLRConfiguration`の設定は必ず以下のイベントが発生する前までに完了させてください。  
-
-- `KLRAPI`を利用してLobiのAPIを利用する
-- `KLMVideoCapture`を利用してゲームの録画を行う
-- `KLMPlayWebViewController` / `KLMPostVideoViewController`を表示する  
+- LobiAPIクラスを利用してAPIを利用する
+- LobiCore / LobiChat / LobiRec / LobiRankingが提供するviewを表示する、機能を利用する
 
 <a name="3.2"></a>
+
+### viewControllerの設定
+
+LobiSDKのチャットやプロフィール画面などを表示するために、UIWindowクラスに設定されるviewControllerを`LobiCore`の`setRootViewController`メソッドで設定します。  
+
+
+```objectivec
+/// 中略...
+
+    viewController = [[RootViewController alloc] init];
+    [LobiCore setRootViewController:viewController];
+
+```  
+
+<img src="images/modularize/common06.png" />  
+
+
+<a name="3.3"></a>
 
 ### URLスキームへの対応処理
 
 URLスキームによるイベントをハンドルするため、AppDelegateに以下のコードを追加してください。
 
-```
+```objectivec
 - (BOOL)application:(UIApplication *)application
             openURL:(NSURL *)url
   sourceApplication:(NSString *)sourceApplication
          annotation:(id)annotation
 {
-    if ([NakamapRanking handleOpenURL:url]) {
+    if ([LobiCore handleOpenURL:url]) {
         return YES;
     }
     return NO;
 }
 ```  
 
-<img src="images/rec/openURL_with_client_id.png" />  
+<img src="images/modularize/common05.png" />  
 
-<a name="3.3"></a>
+<a name="3.4"></a>
 
 ### 処理の確認
 
@@ -197,7 +212,7 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 ## プログラムの実装 - 録画コードの挿入
 
 - [録画実行クラスの確認](#4.1)
-- [KLMVideoCaptureのimport](#4.2)
+- [LobiRecのimport](#4.2)
 - [setCurrentContextメソッドの実装](#4.3)
 - [createFramebufferメソッドの実装](#4.4)
 - [prepareFrameメソッドの実装](#4.5)
@@ -214,27 +229,23 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 
 <a name="4.2"></a>
 
-### KLMVideoCaptureのimport
+### LobiRecのimport
 
-`KLMVideoCapture.h`をインポートします。  
-
-```
-#import "KLMVideoCapture.h"
+```objectivec
+#import <LobiRec/LobiRec.h>
 ```  
-
-<img src="images/rec/import_on_GLKView.png" />  
 
 <a name="4.3"></a>
 
 ### setCurrentContextメソッドの実装
 
 `GLKView`コントローラクラスクラスが持つ `EAGLContext *context` と `CGKView` のviewインスタンスを  
-`KLMVideoCapture`クラスの  
-`- (void)setCurrentContext:(EAGLContext*)context withGLView:(UIView*)glView`  
+`LobiRec`クラスの  
+`+ (void)setCurrentContext:(EAGLContext*)context withGLView:(UIView*)glView`  
 に渡します。  
 `GLKView`コントローラクラスクラスにて、EAGLContextの生成後、`EAGLContext`クラスの`setCurrentContext`が呼ばれた後に実装してください。  
 
-```
+```objectivec
 - (void)viewDidLoad
 {
     [super viewDidLoad];
@@ -252,11 +263,11 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 
     [self setupGL];
     
-    [[KLMVideoCapture sharedInstance] setCurrentContext:self.context withGLView:self.view];
+    [LobiRec setCurrentContext:self.context withGLView:self.view];
 }
 ```  
 
-<img src="images/rec/implement_GLKView1.png" />  
+<img src="images/modularize/rec-common12.png" />  
 
 <a name="4.4"></a>
 
@@ -264,7 +275,7 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 
 GLint型のframeBufferをクラスのメンバーに用意します。  
 
-```
+```objectivec
 @interface RRViewController () {
 
 // 中略
@@ -273,24 +284,20 @@ GLint型のframeBufferをクラスのメンバーに用意します。
 }
 ```  
 
-<img src="images/rec/implement_GLKView_frameBuffer.png" />  
-
 GLKViewのprotocolの  
 `- (void)glkView:(GLKView *)view drawInRect:(CGRect)rect;`  
 にて、用意したframeBufferクラスに現在バインドされているフレームバッファを退避し、  
-`KLMVideoCapture`クラスの`createFramebuffer`メソッドに渡します。
+`LobiRec`クラスの`createFramebuffer`メソッドに渡します。
 
-```
+```objectivec
 - (void)glkView:(GLKView *)view drawInRect:(CGRect)rect
 {
     if (!_frameBuffer) {
         glGetIntegerv(GL_FRAMEBUFFER_BINDING, &_frameBuffer);
-        [[KLMVideoCapture sharedInstance] createFramebuffer:_frameBuffer];
+        [LobiRec createFramebuffer:_frameBuffer];
     }
 
-```
-
-<img src="images/rec/implement_GLKView2.png" />  
+```  
 
 
 <a name="4.5"></a>
@@ -300,8 +307,8 @@ GLKViewのprotocolの
 GLKViewのprotocolの  
 `- (void)glkView:(GLKView *)view drawInRect:(CGRect)rect;`  
 の処理開始、[createFramebufferメソッドの実装](#4.4)直後に  
-`KLMVideoCapture`クラスの  
-`- (BOOL)prepareFrame`を挿入します。
+`LobiRec`クラスの  
+`+ (BOOL)prepareFrame`を挿入します。
 
 <a name="4.6"></a>
 
@@ -310,18 +317,18 @@ GLKViewのprotocolの
 GLKViewのprotocolの  
 `- (void)glkView:(GLKView *)view drawInRect:(CGRect)rect;`  
 の処理終了直前に  
-`KLMVideoCapture`クラスの  
-`- (BOOL)appendFrame:(GLuint)framebufferRef`を挿入します。
+`LobiRec`クラスの  
+`+ (BOOL)appendFrame:(GLuint)framebufferRef`を挿入します。
 
-```
+```objectivec
 - (void)glkView:(GLKView *)view drawInRect:(CGRect)rect
 {
     if (!_frameBuffer) {
         glGetIntegerv(GL_FRAMEBUFFER_BINDING, &_frameBuffer);
-        [[KLMVideoCapture sharedInstance] createFramebuffer:_frameBuffer];
+        [LobiRec createFramebuffer:_frameBuffer];
     }
     
-    [[KLMVideoCapture sharedInstance] prepareFrame];
+    [LobiRec prepareFrame];
     
     glClearColor(0.65f, 0.65f, 0.65f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
@@ -341,12 +348,12 @@ GLKViewのprotocolの
 
     glDrawArrays(GL_TRIANGLES, 0, 36);
     
-    [[KLMVideoCapture sharedInstance] appendFrame:_frameBuffer];
+    [LobiRec appendFrame:_frameBuffer];
 
 }
 ```  
 
-<img src="images/rec/implement_GLKView3.png" />  
+<img src="images/modularize/rec-common13.png" />  
 
 <a name="5"></a>
 
@@ -355,13 +362,13 @@ GLKViewのprotocolの
 ### 録画開始処理
 
 ゲーム録画は任意のタイミングで行えます。録画の開始をする場合は  
-`KLMVideoCapture`クラスの  
-`- (void)startCapturing`  
+`LobiRec`クラスの  
+`+ (void)startCapturing`  
 を呼びます。  
 
 録画開始までに以下の録画設定を行うことができます。  
 
-- `@property (nonatomic, assign) KLMLiveWipeStatus liveWipeStatus;`  
+- `@property (nonatomic, assign) KLVLiveWipeStatus liveWipeStatus;`  
 録画中に表示するワイプの状態を設定します。  
 
 - `@property (nonatomic, assign) CGFloat wipePositionX;`  
@@ -394,99 +401,98 @@ GLKViewのprotocolの
 - `@property (nonatomic, assign) NSUInteger capturePerFrame;`  
 レンダリングループのフレームに対してゲーム録画ファイルに出力する回数を設定します。  
 
+インターフェイスを作成し、ゲーム実装からLobiRecフレームワークを呼び出せるようにします。(c++)
+
 UIButtonなどのセレクタに録画開始処理を実装してください。  
 
-```
+```objectivec
 - (void)startCapture
 {
     static int const offset   = 20;
     static int const wipesize = 100;
     
     // ゲームに自撮りワイプを表示します。
-    [KLMVideoCapture sharedInstance].liveWipeStatus  = KLMWipeStatusInCamera;
-    
+    [LobiRec sharedInstance].liveWipeStatus = KLVWipeStatusInCamera;
     // ワイプのサイズを指定します。
-    [KLMVideoCapture sharedInstance].wipeSquareSize  = wipesize;
+    [LobiRec sharedInstance].wipeSquareSize  = wipesize;
     
     // ワイプのX座標を指定します。
-    [KLMVideoCapture sharedInstance].wipePositionX   = offset;
+    [LobiRec sharedInstance].wipePositionX   = offset;
     
     // ワイプのX座標を指定します。
-    [KLMVideoCapture sharedInstance].wipePositionY   = offset;
+    [LobiRec sharedInstance].wipePositionY   = offset;
     
     // 実況録音にマイク仕様を許可します。
-    [KLMVideoCapture sharedInstance].micEnable       = YES;
+    [LobiRec sharedInstance].micEnable       = YES;
 
     // 実況録音のマイクボリュームを指定します。
-    [KLMVideoCapture sharedInstance].micVolume       = 1;
+    [LobiRec sharedInstance].micVolume       = 1;
     
     // 実況録音のゲームボリュームを指定します。
-    [KLMVideoCapture sharedInstance].gameSoundVolume = 1;
+    [LobiRec sharedInstance].gameSoundVolume = 1;
     
     // ゲーム画面のワイプを非表示にする場合、YESを指定します。
-    [KLMVideoCapture sharedInstance].hideFaceOnPreview = NO;
+    [LobiRec sharedInstance].hideFaceOnPreview = NO;
     
     // ゲーム録画にモザイクを掛ける場合 YESを指定します。
-    [KLMVideoCapture sharedInstance].preventSpoiler    = NO;
+    [LobiRec sharedInstance].preventSpoiler    = NO;
 
     // フレームのキャプチャ単位を設定します。
-    [KLMVideoCapture sharedInstance].capturePerFrame   = 1;
+    [LobiRec sharedInstance].capturePerFrame   = 1;
     
     // 録画開始します。
-    [[KLMVideoCapture sharedInstance] startCapturing];
+    [LobiRec startCapturing];
 }
 ```  
 
-<img src="images/rec/implement_GLKView4.png" />  
 
 ### 録画終了処理
 
 録画の終了をする場合は  
-`- (void)stopCapturing`  
+`+ (void)stopCapturing`  
 を呼びます。  
 
 UIButtonなどのセレクタなどに録画終了処理を実装してください。  
 
-```
+```objectivec
 - (void)stopCapture
 {
-    [[KLMVideoCapture sharedInstance] stopCapturing];
+    [LobiRec stopCapturing];
 }
 ```  
 
-<img src="images/rec/implement_GLKView5.png" />  
 
 <a name="6"></a>
 
 ## プログラムの実装 - プレイ動画シェア画面
 
-録画されたプレイ動画シェア画面の表示には、  
-`KLMPostVideoViewController`を利用してください。  
-動画が存在しているかどうかを  
-`KLMVideoCapture`クラスの  
-`- (BOOL)hasMovie`  
-で判定することができ、`KLMPostVideoViewController`の表示可否の条件に含めてください。  
-`KLMPostVideoViewController`にはシェアタイトル、コメント、スコア、カテゴリを渡して表示することができます。  
+録画されたプレイ動画シェア画面の表示は動画が存在しているかどうかを  
+`LobiRec`クラスの  
+`+ (BOOL)hasMovie`  
+で判定することができます。表示可否の条件に含めてください。  
+プレイ動画シェア画面にはシェアタイトル、コメント、スコア、カテゴリを渡して表示することができます。  
 
 UIButtonなどのセレクタにシェア画面の表示を実装してください。  
 
-```
+```objectivec
 - (void)showPostViewController
 {
-    if (![KLMVideoCapture sharedInstance].isCapturing && [[KLMVideoCapture sharedInstance] hasMovie])
+    if (![LobiRec sharedInstance].isCapturing && [LobiRec hasMovie])
     {
         // プレイ動画シェア画面の表示
-        KLMPostVideoViewController *vc = [[KLMPostVideoViewController alloc] init];
-        vc.postTitle = @"プレイ動画をシェアします！";
-        vc.postDescriotion = @"神懸ったこの華麗なプレイ。やばい。";
-        vc.postScore = 100;
-        vc.postCategory = @"stage1";
-        KLMNavigationController *nc = [[KLMNavigationController alloc] initWithRootViewController:vc];
-        [self presentViewController:nc animated:YES completion:^{}];
+        [LobiRec presentLobiPostWithTitle:@"プレイ動画をシェアします！"
+                           postDescrition:@"神懸ったこの華麗なプレイ。やばい。"
+                                postScore:100
+                             postCategory:@""
+                        hidePostAnotation:NO
+                           prepareHandler:^{
+
+                           } afterHandler:^{
+                               
+                           }];
     }
 }
 ```  
-<img src="images/rec/implement_GLKView6.png" />  
 
 <a name="7"></a>
 
@@ -494,42 +500,45 @@ UIButtonなどのセレクタにシェア画面の表示を実装してくださ
 
 UIButtonなどのセレクタにリプレイ動画一覧表示処理を実装してください。  
 
-```
+```objectivec
 - (void)showPlayList
 {
-    if (![[KLMVideoCapture sharedInstance] isCapturing]) {
-        KLMPlayWebViewController *vc = [[KLMPlayWebViewController alloc] init];
-        KLMNavigationController *nc = [[KLMNavigationController alloc] initWithRootViewController:vc];
-        [self presentViewController:nc animated:YES completion:^{}];
+    if (![LobiRec sharedInstance].isCapturing) {
+        [LobiRec presentLobiPlay];
     }
 }
 ```  
-
-<img src="images/rec/implement_GLKView7.png" />  
-
 
 <a name="8"></a>
 
 ## プログラムの実装 - 通知のハンドリング
 
-Lobi Rec SDKでは以下のイベントで通知を行います。  
+Lobi Recでは以下のイベントで通知を行います。  
 適宜通知を受け取った際に処理してください。  
 
-- `NSString *const KLMDryingUpInStorageNotification;`  
+- `NSString *const KLVDryingUpInStorageNotification;`  
 ゲーム録画ファイルの保存領域が100MB以下になった際に録画処理が停止され、userInfoにnilを格納して通知する通知名称です。  
 
-- `NSString *const KLMMovieCreatedNotification;`  
+- `NSString *const KLVMovieCreatedNotification;`  
 ゲーム録画情報をサーバにPOSTした際に、userInfoに"url"をキーとした[http://play.lobi.co](http://play.lobi.co)のプレビューURLを格納して通知する通知名称です。  
 
-- `NSString *const KLMMovieCreatedErrorNotification;`  
+- `NSString *const KLVMovieCreatedErrorNotification;`  
 ゲーム録画情報をサーバにPOST中エラーが発生した際に、userInfoにnilを格納して通知する通知名称です。  
 
-- `NSString *const KLMMovieUploadedNotification;`  
+- `NSString *const KLVMovieUploadedNotification;`  
 ゲーム録画ファイルをサーバにPOSTした際に、userInfoにnilを格納して通知する通知名称です。  
 
-- `NSString *const KLMMovieUploadedErrorNotification;`  
+- `NSString *const KLVMovieUploadedErrorNotification;`  
 ゲーム録画ファイルをサーバにPOSTエラーが発生した際に、userInfoにnilを格納して通知する通知名称です。  
 
-- `NSString *const KLMDismissingPostVideoViewControllerNotification;`  
+- `NSString *const KLVDismissingPostVideoViewControllerNotification;`  
 動画ポストviewControllerを閉じた時に、userInfoに動画のポスト処理の有無を格納して通知する通知名称です。  
+
+
+<a name="9"></a>
+
+## Lobiチャット・ランキングの実装・導入
+
+- [Lobi チャットの実装・導入(iOS)](./iOS-Implement-LobiChatSDK)  
+- [Lobi ランキングの実装・導入(iOS)](./iOS-Implement-LobiRankingSDK)  
 

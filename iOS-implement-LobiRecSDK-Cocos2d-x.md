@@ -1,8 +1,8 @@
-# Cocos2d-x (v2.x~v3.x) Lobi Rec SDK 導入手順書
+# Cocos2d-x Lobi Rec SDK 導入手順書
 
 <img src="images/modularize/rec-common09.png" />  
 
-- [Cocos2d-x (v2.x~v3.x) 導入準備](#1)
+- [Cocos2d-x 導入準備](#1)
 - [Xcodeプロジェクトへのライブラリ追加・プロジェクト設定](#2)
 - [プログラムの実装 - Lobi Rec初期化処理](#3)
 - [プログラムの実装 - 録画コードの挿入](#4)
@@ -18,7 +18,7 @@
 - [Lobi SDK導入までのフロー](./iOS-Introduction-LobiSDK)  
 <a name="1"></a>
 
-## Cocos2d-x (v2.x~v3.x) 導入準備
+## Cocos2d-x 導入準備
 
 - 事前に用意いただくファイル・情報
     - LobiCoreフレームワーク・バンドル (LobiSDK統合フレームワーク)
