@@ -1,6 +1,6 @@
 # Lobi RECの実装・導入(iOS)
 
-Lobi RECは開発環境毎に導入ドキュメントを用意しています。  
+Lobi RECは開発環境ごとに導入ドキュメントを用意しています。  
 
 - [Cocos2d (v2.x~v3.x)](iOS-implement-LobiRecSDK-Cocos2d)の実装・導入  
 - [Cocos2d-x (v2.x~v3.x)](iOS-implement-LobiRecSDK-Cocos2d-x)の実装・導入  

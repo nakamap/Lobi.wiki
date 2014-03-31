@@ -496,6 +496,50 @@ UIButtonなどのセレクタにシェア画面の表示を実装してくださ
 }
 ```  
 
+録画されたプレイ動画シェア画面の表示には、  
+
+```objectivec
++ (void)presentLobiPostWithTitle:(NSString *)title
+                  postDescrition:(NSString *)postDescrition
+                       postScore:(int64_t)postScore
+                    postCategory:(NSString *)postCategory
+               hidePostAnotation:(BOOL)hidePostAnotation
+                  prepareHandler:(void(^)(void))prepareHandler
+                    afterHandler:(void(^)(void))afterHandler;
+```  
+
+を利用してください。  
+プレイ動画シェア画面では
+
+- シェアタイトル
+- コメント
+- スコア
+- カテゴリ
+- ポスト完了アラート非表示フラグ
+- オープンハンドラ
+- クローズハンドラ　　
+
+をパラメータにして表示することができます。  
+
+- カテゴリ
+
+カテゴリには[Lobi Developer](https://developer.lobi.co/ja)サイト[アプリ管理ページ](https://developer.lobi.co/myapps)にて追加されたカテゴリIDを設定します。  
+カテゴリとは投稿された動画をゲームステージなどでカテゴリ分けして表示するための機能です。  
+
+- ポスト完了アラート非表示フラグ
+
+動画を投稿するとLobiRecフレームワークから投稿完了のアラートが表示されます。  
+ゲームアプリ側でカスタムアラートを表示するなど、このアラートの表示を抑制する場合は`YES`を設定してください。  
+
+後述の`KLVDismissingPostVideoViewControllerNotification`通知名称を監視することで、動画の投稿の成功判定を含め情報を受け取ることができます。  
+
+- オープンハンドラ・クローズハンドラ
+
+プレイ動画シェア画面表示時にcocos2dのアニメーションを停止・開始処理をハンドリングする必要があります。  
+prepareHandlerハンドラにてアニメーションの停止処理を実装してください。  
+  
+afterHandlerハンドラにてアニメーションの開始処理を実装してください。  
+
 <a name="7"></a>
 
 ## プログラムの実装 - リプレイ動画一覧画面
