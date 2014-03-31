@@ -1,1 +1,1 @@
-[iOS-implement-LobiRecSDK-Cocos2d-x-v2](iOS-implement-LobiRecSDK-Cocos2d-x-v2)
+[iOS-implement-LobiRecSDK-Cocos2d-x](iOS-implement-LobiRecSDK-Cocos2d-x)

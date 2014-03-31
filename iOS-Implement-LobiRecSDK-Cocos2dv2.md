@@ -1,6 +1,8 @@
-# Cocos2d-x v.2.x Lobi Rec SDK 導入手順書
+# Cocos2d v2.x Lobi Rec SDK 導入手順書
 
-- [Cocos2d-x v.2.x 導入準備](#1)
+<img src="images/modularize/rec-common08.png" />  
+
+- [Cocos2d v2.x 導入準備](#1)
 - [Xcodeプロジェクトへのライブラリ追加・プロジェクト設定](#2)
 - [プログラムの実装 - Lobi Rec初期化処理](#3)
 - [プログラムの実装 - 録画コードの挿入](#4)
@@ -8,35 +10,36 @@
 - [プログラムの実装 - プレイ動画シェア画面](#6)
 - [プログラムの実装 - リプレイ動画一覧画面](#7)
 - [プログラムの実装 - 通知のハンドリング](#8)
+- [Lobiチャット・ランキングの実装・導入](#9)
 
 ## 事前にお読みください
 
 - [Lobi Recでできる事](./About-LobiRecSDK)
-- [Lobi SDK導入までのフロー](./iOS-Introduction-LobiSDK)
-
+- [Lobi SDK導入までのフロー](./iOS-Introduction-LobiSDK)  
 <a name="1"></a>
 
-## Cocos2d-x v.2.x 導入準備
+## Cocos2d (v2.x) 導入準備
 
 - 事前に用意いただくファイル・情報
-    - LobiCoreフレームワーク/バンドル (LobiSDK統合フレームワーク)
-    - LobiRecフレームワーク/バンドル
+    - LobiCoreフレームワーク・バンドル (LobiSDK統合フレームワーク)
+    - LobiRecフレームワーク・バンドル
     - Client ID
+
 
 ### LobiRecフレームワーク構成  
 
 LobiRecフレームワークは以下のファイル群で構成されています。  
 
 #### フレームワークファイル
-- LobiRec.framework
+- LobiRec.framework  
 LobiRecのプログラムを含むフレームワーク本体  
 
 #### ヘッダーファイル
-- LobiRec.h
+- LobiRec.h (LobiRecフレームワーク同梱)
 
 #### バンドルファイル
 - LobiRec.bundle  
-LobiRecSDKの画像ファイルやローカライズファイル含む、素材をまとめたファイルです。  
+LobiRecの画像ファイルやローカライズファイル含む、素材をまとめたファイルです。  
 
 ### Client ID
 
@@ -52,16 +55,16 @@ Lobi SDKを利用するには、クライアントIDを用意する必要があ�
 - [Other Linker Flags の設定](#2.2)
 - [Info.plistの設定](#2.3)
 - [LobiRecフレームワークの追加](#2.4)
-- [依存ライブラリの追加](#2.5)
+- [依存ライブラリの追加](#2.5)  
 
 <a name="2.1"></a>
 
 ### LobiCoreフレームワークの追加
 
-LobiSDKでは、各機能のチャット、Rec、ランキングを利用する際にLobiCoreフレームワークが必要になります。  
+LobiSDKでは、各機能のチャット / Rec / ランキングを利用する際にLobiCoreフレームワークが必要になります。  
 LobiCore.framework、LobiCore.bundleをファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
 
-<img src="./images/modularize/common01.png" />  
+<img src="images/modularize/common01.png" />  
 
 
 <a name="2.2"></a>
@@ -70,7 +73,7 @@ LobiCore.framework、LobiCore.bundleをファイルシステムからドラッ�
 
 TARGETSの設定 -> Build SettingsのOther Linker Flags に`-ObjC`が無ければ追加してください。  
 
-<img src="./images/modularize/common02.png" />  
+<img src="images/modularize/common02.png" />  
 
 <a name="2.3"></a>
 
@@ -80,7 +83,7 @@ Lobi本体アプリへのアカウントの接続やアプリ間連携のため�
 `nakamapapp-<クライアントID>`という形式のURLスキームを登録してください。  
 クライアントIDの取得は[Lobi SDK導入までのフロー](./iOS-Introduction-LobiSDK)を参照してください。  
 
-<img src="./images/modularize/common03.png" />  
+<img src="images/modularize/common03.png" />  
 
 
 <a name="2.4"></a>
@@ -89,7 +92,7 @@ Lobi本体アプリへのアカウントの接続やアプリ間連携のため�
 
 LobiRec.framework、LobiRec.bundleをファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
 
-<img src="./images/modularize/rec-common02.png" />  
+<img src="images/modularize/rec-common02.png" />  
 
 
 <a name="2.5"></a>
@@ -107,7 +110,7 @@ LobiRec.framework、LobiRec.bundleをファイルシステムからドラッグ�
 
 追加後のライブラリは以下のイメージになります。  
 
-<img src="./images/modularize/rec-common01.png" />  
+<img src="images/modularize/rec-common01.png" />  
 
 
 <a name="3"></a>
@@ -139,7 +142,7 @@ AppDelegateの`application:didFinishLaunchingWithOptions:`メソッドに以下�
 
 ```  
 
-<img src="./images/modularize/common04.png" />  
+<img src="images/modularize/common04.png" />  
 
 
 - `clientID` (必須)  
@@ -167,29 +170,27 @@ LobiSDKのチャットやプロフィール画面などを表示するために�
 AppDelegateの`application:didFinishLaunchingWithOptions:`メソッドに以下のコードを挿入してください。  
 
 ```objectivec
-/// 中略...
+/// 中略 ...
 
-    viewController = [[RootViewController alloc] initWithNibName:nil bundle:nil];
-    viewController.wantsFullScreenLayout = YES;
-    viewController.view = __glView;
-    
-    // Set RootViewController to window
-    if ( [[UIDevice currentDevice].systemVersion floatValue] < 6.0)
-    {
-        // warning: addSubView doesn't work on iOS6
-        [window addSubview: viewController.view];
-    }
-    else
-    {
-        // use this method on ios6
-        [window setRootViewController:viewController];
-    }
+	// Create a Navigation Controller with the Director
+	navController_ = [[MyNavigationController alloc] initWithRootViewController:director_];
+	navController_.navigationBarHidden = YES;
+    [LobiCore setRootViewController:navController_];
 
-    [LobiCore setRootViewController:viewController];
-
+	// for rotation and other messages
+	[director_ setDelegate:navController_];
+	
+	// set the Navigation Controller as the root view controller
+	[window_ setRootViewController:navController_];
+	
+	// make main window visible
+	[window_ makeKeyAndVisible];
+	
+	return YES;
+}
 ```  
 
-<img src="./images/modularize/common06.png" />  
+<img src="images/modularize/common06.png" />  
 
 
 <a name="3.3"></a>
@@ -211,7 +212,7 @@ URLスキームによるイベントをハンドルするため、AppDelegateに
 }
 ```  
 
-<img src="./images/modularize/common05.png" />  
+<img src="images/modularize/common05.png" />  
 
 <a name="3.4"></a>
 
@@ -220,9 +221,6 @@ URLスキームによるイベントをハンドルするため、AppDelegateに
 LobiRecSDKの組み込むための最小限の実装は以上です。次のことが正しく実行されることを確認してください。  
 
 - safariから"nakamapapp-<クライアントID>://"にアクセスするとアプリが起動すること。
-
-
-
 
 <a name="4"></a>
 
@@ -253,7 +251,7 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 
 ### createFramebufferメソッドの実装
 
-`CCES2Renderer`の初期化で作られるフレームバッファ`defaultFramebuffer_`を  
+`CCES2Renderer`の初期化で作られるフレームバッファ`_defaultFramebuffer`を  
 `LobiRec`クラスの  
 `+ (void)createFramebuffer:(GLuint)framebufferRef`  
 のパラメータに渡します。  
@@ -261,18 +259,22 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 `CCES2Renderer`クラスの以下のメソッドに実装してください。
 
 ```objectivec
+// Create an OpenGL ES 2.0 context
 - (id) initWithDepthFormat:(unsigned int)depthFormat
            withPixelFormat:(unsigned int)pixelFormat
-            withSharegroup:(EAGLSharegroup*)sharegroup
+            withSharegroup:(EAGLSharegroup *)sharegroup
          withMultiSampling:(BOOL)multiSampling
        withNumberOfSamples:(unsigned int)requestedSamples
 {
     self = [super init];
     if (self)
     {
-/// ... 中略
-        [LobiRec createFramebuffer:defaultFramebuffer_];
+/// 中略 ...
+        [LobiRec createFramebuffer:_defaultFramebuffer];
+
+		CHECK_GL_ERROR_DEBUG();
     }
+
     return self;
 }
 ```  
@@ -281,7 +283,7 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 
 ----
 
-- [EAGLViewクラスの確認](#4.4)
+- [CCGLViewクラスの確認](#4.4)
 - [LobiRecのimport](#4.5)
 - [setCurrentContextメソッドの実装](#4.6)
 - [prepareFrameメソッドの実装](#4.7)
@@ -289,17 +291,17 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 
 <a name="4.4"></a>
 
-### EAGLViewクラスの確認
+### CCGLViewクラスの確認
 
-`EAGLView`クラスへの実装 (録画を実行するためのコードを挿入)  
+`CCGLView`クラスへの実装 (録画を実行するためのコードを挿入)  
 
-<img src="images/rec/EAGLView_file.png" />
+<img src="images/rec/CCGLView_file.png" />
 
 <a name="4.5"></a>
 
-### KLMVideoCaptureのimport
+### LobiRecのimport
 
-`KLMVideoCapture.h`をインポートします。
+`<LobiRec/LobiRec.h>`をインポートします。
 
 ```objectivec
 #import <LobiRec/LobiRec.h>
@@ -309,33 +311,33 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 
 ### setCurrentContextメソッドの実装
 
-`CCES2Renderer`クラスが持つ `EAGLContext *context` と `EAGLView` のviewインスタンスを  
+`CCES2Renderer`クラスが持つ `EAGLContext *context` と `CCGLView` のviewインスタンスを  
 `LobiRec`クラスの  
-`+ (void)setCurrentContext:(EAGLContext*)context withGLView:(UIView*)glView`  
+`- (void)setCurrentContext:(EAGLContext*)context withGLView:(UIView*)glView`  
 に渡します。  
 
-`EAGLView`クラスの以下のメソッドに実装してください。  
+`CCGLView`クラスの以下のメソッドに実装してください。  
 
 ```objectivec
 -(BOOL) setupSurfaceWithSharegroup:(EAGLSharegroup*)sharegroup
 {
-// 中略...
-    if (!renderer_)
-        return NO;
-    
-    context_ = [renderer_ context];
-    
-    [LobiRec setCurrentContext:context_ withGLView:self];
+/// 中略 ...
+	if (!_renderer)
+		return NO;
 
-    //discardFramebufferSupported_ = [[CCConfiguration sharedConfiguration] supportsDiscardFramebuffer];
-    
-    CHECK_GL_ERROR();
-    
-    return YES;
+	_context = [_renderer context];
+
+	_discardFramebufferSupported = [[CCConfiguration sharedConfiguration] supportsDiscardFramebuffer];
+
+    [LobiRec setCurrentContext:_context withGLView:self];
+
+	CHECK_GL_ERROR_DEBUG();
+
+	return YES;
 }
 ```  
 
-<img src="images/modularize/rec-common06.png" />  
+<img src="images/rec/implement_on_CCGLView.png" />  
 
 <a name="4.7"></a>
 
@@ -353,42 +355,35 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 `LobiRec`クラスの  
 `- (BOOL)appendFrame:(GLuint)framebufferRef`を挿入します。
 
-`EAGLView`クラスの以下のメソッドに実装してください。  
+`CCGLView`クラスの以下のメソッドに実装してください。  
 
 ```objectivec
 - (void) swapBuffers
 {
-    // IMPORTANT:
-    // - preconditions
-    //    -> context_ MUST be the OpenGL context
-    //    -> renderbuffer_ must be the the RENDER BUFFER
-    
-// 中略...
+	// IMPORTANT:
+	// - preconditions
+	//	-> _context MUST be the OpenGL context
+	//	-> renderbuffer_ must be the the RENDER BUFFER
 
-#endif // __IPHONE_4_0
-    
+/// 中略 ...
+
     [LobiRec prepareFrame];
     
+	if(![_context presentRenderbuffer:GL_RENDERBUFFER])
+		CCLOG(@"cocos2d: Failed to swap renderbuffer in %s\n", __FUNCTION__);
 
-     if(![context_ presentRenderbuffer:GL_RENDERBUFFER])
-        {
-//         CCLOG(@"cocos2d: Failed to swap renderbuffer in %s\n", __FUNCTION__);
-        }
+    [LobiRec appendFrame:[_renderer defaultFrameBuffer]];
 
-    [LobiRec appendFrame:[renderer_ defaultFrameBuffer]];
+	// We can safely re-bind the framebuffer here, since this will be the
+	// 1st instruction of the new main loop
+	if( _multiSampling )
+		glBindFramebuffer(GL_FRAMEBUFFER, [_renderer msaaFrameBuffer]);
 
-#if COCOS2D_DEBUG
-    CHECK_GL_ERROR();
-#endif
-    
-    // We can safely re-bind the framebuffer here, since this will be the
-    // 1st instruction of the new main loop
-    if( multiSampling_ )
-        glBindFramebuffer(GL_FRAMEBUFFER, [renderer_ msaaFrameBuffer]);    
+	CHECK_GL_ERROR_DEBUG();
 }
 ```  
 
-<img src="images/modularize/rec-common07.png" />  
+<img src="images/rec/implement_on_CCGLView2.png" />  
 
 <a name="5"></a>
 
@@ -436,35 +431,25 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 - `@property (nonatomic, assign) NSUInteger capturePerFrame;`  
 レンダリングループのフレームに対してゲーム録画ファイルに出力する回数を設定します。  
 
-インターフェイスを作成し、ゲーム実装からLobiRecフレームワークを呼び出せるようにします。(c++)
-
-録画開始処理のインターフェイス  
+CCMenuItemなどのアクションに録画開始処理を実装してください。  
 
 ```objectivec
-namespace LobiInterface
-{
-    void recStart();
-```  
+    CCMenuItem *record = [CCMenuItemFont itemWithString:@"Record" block:^(id sender) {
 
-録画開始処理インターフェイスの実装    
-
-```objectivec
-void LobiInterface::recStart()
-{
-    static int const offset   = 8;
-    static int const wipesize = 100;
-    [LobiRec sharedInstance].liveWipeStatus  = KLVWipeStatusInCamera;
-    [LobiRec sharedInstance].wipeSquareSize  = wipesize;
-    [LobiRec sharedInstance].wipePositionX   = offset;
-    [LobiRec sharedInstance].wipePositionY   = offset;
-    [LobiRec sharedInstance].micEnable       = YES;
-    [LobiRec sharedInstance].micVolume       = 1;
-    [LobiRec sharedInstance].gameSoundVolume = 1;
-    [LobiRec sharedInstance].hideFaceOnPreview = NO;
-    [LobiRec sharedInstance].preventSpoiler    = NO;
-    [LobiRec sharedInstance].capturePerFrame   = 1;
-    [LobiRec startCapturing];
-}
+    	static int const offset   = 8;
+	    static int const wipesize = 100;
+	    [LobiRec sharedInstance].liveWipeStatus  = KLVWipeStatusInCamera;
+	    [LobiRec sharedInstance].wipeSquareSize  = wipesize;
+	    [LobiRec sharedInstance].wipePositionX   = offset;
+	    [LobiRec sharedInstance].wipePositionY   = offset;
+	    [LobiRec sharedInstance].micEnable       = YES;
+	    [LobiRec sharedInstance].micVolume       = 1;
+	    [LobiRec sharedInstance].gameSoundVolume = 1;
+	    [LobiRec sharedInstance].hideFaceOnPreview = NO;
+	    [LobiRec sharedInstance].preventSpoiler    = NO;
+	    [LobiRec sharedInstance].capturePerFrame   = 1;
+	    [LobiRec startCapturing];
+    }];
 ```  
 
 ### 録画終了処理
@@ -473,45 +458,23 @@ void LobiInterface::recStart()
 `+ (void)stopCapturing`  
 を呼びます。  
 
-
-録画開始処理のインターフェイス  
-
-```objectivec
-namespace LobiInterface
-{
-// 中略...
-
-    void recStop();
-```  
-
-録画終了処理インターフェイスの実装    
+CCMenuItemなどのアクションに録画終了処理を実装してください。  
 
 ```objectivec
-void LobiInterface::recStop()
-{
-    [LobiRec stopCapturing];
-}
+    CCMenuItem *stop = [CCMenuItemFont itemWithString:@"Stop" block:^(id sender) {
+        // 録画を終了します。
+        [LobiRec stopCapturing];
+    }];
 ```  
 
 <a name="6"></a>
 
 ## プログラムの実装 - プレイ動画シェア画面
 
-プレイ動画シェア画面のインターフェイス  
-
-```objectivec
-namespace LobiInterface
-{
-// 中略...
-
-    void presentShare();
-```  
-
 プレイ動画シェア画面の実装  
 
 ```objectivec
-void LobiInterface::presentShare()
-{
+CCMenuItem *postVideo = [CCMenuItemFont itemWithString:@"動画シェア" block:^(id sender) {
     NSString *postTitle = @"プレイ動画をシェアします！";
     NSString *postDescriotion = @"神懸ったこの華麗なプレイ。やばい。";
     [LobiRec presentLobiPostWithTitle:postTitle
@@ -520,13 +483,12 @@ void LobiInterface::presentShare()
                          postCategory:@""
                     hidePostAnotation:NO
                        prepareHandler:^{
-                           cocos2d::CCDirector::sharedDirector()->stopAnimation();
+                           [[CCDirector sharedDirector] stopAnimation];
                        } afterHandler:^{
-                           cocos2d::CCDirector::sharedDirector()->startAnimation();
+                           [[CCDirector sharedDirector] startAnimation];
                        }];
-}
+}];
 ```  
-
 
 録画されたプレイ動画シェア画面の表示には、  
 
@@ -538,7 +500,8 @@ void LobiInterface::presentShare()
                hidePostAnotation:(BOOL)hidePostAnotation
                   prepareHandler:(void(^)(void))prepareHandler
                     afterHandler:(void(^)(void))afterHandler;
-```
+```  
+
 を利用してください。  
 プレイ動画シェア画面では
 
@@ -550,7 +513,7 @@ void LobiInterface::presentShare()
 - オープンハンドラ
 - クローズハンドラ　　
 
-を渡して表示することができます。  
+をパラメータにして表示することができます。  
 
 - カテゴリ
 
@@ -560,42 +523,35 @@ void LobiInterface::presentShare()
 - ポスト完了アラート非表示フラグ
 
 動画を投稿するとLobiRecフレームワークから投稿完了のアラートが表示されます。  
-ゲームアプリ側でカスタムアラートを表示するなど、このアラートの表示を抑制するばあいは`YES`を設定してください。  
+ゲームアプリ側でカスタムアラートを表示するなど、このアラートの表示を抑制する場合は`YES`を設定してください。  
+
+後述の`KLVDismissingPostVideoViewControllerNotification`通知名称を監視することで、動画の投稿の成功判定を含め情報を受け取ることができます。  
 
 - オープンハンドラ・クローズハンドラ
 
 プレイ動画シェア画面表示時にcocos2dのアニメーションを停止・開始処理をハンドリングする必要があります。  
-prepareHandlerハンドラにてアニメーションの停止処理を実装してください。
-`cocos2d::CCDirector::sharedDirector()->stopAnimation();`
+prepareHandlerハンドラにてアニメーションの停止処理を実装してください。  
+`[[CCDirector sharedDirector] stopAnimation];`
   
-afterHandlerハンドラにてアニメーションの開始処理を実装してください。
-`cocos2d::CCDirector::sharedDirector()->startAnimation();`
+afterHandlerハンドラにてアニメーションの開始処理を実装してください。  
+`[[CCDirector sharedDirector] startAnimation];`
+
 
 <a name="7"></a>
 
 ## プログラムの実装 - リプレイ動画一覧画面
 
-リプレイ動画一覧画面のインターフェイス  
-
-```
-namespace LobiInterface
-{
-// 中略...
-
-    void presentLobiPlay();
-```  
-
 リプレイ動画一覧画面の実装  
 
-```
-void LobiInterface::presentShare()
-{
-	// 録画中は表示しないようにする。
-    if (![LobiRec sharedInstance].isCapturing) {
-        [LobiRec presentLobiPlay];
-    }
-}
+```objectivec
+	CCMenuItem *web = [CCMenuItemFont itemWithString:@"Web" block:^(id sender) {
+		// 録画中は表示しないようにする。
+	    if (![LobiRec sharedInstance].isCapturing) {
+    	    [LobiRec presentLobiPlay];
+	    }
+	}];
 ```  
+
 
 <a name="8"></a>
 
@@ -621,3 +577,12 @@ Lobi Recでは以下のイベントで通知を行います。
 
 - `NSString *const KLVDismissingPostVideoViewControllerNotification;`  
 動画ポストviewControllerを閉じた時に、userInfoに動画のポスト処理の有無を格納して通知する通知名称です。  
+
+
+<a name="9"></a>
+
+## Lobiチャット・ランキングの実装・導入
+
+- [Lobi チャットの実装・導入(iOS)](./iOS-Implement-LobiChatSDK)  
+- [Lobi ランキングの実装・導入(iOS)](./iOS-Implement-LobiRankingSDK)  
+
