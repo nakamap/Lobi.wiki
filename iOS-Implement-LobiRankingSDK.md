@@ -152,7 +152,6 @@ AppDelegateの`application:didFinishLaunchingWithOptions:`メソッドに以下�
 開発者向けページ([http://developer.lobi.co](http://developer.lobi.co))から取得したIDを指定してください。
 
 - `accountBaseName` (必須)  
-
 LobiSDKにサインアップする際のデフォルトのユーザー名となります。  
 ユーザー名が重複している場合には自動的に異なるユーザー名に変更されます。  
 例えば、`accountBaseName`を"勇者"とした場合、ユーザー名は"勇者1", "勇者2", "勇者3" ...となります。  
@@ -175,27 +174,15 @@ AppDelegateの`application:didFinishLaunchingWithOptions:`メソッドに以下�
 ```objectivec
 /// 中略...
 
-    viewController = [[RootViewController alloc] initWithNibName:nil bundle:nil];
-    viewController.wantsFullScreenLayout = YES;
-    viewController.view = __glView;
-    
-    // Set RootViewController to window
-    if ( [[UIDevice currentDevice].systemVersion floatValue] < 6.0)
-    {
-        // warning: addSubView doesn't work on iOS6
-        [window addSubview: viewController.view];
-    }
-    else
-    {
-        // use this method on ios6
-        [window setRootViewController:viewController];
-    }
-
-    [LobiCore setRootViewController:viewController];
+    self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
+    // Override point for customization after application launch.
+    self.window.backgroundColor = [UIColor whiteColor];
+    self.window.rootViewController = [[ViewController alloc] init];
+    [LobiCore setRootViewController:self.window.rootViewController];
 
 ```  
 
-<img src="images/modularize/common06.png" />  
+<img src="images/modularize/ranking-common02.png" />  
 
 
 <a name="3.3"></a>
@@ -253,8 +240,7 @@ LobiランキングフレームワークではサインアップAPI呼び出し�
 
 ```
 
-- アカウント名 
-
+- アカウント名  
 作成するアカウントの元になる名前です。既に同一の名前で取得されている場合には、与えられた名前を元にシステムが自動的に接尾辞を割り振りユニークな名前にします。
 
 > **NOTE**  
@@ -280,7 +266,7 @@ if (![LobiCore isReady]) {
 else {
 
     [LobiAPI sendRanking:@"<ランキングID>"
-                   score:<スコア>
+                   score:<Score>
                  handler:^(LobiNetworkResponse *res)
     {
         if (res.error) {
@@ -298,7 +284,7 @@ else {
 
 開発者向けページ([http://developer.lobi.co](http://developer.lobi.co))で作成したアプリのランキングIDを指定してください。
 
-- スコア
+- Score
 
 整数形式で得点を送ります。
 
@@ -350,10 +336,10 @@ if(![LobiCore isReady]){
 }
 else {
     [LobiAPI getRanking:@"<ランキングID>"
-                   type:KLRRankingRangeToday
-                 origin:KLRRankingCursorOriginTop
-                 cursor:1
-                  limit:100
+                   type:<Type>
+                 origin:<Origin>
+                 cursor:<Cursor>
+                  limit:<Limit>
                 handler:^(LobiNetworkResponse *res)
     {
         if (res.error) {
@@ -369,38 +355,31 @@ else {
 
 開発者向けページ([http://developer.lobi.co](http://developer.lobi.co))で作成したアプリのランキングIDを指定してください。  
 
-- type
+- Type
+	- `KLRRankingRangeToday`（本日）
+	- `KLRRankingRangeWeek`（今週）
+	- `KLRRankingRangeAll`（全体）
+	- `KLRRankingRangeLastWeek`（先週）  
+ランキングの範囲を選択してください。
 
-ランキングの範囲を
+- Origin  
+	- `KLRRankingCursorOriginTop`（先頭）
+	- `KLRRankingCursorOriginSelf`（自分中心）  
+順位の取得の基準を選択してください。
 
-- `KLRRankingRangeToday`（本日）
-- `KLRRankingRangeWeek`（今週）
-- `KLRRankingRangeAll`（全体）
-- `KLRRankingRangeLastWeek`（先週）
-
-から選択してください。
-
-- origin  
-
-順位の取得の基準を
-
-- `KLRRankingCursorOriginTop`（先頭）
-- `KLRRankingCursorOriginSelf`（自分中心）
-
-から選択してください。
-
-- cursor
+- Cursor
 
 `KLRRankingCursorOriginTop`を選択時に何位から取得するか指定してください。
 
-- limit
-	- `KLRRankingCursorOriginTop`を選択時
-		- cursor 何人取得するか指定してください
-	- `KLRRankingCursorOriginSelf`を選択時
-		- 前後何人取得するか指定してください
+- Limit
+	- `KLRRankingCursorOriginTop`を選択時  
+	Cursor 何人取得するか指定してください
+	- `KLRRankingCursorOriginSelf`を選択時  
+	前後何人取得するか指定してください
+
 
 > **NOTE**  
-> originに`KLRRankingCursorOriginSelf`を指定した場合は (limit に指定した数値 * 2 + 1) 取得します。
+> Originに`KLRRankingCursorOriginSelf`を指定した場合は (Limit に指定した数値 * 2 + 1) 取得します。
 
 
 <レスポンス例:成功時>
@@ -472,7 +451,7 @@ if (![LobiCore isReady]) {
 }
 else {
     /* 自分のランキング一覧を取得する場合 */
-    [LobiAPI getRankingList:KLRRankingRangeToday
+    [LobiAPI getRankingList:<RankingList>
                     handler:^(LobiNetworkResponse *res)
     {
         if (res.error) {
@@ -484,7 +463,7 @@ else {
 
 
     /* 指定したユーザのランキング一覧を取得する場合 */
-    [LobiAPI getRankingList:KLRRankingRangeToday
+    [LobiAPI getRankingList:<RankingList>
                        user:@"<ユーザID>"
                     handler:^(LobiNetworkResponse *res)
     {
@@ -497,16 +476,14 @@ else {
 
 ```
 
-- rankingList
+- RankingList
 	- `KLRRankingRangeToday`（本日）
 	- `KLRRankingRangeWeek`（今週）
 	- `KLRRankingRangeAll`（全体）
-	- `KLRRankingRangeLastWeek`（先週）
-
-ランキングの範囲を選択してください。
+	- `KLRRankingRangeLastWeek`（先週）  
+	ランキングの範囲を選択してください。
 
 - ユーザID
-
 取得するユーザのIDを指定します。
 
 <レスポンス例:成功時>
