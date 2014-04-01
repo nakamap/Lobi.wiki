@@ -10,7 +10,10 @@
 - [プログラムの実装 - プレイ動画シェア画面](#6)
 - [プログラムの実装 - リプレイ動画一覧画面](#7)
 - [プログラムの実装 - 通知のハンドリング](#8)
-- [Lobiチャット・ランキングの実装・導入](#9)
+
+----
+
+- [他のフレームワークの実装・導入](#9)
 
 ## 事前にお読みください
 
@@ -630,10 +633,11 @@ Lobi Recでは以下のイベントで通知を行います。
 - `NSString *const KLVDismissingPostVideoViewControllerNotification;`  
 動画ポストviewControllerを閉じた時に、userInfoに動画のポスト処理の有無を格納して通知する通知名称です。  
 
+----
 
 <a name="9"></a>
 
-## Lobiチャット・ランキングの実装・導入
+## 他のフレームワークの実装・導入
 
 - [Lobi チャットの実装・導入(iOS)](./iOS-Implement-LobiChatSDK)  
 - [Lobi ランキングの実装・導入(iOS)](./iOS-Implement-LobiRankingSDK)  

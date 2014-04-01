@@ -3,9 +3,9 @@
 - [導入済みアプリケーションの紹介](#3) 
 
 ----
+
 - [Lobi SDK導入までのフロー](#4)  
-- [Lobi チャットでできる事](#5)  
-- [Lobi Recでできる事](#6)  
+- [他のフレームワークの紹介](#5)  
 
 <a name="1"></a>
 
@@ -106,19 +106,20 @@ App Store Best of 2012で入賞したあのタップ忍者の続編がついに�
 <a name="4"></a>
 ## Lobi SDK導入までのフロー
 
-- [Lobi SDK導入フローについてもっと詳しく！(iOS)](./iOS-Introduction-LobiSDK)  
-- [Lobi ランキングの実装・導入(iOS)](./iOS-Implement-LobiRankingSDK)  
+- [Lobi SDK導入フロー(iOS)](./iOS-Introduction-LobiSDK)  
+- [Lobi ランキングの実装・導入方法(iOS)](./iOS-Implement-LobiRankingSDK)  
 
 ----
 
 <a name="5"></a>
+# 他のフレームワークの紹介
+
 ## Lobi チャット
 
 ゲームの中で使えるチャットツールを提供します。  
 
 [Lobi チャットでできる事をもっと詳しく！](./About-LobiChatSDK)  
 
-<a name="6"></a>
 ## Lobi Rec
 
 ゲーム実況録画機能を提供します。  

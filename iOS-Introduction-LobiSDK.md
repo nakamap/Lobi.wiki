@@ -116,7 +116,7 @@ Lobi SDKのご利用はアカウント登録後、[ダッシュボード](https:
 
 の完了後、導入アプリへのプログラム実装詳細の説明を行います。  
 
-- [Lobi チャットの実装・導入(iOS)](./iOS-Implement-LobiChatSDK)  
-- [Lobi RECの実装・導入(iOS)](./iOS-Implement-LobiRecSDK)  
-- [Lobi ランキングの実装・導入(iOS)](./iOS-Implement-LobiRankingSDK)  
+- [Lobi チャットの実装・導入方法(iOS)](./iOS-Implement-LobiChatSDK)  
+- [Lobi RECの実装・導入方法(iOS)](./iOS-Implement-LobiRecSDK)  
+- [Lobi ランキングの実装・導入方法(iOS)](./iOS-Implement-LobiRankingSDK)  
 

@@ -7,8 +7,7 @@
 ----
 
 - [Lobi SDK導入までのフロー](#6)  
-- [Lobi チャットでできる事](#7)  
-- [Lobi ランキングでできる事](#8)  
+- [他のフレームワークの紹介](#7)  
 
 <a name="1"></a>
 
@@ -202,19 +201,20 @@ LobiRecSDKでは、録画されたデータを"送信する前"に以下URL利�
 <a name="6"></a>
 ## Lobi SDK導入までのフロー
 
-[Lobi SDK導入フローについてもっと詳しく！(iOS)](./iOS-Introduction-LobiSDK)  
-[Lobi RECの実装・導入(iOS)](./iOS-Implement-LobiRecSDK)  
+[Lobi SDK導入フロー(iOS)](./iOS-Introduction-LobiSDK)  
+[Lobi RECの実装・導入方法(iOS)](./iOS-Implement-LobiRecSDK)  
 
 ----
 
 <a name="7"></a>
+# 他のフレームワークの紹介
+
 ## Lobi チャット
 
 ゲームの中で使えるチャットツールを提供します。  
 
 [Lobi チャットでできる事をもっと詳しく！](./About-LobiChatSDK)  
 
-<a name="8"></a>
 ## Lobi ランキング
 
 iOS / Android 両プラットフォームで見られるゲームランキングを提供します。  

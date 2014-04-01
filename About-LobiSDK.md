@@ -83,7 +83,7 @@ iOS / Android 両プラットフォームで見られるゲームランキング
 <a name="5"></a>
 ## Lobi SDK導入までのフロー
 
-[Lobi SDK導入フローについてもっと詳しく！(iOS)](./iOS-Introduction-LobiSDK)  
+[Lobi SDK導入までのフロー(iOS)](./iOS-Introduction-LobiSDK)  
 
 - [Lobi チャットの実装・導入(iOS)](./iOS-Implement-LobiChatSDK)  
 - [Lobi RECの実装・導入(iOS)](./iOS-Implement-LobiRecSDK)  
