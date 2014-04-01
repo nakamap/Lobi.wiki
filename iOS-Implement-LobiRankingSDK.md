@@ -7,8 +7,7 @@
 
 ----
 
-- [Lobi チャットでできる事](#5)  
-- [Lobi Recでできる事](#6)  
+- [Lobiチャット・RECの実装・導入](#5)
 
 ## 事前にお読みください
 
@@ -548,17 +547,9 @@ else {
 
 
 <a name="5"></a>
-## Lobi チャット
 
-ゲームの中で使えるチャットツールを提供します。  
+## Lobiチャット・RECの実装・導入
 
-[Lobi チャットでできる事をもっと詳しく！](./About-LobiChatSDK)  
-
-<a name="6"></a>
-## Lobi Rec
-
-ゲーム実況録画機能を提供します。  
-
-[Lobi Recでできる事もっと詳しく！](./About-LobiRecSDK)  
-
+- [Lobi チャットの実装・導入(iOS)](./iOS-Implement-LobiChatSDK)  
+- [Lobi RECの実装・導入(iOS)](./iOS-Implement-LobiRecSDK)  
 
