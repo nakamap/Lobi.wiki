@@ -68,9 +68,20 @@ Lobi ランキングではゲームシステムを変更すること無くiOS / 
 ランキングの送受信はLobiランキングフレームワークの公開APIをご利用いただけます。  
 APIによるランキング取得機能により、デフォルトのリーダーボードを使わずに、カスタマイズしたリーダーボードを実装することができます。
 
-<img src="./images/ranking/api.png">  
-<img src="./images/ranking/tapnin2.png">  
+<img src="./images/ranking/api.png" />  
+<img src="./images/ranking/tapnin2.png" />  
+<img src="./images/ranking/tatsunoko.png" />    
 
+ランキングAPIでは
+
+- 本日
+- 今週
+- 全体
+- 先週
+
+のランキングの取得が可能です。  
+先週のランキングは推移のない確定した情報を返します。  
+これらのデータや、プレイヤーのランキングの推移を利用してインセンティブをあたえたり、リーグを表現したりすることもできます。  
 
 <a name="2.4"></a>
 
@@ -102,6 +113,12 @@ App Store Best of 2012で入賞したあのタップ忍者の続編がついに�
 <a href="https://itunes.apple.com/jp/app/id649640491?mt=8" target="_blank"><img src="./images/ranking/herodash.jpg" /></a>  
 登録不要&無料で楽しめる、指一本で遊ぶ  
 新感覚のバトル×ジャンプアクションゲーム！！  
+
+- <a href="https://itunes.apple.com/jp/app/id687816209?mt=8" target="_blank">タツノコウォーズ【ランナーアクションゲーム】</a>  
+<a href="https://itunes.apple.com/jp/app/id687816209?mt=8" target="_blank"><img src="./images/ranking/tatsunokoss.jpg" /></a>  
+
+あの『ガッチャマン』や『ヤッターマン』などのタツノコヒーローが登場する爽快ランナーアクションゲームがiPhoneアプリで登場!!ヒーローのレベルをあげると、攻撃もできるようになるぞ！  
+『ガッチャマンクラウズ』の一ノ瀬はじめもコラボ参戦！
 
 <a name="4"></a>
 ## Lobi SDK導入までのフロー
