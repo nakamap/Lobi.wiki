@@ -1,8 +1,7 @@
 - [LobiチャットSDKでできる事](#1)  
-- [LobiチャットSDK 機能一覧](#2) 
-- [導入済みアプリケーションの紹介](#3) 
+- [Lobi SDK導入までのフロー](#3)  
+- [他のフレームワークの紹介](#4)  
 
-＞次のドキュメントは[LobiチャットSDK導入までのフロー](./iOS-Introduction-LobiChatSDK)です。  
 
 <a name="1"></a>
 
@@ -69,5 +68,26 @@
 
 
 ----
+<a name="3"></a>
+## Lobi SDK導入までのフロー
 
-＞次のドキュメントは[LobiチャットSDK導入までのフロー](./iOS-Introduction-LobiChatSDK)です。  
+- [Lobi SDK導入フロー(iOS)](./iOS-Introduction-LobiSDK)  
+- [Lobi チャットの実装・導入方法(iOS)](./iOS-Implement-LobiChatSDK)  
+
+----
+
+<a name="4"></a>
+# 他のフレームワークの紹介
+
+## Lobi ランキング
+
+iOS / Android 両プラットフォームで見られるゲームランキングを提供します。  
+
+[Lobi ランキングでできる事もっと詳しく！](./About-LobiRankingSDK)  
+
+## Lobi Rec
+
+ゲーム実況録画機能を提供します。  
+
+[Lobi Recでできる事もっと詳しく！](./About-LobiRecSDK)  
+
