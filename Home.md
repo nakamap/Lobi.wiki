@@ -26,7 +26,7 @@ Lobi SDKでは、ゲームアプリ開発者の皆様向けに開発・運用を
 
 プレイヤー同士のリアルな交流を生み、継続率・リピート率を大きく引き上げゲームのファンを増やします。
 
-<img src="./images/modularize/synergy.png">
+<img src="./wiki/images/modularize/synergy.png">
 
 ## お知らせ機能
 
@@ -39,7 +39,7 @@ Lobi SDKでは、ゲームアプリ開発者の皆様向けに開発・運用を
 
 プレイヤーに通知され、強くリテンションを促すことができます。
 
-<img src="./images/modularize/notice.png">
+<img src="./wiki/images/modularize/notice.png">
 
 ## プロフィール機能
 
@@ -53,11 +53,11 @@ Lobi SDKでは、ゲームアプリ開発者の皆様向けに開発・運用を
 - アップロードした動画
 - ランキング
 
-<img src="./images/modularize/profile01.png">
-<img src="./images/modularize/profile02.png">  
+<img src="./wiki/images/modularize/profile01.png">
+<img src="./wiki/images/modularize/profile02.png">  
 
-<img src="./images/modularize/profile03.png">
-<img src="./images/modularize/profile04.png">  
+<img src="./wiki/images/modularize/profile03.png">
+<img src="./wiki/images/modularize/profile04.png">  
 
 <a name="2"></a>
 ## Lobi チャット
