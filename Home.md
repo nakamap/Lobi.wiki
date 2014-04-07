@@ -26,7 +26,7 @@ Lobi SDKでは、ゲームアプリ開発者の皆様向けに開発・運用を
 
 プレイヤー同士のリアルな交流を生み、継続率・リピート率を大きく引き上げゲームのファンを増やします。
 
-<img src="./images/modularize/synergy.png">
+<img src="images/modularize/synergy.png">
 
 ## お知らせ機能
 
@@ -39,7 +39,7 @@ Lobi SDKでは、ゲームアプリ開発者の皆様向けに開発・運用を
 
 プレイヤーに通知され、強くリテンションを促すことができます。
 
-<img src="./images/modularize/notice.png">
+<img src="images/modularize/notice.png">
 
 ## プロフィール機能
 
@@ -53,47 +53,47 @@ Lobi SDKでは、ゲームアプリ開発者の皆様向けに開発・運用を
 - アップロードした動画
 - ランキング
 
-<img src="./images/modularize/profile01.png">
-<img src="./images/modularize/profile02.png">  
+<img src="images/modularize/profile01.png">
+<img src="images/modularize/profile02.png">  
 
-<img src="./images/modularize/profile03.png">
-<img src="./images/modularize/profile04.png">  
+<img src="images/modularize/profile03.png">
+<img src="images/modularize/profile04.png">  
 
 <a name="2"></a>
 ## Lobi チャット
 
 ゲームの中で使えるチャットツールを提供します。  
 
-[Lobi チャットでできる事をもっと詳しく！](./About-LobiChatSDK)  
+[Lobi チャットでできる事をもっと詳しく！](About-LobiChatSDK)  
 
 <a name="3"></a>
 ## Lobi Rec
 
 ゲーム実況録画機能を提供します。  
 
-[Lobi Recでできる事もっと詳しく！](./About-LobiRecSDK)  
+[Lobi Recでできる事もっと詳しく！](About-LobiRecSDK)  
 
 <a name="4"></a>
 ## Lobi ランキング
 
 iOS / Android 両プラットフォームで見られるゲームランキングを提供します。  
 
-[Lobi ランキングでできる事もっと詳しく！](./About-LobiRankingSDK)  
+[Lobi ランキングでできる事もっと詳しく！](About-LobiRankingSDK)  
 
 <a name="5"></a>
 ## Lobi SDK導入までのフロー
 
-### [Lobi SDK導入までのフロー(iOS)](./iOS-Introduction-LobiSDK)  
+### [Lobi SDK導入までのフロー(iOS)](iOS-Introduction-LobiSDK)  
 
-- [Lobi チャットの実装・導入(iOS)](./iOS-Implement-LobiChatSDK)  
-- [Lobi RECの実装・導入(iOS)](./iOS-Implement-LobiRecSDK)  
-- [Lobi ランキングの実装・導入(iOS)](./iOS-Implement-LobiRankingSDK)  
+- [Lobi チャットの実装・導入(iOS)](iOS-Implement-LobiChatSDK)  
+- [Lobi RECの実装・導入(iOS)](iOS-Implement-LobiRecSDK)  
+- [Lobi ランキングの実装・導入(iOS)](iOS-Implement-LobiRankingSDK)  
 
 
-### [Lobi SDK導入までのフロー(Android)](./Android-Introduction-LobiSDK)  
+### [Lobi SDK導入までのフロー(Android)](Android-Introduction-LobiSDK)  
 
 - [Lobi チャットの実装・導入方法(Android)](https://github.com/nakamap/docs/wiki/Android-SDK-Docs)
-- [Lobi ランキングの実装・導入方法(Android)](./Android-LobiRankingSDK-Docs)  
+- [Lobi ランキングの実装・導入方法(Android)](Android-LobiRankingSDK-Docs)  
 
 
 
