@@ -466,7 +466,7 @@ LobiSDKにはLobiAPIの一部と連携する仕組みが用意されています
 - フレンド管理機能
 - グループ管理機能
 
-LobiAPIの仕様は[LobiAPI Class Reference](./LobiAPI)を参照してください。
+LobiAPIの仕様は[LobiAPI Class Reference](http://kayac.github.io/Lobi/iOS/LobiSDK/LobiReference/index.html)を参照してください。
 
 <a name="9"></a>
 
