@@ -7,11 +7,12 @@
 - [プログラムの実装 - Lobi SDKの初期化を行う](#3)
 - [プログラムの実装 - チャットグループ一覧を表示する](#4)
 - [プログラムの実装 - チャットグループ作成して表示する](#5)
-- [よくある質問 - チャットからアプリを開いてメッセージをアプリ側に受け渡す](#6)
-- [よくある質問 - Lobiのアカウントが既に存在しているかを取得する](#7)
-- [よくある質問 - LobiSDKの多言語化対応](#8)
-- [よくある質問 - LobAPIとの連携について](#9)
-- [他のフレームワークの実装・導入](#10)
+- [よくある質問 - ゲームで使われている名前でサインアップする](#6)
+- [よくある質問 - チャットからアプリを開いてメッセージをアプリ側に受け渡す](#7)
+- [よくある質問 - Lobiのアカウントが既に存在しているかを取得する](#8)
+- [よくある質問 - LobiSDKの多言語化対応](#9)
+- [よくある質問 - LobAPIとの連携について](#10)
+- [他のフレームワークの実装・導入](#11)
 
 ## 事前にお読みください
 
@@ -60,10 +61,6 @@ Lobi SDKを利用するには、クライアントIDを用意する必要があ�
 クライアントIDは[開発者向けページ](http://developer.lobi.co)にて取得することができます。  
 詳しくは[Lobi SDK導入までのフロー](./iOS-Introduction-LobiSDK)を参照してください。  
 
-<a name="2"></a>
-
-
-
 ### LobiSDKが提供するユーザーインターフェース
 
 LobiChatSDKはチャット機能（LobiChat.framework）を提供します。
@@ -100,6 +97,7 @@ LobiChatクラスによって表示するViewControllerの内部はLobiアプリ
 
 <img src="images/chat/chat_activity.png" />
 
+<a name="2"></a>
 
 ## Xcodeプロジェクトへのフレームワーク追加・プロジェクト設定
 
@@ -274,7 +272,6 @@ LobiSDKの組み込むための最小限の実装は以上です。次のこと�
 
 <a name="4"></a>
 
-
 ## プログラムの実装 - チャットグループ一覧を表示する。
 
 - [LobiChatのimport](#4.1)
@@ -302,6 +299,7 @@ Lobiのチャットグループ一覧画面（公開グループ一覧・プラ�
 ```objectivec
 UIButton *button = [UIButton buttonWithType:UIButtonTypeRoundedRect];;
 button.frame = CGRectMake(100,100,120,32);
+[button setTitle:@"Open Chat Groups" forState:UIControlStateNormal];
 [button addTarget:self
            action:@selector(presentPublicGroupList)
  forControlEvents:UIControlEventTouchUpInside];
@@ -386,8 +384,25 @@ button.frame = CGRectMake(100,100,120,32);
 - 作成したチャットグループを表示すること。
 - 初回起動時にグループ一覧上に利用規約に同意する画面が表示されていること。　
 
-### 
+<a name="6"></a>
 
+## ゲームで使われている名前でサインアップする
+
+ゲーム側で決定した名前をつかってLobiのチャットにサインアップする方法です。
+通常、サインアップの処理はチャット画面を開いた段階で自動的に行われるため、必要はありませんが、ユーザーがゲーム側で使っている名前で明示的にサインアップしたい場合は、以下のメソッドを使います。
+
+```
+[LobiAPI signupWithBaseName:@"massive" completion:^(LobiNetworkResponse *res) {
+       if(res.error) {
+       		return;
+       }
+       // サインアップに成功
+    }];
+```
+
+LobiAPIの詳細な利用方法は、こちらの[ドキュメント](http://kayac.github.io/Lobi/iOS/LobiSDK/LobiReference/Classes/LobiAPI.html)を参照してください。
+
+<a name="7"></a>
 
 ## チャットからアプリを開いてメッセージをアプリ側に受け渡す
 **※この機能を利用するためには[こちら](https://developer.lobi.co/myapps)からアプリの設定を変更する必要があります。**  
@@ -405,11 +420,11 @@ SDKメニューバーより→[アプリ一覧]→[対象となるアプリ]→[
   sourceApplication:(NSString *)sourceApplication
          annotation:(id)annotation
 {
-    if ([Nakamap handleOpenURL:url])
+    if ([LobiCore handleOpenURL:url])
     {
-        if ([Nakamap appFromURL:url])
+        if ([LobiChat appFromURL:url])
         {
-            NSLog(@"%@",[Nakamap appFromURL:url]);
+            NSLog(@"%@",[LobiChat appFromURL:url]);
             
             //受け取ったメッセージを処理するコードをここに記述する
             
@@ -422,6 +437,7 @@ SDKメニューバーより→[アプリ一覧]→[対象となるアプリ]→[
 
 <img src="images/chat/openApp.png" />
 
+<a name="8"></a>
 
 ## Lobiのアカウントが既に存在しているかを取得する
 
@@ -435,6 +451,8 @@ if ([LobiCore isReady]) {
     // Lobiのアカウントが存在していない場合の処理
 }
 ```
+
+<a name="9"></a>
 
 ## LobiSDKの多言語化対応
 
@@ -457,6 +475,8 @@ Xcode右のユーティリティを開き、`InfoPlist.strings`のローカラ�
 
 <img src="images/chat/infoplist_string03.png" />
 
+<a name="10"></a>
+
 ## LobAPIとの連携について
 
 LobiSDKにはLobiAPIの一部と連携する仕組みが用意されています。
@@ -466,9 +486,9 @@ LobiSDKにはLobiAPIの一部と連携する仕組みが用意されています
 - フレンド管理機能
 - グループ管理機能
 
-LobiAPIの仕様は[LobiAPI Class Reference](http://kayac.github.io/Lobi/iOS/LobiSDK/LobiReference/index.html)を参照してください。
+LobiAPIの仕様は[LobiAPI Class Reference](http://kayac.github.io/Lobi/iOS/LobiSDK/LobiReference/Classes/LobiAPI.html)を参照してください。
 
-<a name="9"></a>
+<a name="11"></a>
 
 ## 他のフレームワークの実装・導入
 
