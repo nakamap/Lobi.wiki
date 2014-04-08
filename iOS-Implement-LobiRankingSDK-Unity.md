@@ -603,7 +603,7 @@ void GetRankingCallback(string message){
 ランキング画面を表示させる場合は以下のコードを記述してください。
 
 ```csharp
-LobiRankingBridge. PresentRanking();
+LobiRankingBridge.PresentRanking();
 ```
 
 ----
