@@ -328,9 +328,9 @@ LobiSDKにサインアップする際のデフォルトのユーザー名とな�
 
 ### チャットグループ一覧画面表示
 
-Lobiのチャットグループ一覧画面（公開グループ一覧・プライベートグループ一覧）を表示するために`PresentGroupListWithGroupListType`を実装する必要があります。`GroupListType`には公開グループ一覧（Public）とプライベートグループ一覧（Private）の指定が可能です。
+Lobiのチャットグループ一覧画面（公開グループ一覧・プライベートグループ一覧）を表示するために`PresentGroupListWithGroupListType`を使います。`GroupListType`には公開グループ一覧（Public）とプライベートグループ一覧（Private）の指定が可能です。
 
-チャットグループ一覧を表示するための任意のボタンを設置し、例に示すように`presentGroupListWithGroupListType:`を実装してください。
+チャットグループ一覧を表示するための任意のボタンを設置し、例に示すように`PresentGroupListWithGroupListType`を実装してください。
 
 ```csharp
 
@@ -362,10 +362,10 @@ LobiChatBridge.PresentGroupListWithGroupListType(GroupListType.Private);
 
 <a name="5.1"></a>
 
-### CreateGroupWithGroupExid:groupName:handler:メソッドの実装
+### グループの作成
 
 任意の名前（重複は不可）を設定してチャットグループを作成することができます。
-`CreateGroupWithGroupExid:groupName:handler:`メソッドは`GroupExID`と`グループ名`を指定してプライベートグループを作成し、作成したViewControllerをBlocksで返します。
+`CreateGroupWithGroupExId`メソッドは`GroupExID`と`グループ名`を指定してプライベートグループを作成し、作成したViewControllerを表示します
 
 ※　
 `GroupExID`と`グループ名`は導入いただいているゲームの独自のものになります。以下の例のように実装します。
@@ -419,18 +419,48 @@ void CreateGroupWithGroupExIdCallback(string message) {
 
 <a name="6"></a>
 
-## ゲームで使われている名前でサインアップする
+<a name="4.1"></a>
 
-ゲーム側で決定した名前をつかってLobiのチャットにサインアップする方法です。
-通常、サインアップの処理はチャット画面を開いた段階で自動的に行われるため、必要はありませんが、ユーザーがゲーム側で使っている名前で明示的にサインアップしたい場合は、以下のメソッドを使います。
+### アカウントの作成
 
+アカウントを API を用いて作成する場合は以下のコードを使用してください。
+
+```csharp
+LobiCoreAPIBridge.SignupWithBaseName(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, ID, ACCOUNT_BASE_NAME);
 ```
-[LobiAPI signupWithBaseName:@"massive" completion:^(LobiNetworkResponse *res) {
-       if(res.error) {
-       		return;
-       }
-       // サインアップに成功
-    }];
+
+- GAME_OBJECT_NAME  
+  コールバック関数が定義されているゲームオブジェクトの名前です。  
+
+- CALLBACK_METHOD_NAME  
+  コールバック関数の名前です。  
+
+- ID  
+  コールバック関数のパラメータに含まれる ID です。複数の呼び出しを同時に行う際など、呼び出し元の判別が必要な場合に使用してください。  
+
+- ACCOUNT_BASE_NAME  
+  作成されるユーザ名です。  
+
+> **NOTE**  
+> 既にアカウントが作成されている場合は新規アカウントが作成されません。  
+
+```csharp
+if (GUI.Button(new Rect(0, 0, 200, 50), "Signup"))
+{
+    LobiCoreAPIBridge.SignupWithBaseName(name, "SignupWithBaseNameCallback", "id", "Nya-");
+}
+
+// LobiCoreAPIBridge.SignupWithBaseName 処理終了後呼び出されるコールバック関数です
+// 成功時
+// message = {"id" : "id_hogehoge", status_code : "0", "result" : {"success" : "1"}}
+// 失敗時
+// message = {"id" : "id_hogehoge", status_code : "0" 以外, error : "error message"}
+// もしくは
+// message = {"id" : "id_hogehoge", "error" : "1"}
+void SignupWithBaseNameCallback(string message){
+    Debug.Log(message);
+    // ...
+}
 ```
 
 LobiAPIの詳細な利用方法は、こちらの[ドキュメント](http://kayac.github.io/Lobi/iOS/LobiSDK/LobiReference/Classes/LobiAPI.html)を参照してください。
@@ -474,11 +504,11 @@ SDKメニューバーより→[アプリ一覧]→[対象となるアプリ]→[
 
 ## Lobiのアカウントが既に存在しているかを取得する
 
-Lobiのアカウントが既に存在しているかどうかは`[LobiCore isReady]`から取得することができます。
+Lobiのアカウントが既に存在しているかどうかは`LobiCoreBridge.IsReady()`から取得することができます。
 状態に応じた処理を行うには以下のように分岐させます。
 
-```objectivec
-if ([LobiCore isReady]) {    
+```csharp
+if (LobiCoreBridge.IsReady()) {    
 	// Lobiのアカウントが既に存在している場合の処理
 } else {
     // Lobiのアカウントが存在していない場合の処理
