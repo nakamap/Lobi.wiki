@@ -14,6 +14,8 @@
 - [よくある質問 - LobAPIとの連携について](#10)
 - [他のフレームワークの実装・導入](#11)
 
+**※[Unity向けLobiチャットの実装・導入方法はこちら](iOS-Implement-LobiChatSDK-Unity)**
+
 ## 事前にお読みください
 
 - [LobiChatSDKでできる事](./About-LobiChatSDK)
