@@ -5,6 +5,8 @@
 - [プログラムの実装 - Lobi SDK初期化処理](#3)
 - [プログラムの実装 - LobiランキングAPIの利用](#4)
 
+**※[Unity向けLobiランキングの実装・導入方法はこちら](iOS-Implement-LobiRankingSDK-Unity)**
+
 ----
 
 - [他のフレームワークの実装・導入](#5)

@@ -147,7 +147,7 @@ LobiSDKとUnityプログラムとの連携を行うためのファイルが格�
 
 ### Unityプロジェクトへの追加
 
-通常のUnityパッケージと同様に`Assets->Import Package->Custom Package...`から`lobi.unitypackage`を選択し、インポートしてください。  
+通常のUnityパッケージと同様に`Assets->Import Package->Custom Package...`から`Lobi.unitypackage`を選択し、インポートしてください。  
 
 <a name="2.2"></a>
 
