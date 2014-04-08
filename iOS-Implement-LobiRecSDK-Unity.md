@@ -3,17 +3,26 @@
 <img src="images/modularize/rec-common14.png" />  
 
 - [Unity 導入準備](#1)
-- [Xcodeプロジェクトへのライブラリ追加・プロジェクト設定](#2)
-- [プログラムの実装 - Lobi Rec初期化処理](#3)
-- [プログラムの実装 - 録画コードの挿入](#4)
-- [プログラムの実装 - 録画開始/終了](#5)
-- [プログラムの実装 - プレイ動画シェア画面](#6)
-- [プログラムの実装 - リプレイ動画一覧画面](#7)
-- [プログラムの実装 - 通知のハンドリング](#8)
+- [インストール手順 - iOS Unity](#2)
+	- [Unityプロジェクトへの追加](#2.1)
+	- [AudioSettings.outputSampleRateの設定](#2.2)
+	- [録画コードの実装](#2.3)
+	- [プレイ動画シェア画面表示コードの実装](#2.4)
+	- [動画一覧画面表示コードの実装](#2.5)
+	- [Xcodeプロジェクトの出力](#2.6)
+	- [Xcodeプロジェクトへの追加](#2.7)
+	- [Other Linker Flags の設定](#2.8)
+	- [Info.plistの設定](#2.9)
+	- [LobiRecフレームワークの追加](#2.10)
+	- [依存ライブラリの追加](#2.11)
+- [プログラムの実装 - Lobi SDK初期化処理](#3)
+- [プログラムの実装 - Lobi Rec SDK録画処理](#4)
+- [プログラムの実装 - 通知のハンドリング](#5)
 
 ----
 
-- [他のフレームワークの実装・導入](#9)
+- [他のフレームワークの実装・導入](#6)
+
 
 ## 事前にお読みください
 
@@ -24,152 +33,125 @@
 
 ## Unity 導入準備
 
-LobiRecSDKはiOSゲームアプリにゲーム実況機能を組み込むためのSDKです。
-LobiRecSDKを利用することによりプレイ中のゲーム画面の録画が可能になり、また、音声＋自撮りワイプ表示によりゲーム実況をすることが出来るようになります。
+LobiRecフレームワークではiOSアプリにゲーム実況録画機能を提供します。  
 
-- 対応OS: iOS 5.1 またはそれ以降のバージョン / iPhone4S以上推奨
+- 対応OS: iOS 5.1 またはそれ以降のバージョン  
 - 対応アーキテクチャ: armv7, armv7s, arm64
+- 事前に用意いただくファイル・情報
+    - LobiCoreフレームワーク・バンドル (LobiSDK統合フレームワーク)
+    - LobiRecフレームワーク・バンドル
+    - Client ID
 
-<a name="wiki-1.1"></a>
+### LobiRecフレームワーク構成  
 
-### 1.1 LobiRecSDKが提供するユーザーインターフェース
+LobiRecフレームワークは以下のファイル群で構成されています。  
 
-LobiRecSDKは動画一覧画面と、プレイ動画シェア画面を提供します。
+#### フレームワークファイル
+- LobiRec.framework  
+LobiRecのプログラムを含むフレームワーク本体  
 
-<center>[KLMPlayWebViewController]</center>
+#### ヘッダーファイル
+- LobiRec.h (LobiRecフレームワーク同梱)
 
-<center>
-  <table cellspacing="10" border="0">
-    <tr>
-      <td><img src="images/rec/KLMPlayWebViewController.png" /></td>
-      <td><img src="images/rec/movie_func_screen.png" /></td>
-      <td><img src="images/rec/movie_detail_screen.png" /></td>
-      <td><img src="images/rec/movie_profile_screen.png" /></td>
-    </tr>
-    <tr>
-      <td><center>動画一覧画面</center></td>
-      <td><center>機能一覧画面</center></td>
-      <td><center>動画詳細画面</center></td>
-      <td><center>プロフィール編集画面</center></td>
-    </tr>
-  </table>
-</center>
+#### バンドルファイル
+- LobiRec.bundle  
+LobiRecの画像ファイルやローカライズファイル含む、素材をまとめたファイルです。  
 
-動画一覧画面は、ユーザによって投稿されたゲーム実況動画を閲覧することができます。  
-ユーザは動画一覧画面上から以下のことを行うことができます。
+### Client ID
 
-- 動画の閲覧
-- 動画の通報
-- 動画のシェア（Lobi/Line/Twitter/Facebook）
-- ユーザ名の変更
-- ユーザプロフィール画像の変更
+Lobi SDKを利用するには、クライアントIDを用意する必要があります。  
+クライアントIDは[開発者向けページ](http://developer.lobi.co)にて取得することができます。  
+詳しくは[Lobi SDK導入までのフロー](./iOS-Introduction-LobiSDK)を参照してください。  
 
-<center>[KLMPostVideoViewController]</center>
-<center><img src="images/rec/KLMPostVideoViewController.png" /></center>
+<a name="2"></a>
 
-プレイ動画シェア画面は、ユーザによってプレイされたゲーム実況動画のプレビュー、投稿をすることができます。投稿には利用規約の同意が必要になります。  
-ユーザはプレイ動画シェア画面上から、以下のことを行うことができます。
+## インストール手順 - iOS Unity
 
-- 動画のプレビュー
-- 動画タイトルの編集
-- 動画コメントの編集
-- 動画のシェア（Lobi/Line/Twitter/Facebook）
-- 動画の投稿
+### Unitypackageの構成
 
-<a name="wiki-1.2"></a>
+- Lobi.unitypackage  
+LobiSDKとUnityプログラムとの連携を行うためのファイルが格納されたUnityパッケージです。  
 
-### 1.2 LobiRecSDKへのサインアップ
-
-LobiRecSDKは初回起動時にユニークなIDを発行し、これを元にLobiアカウントを作成・管理します。
-
-> **NOTE**  
-> 厳密には作成されるLobiアカウントは導入アプリ専用のサブアカウントとなります。
-
-<a name="wiki-1.3"></a>
-
-### 1.3 ユーザーが体験するフローの典型例
-
-<center>
-  <table cellspacing="10" border="0">
-    <tr>
-      <td><img src="images/rec/game_screen.png" /></td>
-      <td><img src="images/rec/face_screen.png" /></td>
-      <td><img src="images/rec/KLMPostVideoViewController.png" /></td>
-      <td><img src="images/rec/KLMPlayWebViewController.png" /></td>
-    </tr>
-    <tr>
-      <td><center>ゲームホーム画面</center></td>
-      <td><center>ゲームプレイ画面</center></td>
-      <td><center>プレイ動画シェア画面</center></td>
-      <td><center>動画一覧画面</center></td>
-    </tr>
-  </table>
-</center>
-
-1. ゲーム画面にて実装された録画機能をONにしてゲームをプレイします。
-2. ゲーム終了など、任意のタイミングで録画を停止します。
-3. ゲーム画面にて実装されたシェアボタンからゲーム動画シェア画面に遷移し、動画を投稿します。
-4. ゲーム画面にて実装された動画一覧画面にてユーザの動画を閲覧することができます。
-
-
-<a name="wiki-2"></a>
-
-## 2 インストール手順 - iOS Unity
-
-LobiRecSDKは以下のファイル群で構成されています。
-
-- lobirec.unitypackage  
-LobiRecSDKとUnityプログラムとの連携を行うためのファイルが格納されたUnityパッケージです。  
 以下のファイルが含まれます。
 
-    * Plugins/iOS/LobiCall.h  
-    Unityで使用されるViewControllerをSDKに登録する関数が登録されています。
-    * Plugins/iOS/LobiCall.m  
-    LobiRecで使用される関数が実装されています。
-    * Plugins/iOS/LobiUtil.m  
-    ユーザデータを削除するための関数が実装されています。
-    * Scripts/LobiRec.cs  
-    C#からLobiRecの機能を呼び出すためのクラスが定義されています。
-    * Scripts/Sample.cs  
-    画面録画を行うサンプルプログラムです。
-    * Scripts/Cube.cs  
-    サンプルのオブジェクトを動かすプログラムです。
-    * Scene/sample.unity  
-    サンプルプロジェクトのシーンファイルです。
+- Plugins/iOS/LobiCoreCommon.h
+- Plugins/iOS/LobiCoreAPICommon.h
+- Plugins/iOS/LobiCoreAPICommon.m
+- Plugins/iOS/LobiCoreBridge.h
+- Plugins/iOS/LobiCoreBridge.m
+- Plugins/iOS/LobiCoreAPIBridge.m
+- Plugins/iOS/LobiChatBridge.m
+- Plugins/iOS/LobiRecBridge.m
+- Plugins/iOS/LobiRankingBridge.m
+- Scripts/LobiCoreBridge.cs
+- Scripts/LobiCoreAPIBridge.cs
+- Scripts/LobiChatBridge.cs
+- Scripts/LobiChatAPIBridge.cs
+- Scripts/LobiRankingBridge.cs
+- Scripts/LobiRankingAPIBridge.cs
+- Scripts/LobiRecBridge.cs
+- Scripts/LobiRecAPIBridge.cs
 
-- libLobiRecSDK.a  
-LobiRecSDKのプログラムを含むライブラリ本体
+各フレームワークに必要なコードを使用してください。全てのフレームワークはLobiCoreに依存するため、LobiCore*を含めてください。
 
-- ヘッダーファイル  
-NakamapRanking.h  
-KLRRanking.h  
-KLRConfiguration.h  
-KLRAPI.h  
-KLRRankingViewController.h  
-KLMNavigationController.h  
-KLMPlayWebViewController.h  
-KLMPostVideoViewController.h  
-KLMVideoCapture.h  
+（例）LobiRecフレームワークを利用する場合に必要なコード
 
-- LobiRec.bundle  
-LobiRecSDKの画像ファイルやローカライズファイル含む、素材をまとめたファイル
+```
+- Plugins/iOS/LobiCoreCommon.h
+- Plugins/iOS/LobiCoreAPICommon.h
+- Plugins/iOS/LobiCoreAPICommon.m
+- Plugins/iOS/LobiCoreBridge.h
+- Plugins/iOS/LobiCoreBridge.m
+- Plugins/iOS/LobiCoreAPIBridge.m
+- Plugins/iOS/LobiRecBridge.m
+- Scripts/LobiCoreBridge.cs
+- Scripts/LobiCoreAPIBridge.cs
+- Scripts/LobiRecBridge.cs
+- Scripts/LobiRecAPIBridge.cs
+```
 
-SDKを利用するには、これらの他にクライアントIDを用意する必要があります。
-クライアントIDは開発者向けページ([http://developer.lobi.co](http://developer.lobi.co))から取得することができます。
-すでにアプリが登録してある場合には、アプリの管理画面から確認することができます。
+（例）Lobiチャットフレームワークを利用する場合に必要なコード
 
-> **NOTE**  
-> 既存アプリに組み込む場合はご連絡ください。
+```
+- Plugins/iOS/LobiCoreCommon.h
+- Plugins/iOS/LobiCoreAPICommon.h
+- Plugins/iOS/LobiCoreAPICommon.m
+- Plugins/iOS/LobiCoreBridge.h
+- Plugins/iOS/LobiCoreBridge.m
+- Plugins/iOS/LobiCoreAPIBridge.m
+- Plugins/iOS/LobiChatBridge.m
+- Scripts/LobiCoreBridge.cs
+- Scripts/LobiCoreAPIBridge.cs
+- Scripts/LobiChatBridge.cs
+- Scripts/LobiChatAPIBridge.cs
+```
 
-<a name="wiki-2.1"></a>
+（例）Lobiランキングフレームワークを利用する場合に必要なコード
 
-### 2.1 Unityプロジェクトへの追加
+```
+- Plugins/iOS/LobiCoreCommon.h
+- Plugins/iOS/LobiCoreAPICommon.h
+- Plugins/iOS/LobiCoreAPICommon.m
+- Plugins/iOS/LobiCoreBridge.h
+- Plugins/iOS/LobiCoreBridge.m
+- Plugins/iOS/LobiCoreAPIBridge.m
+- Plugins/iOS/LobiRankingBridge.m
+- Scripts/LobiCoreBridge.cs
+- Scripts/LobiCoreAPIBridge.cs
+- Scripts/LobiRankingBridge.cs
+- Scripts/LobiRankingAPIBridge.cs
+```
 
-通常のUnityパッケージと同様に`Assets->Import Package->Custom Package...`から`lobirec.unitypackage`を選択し、インポートしてください。  
 
-<a name="wiki-2.2"></a>
+<a name="2.1"></a>
 
-### 2.2 AudioSettings.outputSampleRateの設定
+### Unityプロジェクトへの追加
+
+通常のUnityパッケージと同様に`Assets->Import Package->Custom Package...`から`lobi.unitypackage`を選択し、インポートしてください。  
+
+<a name="2.2"></a>
+
+### AudioSettings.outputSampleRateの設定
 
 アプリの起動時に `AudioSettings.outputSampleRate = 44100` が行われるように以下のコードを記述してください。  
 
@@ -178,15 +160,16 @@ SDKを利用するには、これらの他にクライアントIDを用意する
 public class Sample : MonoBehaviour {
 	// Use this for initialization
 	void Start () {
-		// Lobi REC SDK を使用する際は起動時に以下の設定を必ず行ってください。
+		// Lobi Rec SDK を使用する際は起動時に以下の設定を必ず行ってください。
 		AudioSettings.outputSampleRate = 44100;
 	}
 
 ```
 
-<a name="wiki-2.3"></a>
 
-### 2.3 録画コードの挿入
+<a name="2.3"></a>
+
+### 録画コードの実装
 
 録画を開始及び停止したい箇所に以下のコードを記述してください。  
 
@@ -195,47 +178,48 @@ public class Sample : MonoBehaviour {
 using Kayac.Lobi;
 ...
 
-public class Rec : object {
+public class RecWrapper : object {
 
-    void StartRecoding(){
-        LobiRec.MicEnable(true);             // 実況用にマイクを有効にする
-        LobiRec.SetMicVolume(1.0f);          // マイクの入力音量を指定する
-        LobiRec.SetGameSoundVolume(0.2f);    // ゲームの入力音量を指定する
+    void StartRecoding() {
+        LobiRecBridge.MicEnable(true);             // 実況用にマイクを有効にする
+        LobiRecBridge.SetMicVolume(1.0f);          // マイクの入力音量を指定する
+        LobiRecBridge.SetGameSoundVolume(0.2f);    // ゲームの入力音量を指定する
     
-        LobiRec.SetLiveWipeStatus(LobiRec.LiveWipeStatus.InCamera);    // 実況用にカメラを有効にする
-        LobiRec.SetWipePositionX(100.0f);                              // 端末左端からの位置を指定する(non-retina)
-        LobiRec.SetWipePositionY(100.0f);                              // 端末上端からの位置を指定する(non-retina)
-        LobiRec.SetWipeSquareSize(100.0f);                             // ワイプのサイズを指定する(non-retina)
+        LobiRecBridge.SetLiveWipeStatus(LobiRecBridge.LiveWipeStatus.InCamera);    // 実況用にカメラを有効にする
+        LobiRecBridge.SetWipePositionX(100.0f);                                    // 端末左端からの位置を指定する(non-retina)
+        LobiRecBridge.SetWipePositionY(100.0f);                                    // 端末上端からの位置を指定する(non-retina)
+        LobiRecBridge.SetWipeSquareSize(100.0f);                                   // ワイプのサイズを指定する(non-retina)
     
-        LobiRec.SetCapturePerFrame(2);    // 何フレームに一度録画するか指定する。
+        LobiRecBridge.SetCapturePerFrame(2);    // 何フレームに一度録画するか指定する。
 
-        LobiRec.StartCapturing();    // 録画を開始する
+        LobiRecBridge.StartCapturing();         // 録画を開始する
     }
 
-    void StopRecoding(){
-        LobiRec.StopCapturing();    // 録画を停止する
+    void StopRecoding() {
+        LobiRecBridge.StopCapturing();          // 録画を停止する
     }
 }
 
 ```
 
-<a name="wiki-2.4"></a>
+<a name="2.4"></a>
 
-### 2.4 プレイ動画シェア画面表示コードの挿入
+### プレイ動画シェア画面表示コードの実装
 
 ```csharp
 
 using Kayac.Lobi;
 ...
 
-public class Rec : object {
+public class RecWrapper : object {
 
     void OpenPostVideo(){
-        LobiRec.OpenPostVideo("sample title",          // 動画タイトルを設定します。
-                              "sample description",    // 動画詳細を設定します。
-                              123,                     // ゲームで獲得した得点等を設定します。
-                              "Category"               // 得点に紐づくカテゴリを設定します。
-                              );
+        LobiRecBridge.OpenPostVideo(
+            "sample title",          // 動画タイトルを設定します。
+            "sample description",    // 動画詳細を設定します。
+            123,                     // ゲームで獲得した得点等を設定します。
+            "Category"               // 得点に紐づくカテゴリを設定します。
+        );
     }
 }
 
@@ -244,89 +228,98 @@ public class Rec : object {
 > **NOTE**  
 > カテゴリの詳細は開発者ページをご確認ください。
 
-<a name="wiki-2.5"></a>
+<a name="2.5"></a>
 
-### 2.5 動画一覧画面表示コードの挿入
+### 動画一覧画面表示コードの実装
 
 ```csharp
 
 using Kayac.Lobi;
 ...
 
-public class Rec : object {
+public class RecWrapper : object {
 
     void OpenPlayVideo(){
-        LobiRec.OpenPlayVideo();
+        LobiRecBridge.OpenPlayVideo();
     }
 }
 
 ```
 
-<a name="wiki-2.6"></a>
+<a name="2.6"></a>
 
-### 2.6 Xcodeプロジェクトの出力
+### Xcodeプロジェクトの出力
 
 通常のUnityプロジェクトと同様にXcodeプロジェクトを出力してください。
 
-<a name="wiki-2.7"></a>
+<a name="2.7"></a>
 
-### 2.7 Xcodeプロジェクトへの追加
+### Xcodeプロジェクトへの追加
 
-libLobiRecSDK.a / headerファイル / LobiRec.bundle をファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
-また、ビルドターゲットの設定からBuild PhasesのLink Binary with Librariesに下記のframeworkを追加してください。
+#### LobiCoreフレームワークの追加
 
+LobiSDKでは、各機能のチャット / Rec / ランキングを利用する際にLobiCoreフレームワークが必要になります。  
+LobiCore.framework、LobiCore.bundleをファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
+
+<img src="images/modularize/common01.png" />  
+
+<a name="2.8"></a>
+ 
+### Other Linker Flags の設定
+
+TARGETSの設定 -> Build SettingsのOther Linker Flags に`-ObjC`が無ければ追加してください。  
+
+<img src="images/modularize/common02.png" />  
+
+<a name="2.9"></a>
+
+### Info.plistの設定
+
+Lobi本体アプリへのアカウントの接続やアプリ間連携のため、URLスキームを設定します。  
+`nakamapapp-<クライアントID>`という形式のURLスキームを登録してください。  
+クライアントIDの取得は[Lobi SDK導入までのフロー](./iOS-Introduction-LobiSDK)を参照してください。  
+
+<img src="images/modularize/common03.png" />  
+
+
+<a name="2.10"></a>
+
+### LobiRecフレームワークの追加
+
+LobiRec.framework、LobiRec.bundleをファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
+
+<img src="images/modularize/rec-common02.png" />  
+
+
+<a name="2.11"></a>
+
+### 依存ライブラリの追加
+
+プロジェクトのTARGETの設定 -> Build PhasesのLink Binary with Librariesに下記のframeworkを追加してください。
+
+- LobiCore.framework
 - libsqlite3.0.dylib
 - OpenGLES.framework
 - QuartzCore.framework
-- CoreVideo.framework
-- CoreMedia.framework
 - AVFoundation.framework
-- Security.framework
 - AudioToolbox.framework
-- MediaPlayer.framework
-- StoreKit.framework(optional)
- 
-追加後のプロジェクトは下図のようになります。
 
-<center>
-  <table cellspacing="10" border="0">
-    <tr>
-      <td><center>Unity</center></td>
-      <td><center>Cocos2d</center></td>
-      <td><center>Cocos2d-x</center></td>
-    </tr>
-    <tr>
-      <td valign="top"><img src="images/rec/XCode-Unity.png" /></td>
-      <td valign="top"><img src="images/rec/XCode-Cocos2d.png" /></td>
-      <td valign="top"><img src="images/rec/XCode-Cocos2dx.png" /></td>
-    </tr>
-  </table>
-</center>
+追加後のライブラリは以下のイメージになります。  
 
-<a name="wiki-2.8"></a>
+<img src="images/modularize/rec-common01.png" />  
 
-### 2.8 Other Linker Flags の修正
 
-TARGETSのBuild SettingsのOther Linker Flags に`-ObjC`を追加してください。
+<a name="3"></a>
 
-<a name="wiki-2.9"></a>
+## プログラムの実装 - Lobi SDK初期化処理
 
-### 2.9 Info.plistの設定
+- [LobiSDKの初期化処理](#3.1)
+- [viewControllerの設定](#3.2)
+- [URLスキームへの対応処理](#3.3)
+- [処理の確認](#3.4)
 
-Lobi本体アプリへのアカウントの接続やアプリ間連携のため、URLスキームを設定します。
+UnityのViewControllerを取得、また、Lobi SDKを初期化をするために`Classes/UnityAppController.mm`に以下の修正を行ってください
 
-下図のように`TARGET`のInfoタブより、`URL Types`を編集します。
-"nakamapapp-<クライアントID>"という形式のURLスキームを登録してください。
-
-※下図の`NAKAMAP_CLIENT_ID`は、クライアントIDと置き換えてください。
-
-<center><img src="images/rec/XCode-urlScheme.png" /></center>
-
-<a name="wiki-2.10"></a>
-
-### 2.10 ソースコードの修正
-
-UnityのViewControllerを取得するために`Classes/UnityAppController.mm`に以下の修正を行ってください
 
 ```objectivec
 
@@ -336,24 +329,21 @@ UnityのViewControllerを取得するために`Classes/UnityAppController.mm`に
 ...
 
 // Lobi用にヘッダをインポートする
-#import "KLRConfiguration.h"
-#import "NakamapRanking.h"
-#import "../Libraries/LobiCall.h"
+#import <LobiCore/LobiCore.h>
 
 ... 
 
 - (BOOL)application:(UIApplication*)application didFinishLaunchingWithOptions:(NSDictionary*)launchOptions
 {
     // UnityのViewControllerを取得する 
-    KLR_set_root_view_controller_func(UnityGetGLViewController);
+    LobiCore_set_root_view_controller_func(UnityGetGLViewController);
+
     // UnityPause関数を取得する
-    KLR_set_unity_pause_func(UnityPause);
+    LobiRec_set_unity_pause_func(UnityPause);
 
     // 初期化を行う
-    KLRConfiguration *configuration = [KLRConfiguration currentConfiguration];
-    configuration.clientID = @"<クライアントID>";
-    configuration.accountBaseName = @"<デフォルトのユーザー名>";
-
+    [LobiCore setupClientId:@"<クライアントID>"
+            accountBaseName:@"<デフォルトのユーザ名>"];
 }
 
 - (BOOL)application:(UIApplication *)application
@@ -361,13 +351,17 @@ UnityのViewControllerを取得するために`Classes/UnityAppController.mm`に
   sourceApplication:(NSString *)sourceApplication
          annotation:(id)annotation
 {
-    if ([NakamapRanking handleOpenURL:url]) {
+    if ([LobiCore handleOpenURL:url]) {
         return YES;
     }
     return NO;
 }
 
 ```
+
+<a name="4"></a>
+
+## プログラムの実装 - Lobi Rec SDK録画処理
 
 動画をキャプチャする為に`Classes/Unity/GlesHelper.mm`に以下の修正を行ってください
 
@@ -386,7 +380,7 @@ UnityのViewControllerを取得するために`Classes/UnityAppController.mm`に
 
 // Lobi用にヘッダをインポートする
 #import "iPhone_View.h"
-#import "KLMVideoCapture.h"
+#import <LobiRec/LobiRec.h>
 
 ...
 
@@ -409,10 +403,9 @@ void CreateUnityRenderBuffers(UnityRenderingSurface* surface)
 	surface->unityDepthBuffer = UnityCreateUpdateExternalDepthSurface(api, surface->unityDepthBuffer, 0, surface->depthRB, w, h, surface->use24bitDepth);
 
     // コンテキスト及びフレームバッファを設定する
-    [[KLMVideoCapture sharedInstance] setCurrentContext:surface->context withGLView:UnityGetGLView()];
-    [[KLMVideoCapture sharedInstance] createFramebuffer:surface->systemFB];
-    
-    [KLMVideoCapture sharedInstance].activeFramebufferCallback = ^(GLuint activeFramebuffer){
+    [LobiRec setCurrentContext:setCurrentContext:surface->context withGLView:UnityGetGLView()];
+    [LobiRec createFramebuffer:surface->systemFB];
+    [LobiRec sharedInstance].activeFramebufferCallback = ^(GLuint activeFramebuffer){
         gDefaultFBO = activeFramebuffer;
     };
 }
@@ -422,7 +415,7 @@ void CreateUnityRenderBuffers(UnityRenderingSurface* surface)
 void PreparePresentRenderingSurface(UnityRenderingSurface* surface, EAGLContext* mainContext)
 {
     // 録画中かどうか取得する
-    BOOL isCapturing = [[KLMVideoCapture sharedInstance] isCapturing];
+    BOOL isCapturing = [LobiRec sharedInstance].isCapturing;
 
 	{
 		EAGLContextSetCurrentAutoRestore autorestore(surface->context);
@@ -461,7 +454,7 @@ void PreparePresentRenderingSurface(UnityRenderingSurface* surface, EAGLContext*
 	}
     // 録画フレームを追加する
     else {
-        [[KLMVideoCapture sharedInstance] appendFrame:surface->systemFB];
+        [LobiRec appendFrame:surface->systemFB];
     }
     
 #if GL_EXT_discard_framebuffer
@@ -496,15 +489,18 @@ void SetupUnityDefaultFBO(UnityRenderingSurface* surface)
 
 	GLES_CHK(glBindFramebufferOES(GL_FRAMEBUFFER_OES, gDefaultFBO));
     // 録画フレームの準備を行う
-    [[KLMVideoCapture sharedInstance] prepareFrame];
+    [LobiRec prepareFrame];
 }
 
 ...
 
 ```
 
-<a name="wiki-3"></a>
 
-## 3 ゲーム録画におけるガイドライン
+<a name="6"></a>
 
-[https://github.com/kayac/Lobi/wiki/developmentGuideline](https://github.com/kayac/Lobi/wiki/developmentGuideline)
+## 他のフレームワークの実装・導入
+
+- [Lobi チャットの実装・導入(iOS)](./iOS-Implement-LobiChatSDK-Unity)  
+- [Lobi ランキングの実装・導入(iOS)](./iOS-Implement-LobiRankingSDK-Unity)  
+
