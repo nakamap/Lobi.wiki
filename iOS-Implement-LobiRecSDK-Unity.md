@@ -359,6 +359,21 @@ UnityのViewControllerを取得、また、Lobi SDKを初期化をするため�
 
 ```
 
+- `clientID` (必須)  
+開発者向けページ([http://developer.lobi.co](http://developer.lobi.co))から取得したIDを指定してください。
+
+- `accountBaseName` (必須)  
+LobiSDKにサインアップする際のデフォルトのユーザー名となります。  
+ユーザー名が重複している場合には自動的に異なるユーザー名に変更されます。  
+例えば、`accountBaseName`を"勇者"とした場合、ユーザー名は"勇者1", "勇者2", "勇者3" ...となります。  
+製作アプリにアカウントの概念が存在する場合、そのアカウント名を`accountBaseName`とすることを推奨します。  
+アカウントの概念が存在しない場合には固定値を入れることも可能です。  
+
+#### ※LobiSDKの初期化設定は必ず以下のイベントが発生する前までに完了させてください。  
+
+- LobiAPIクラスを利用してAPIを利用する
+- LobiCore / LobiChat / LobiRec / LobiRankingが提供するviewを表示する、機能を利用する
+
 <a name="4"></a>
 
 ## プログラムの実装 - Lobi Rec SDK録画処理
