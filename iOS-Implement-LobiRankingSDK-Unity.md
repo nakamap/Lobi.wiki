@@ -269,19 +269,19 @@ LobiランキングフレームワークではサインアップAPI呼び出し�
 LobiCoreAPIBridge.SignupWithBaseName(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, ID, ACCOUNT_BASE_NAME);
 ```
 
-- GAME_OBJECT_NAME
+- GAME_OBJECT_NAME  
 	コールバック関数が定義されているゲームオブジェクトの名前です。  
 
-- CALLBACK_METHOD_NAME
+- CALLBACK_METHOD_NAME  
 	コールバック関数の名前です。  
 
-- ID
+- ID  
 	コールバック関数のパラメータに含まれる ID です。複数の呼び出しを同時に行う際など、呼び出し元の判別が必要な場合に使用してください。  
 
-- ACCOUNT_BASE_NAME
+- ACCOUNT_BASE_NAME  
 	作成されるユーザ名です。  
 
-> NOTE
+> **NOTE**  
 > 既にアカウントが作成されている場合は新規アカウントが作成されません。  
 
 ```csharp
@@ -313,19 +313,19 @@ void SignupWithBaseNameCallback(string message){
 LobiRankingAPIBridge.SendRanking(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, ID, RANKING_ID, SCORE);
 ```
 
-- GAME_OBJECT_NAME
+- GAME_OBJECT_NAME  
 	コールバック関数が定義されているゲームオブジェクトの名前です。  
 
-- CALLBACK_METHOD_NAME
+- CALLBACK_METHOD_NAME  
 	コールバック関数の名前です。  
 
-- ID
+- ID  
 	コールバック関数のパラメータに含まれる ID です。複数の呼び出しを同時に行う際など、呼び出し元の判別が必要な場合に使用してください。  
 
-- RANKING_ID
+- RANKING_ID  
 	管理画面で作成したリーダーボードの ID です。  
 
-- SCORE
+- SCORE  
 	投稿するスコアです。整数 (System.Int64) で入力してください。フォーマット等はリーダーボード毎に管理画面で設定できます。  
 
 ```csharp
@@ -347,10 +347,10 @@ void SendRankingCallback(string message) {
 }
 ```
 
-- ランキングID
+- ランキングID  
 	開発者向けページ([http://developer.lobi.co](http://developer.lobi.co))で作成したアプリのランキングIDを指定してください。  
 
-- Score
+- Score  
 	整数形式で得点を送ります。  
 
 - 表示形式
@@ -392,16 +392,16 @@ void SendRankingCallback(string message) {
 LobiRankingAPIBridge.GetRanking(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, ID, RANKING_ID, TYPE, RIGIN, CURSOR, LIMIT);
 ```
 
-- GAME_OBJECT_NAME
+- GAME_OBJECT_NAME  
 	コールバック関数が定義されているゲームオブジェクトの名前です。  
 
-- CALLBACK_METHOD_NAME
+- CALLBACK_METHOD_NAME  
 	コールバック関数の名前です。  
 
-- ID
+- ID  
 	コールバック関数のパラメータに含まれる ID です。複数の呼び出しを同時に行う際など、呼び出し元の判別が必要な場合に使用してください。  
 
-- RANKING_ID
+- RANKING_ID  
 	開発者向けページ(http://developer.lobi.co)で作成したアプリのランキングIDを指定してください。  
 
 - TYPE  
@@ -413,20 +413,20 @@ LobiRankingAPIBridge.GetRanking(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, ID, RANK
 	ランキングの範囲を選択してください。  
 
 
-- ORIGIN
+- ORIGIN  
 	- LobiRankingAPIBridge.RankingCursorOrigin.Top（先頭）
-	- LobiRankingAPIBridge.RankingCursorOrigin.Self（自分中心）
+	- LobiRankingAPIBridge.RankingCursorOrigin.Self（自分中心）  
 
 	順位の取得の基準を選択してください。  
 
-- CURSOR
+- CURSOR  
 	LobiRankingAPIBridge.RankingCursorOrigin.Topを選択時に何位から取得するか指定してください。
 
-- LIMIT
-	LobiRankingAPIBridge.RankingCursorOrigin.Topを選択時CURSOR何人取得するか指定してください。
+- LIMIT  
+	LobiRankingAPIBridge.RankingCursorOrigin.Topを選択時CURSOR何人取得するか指定してください。  
 	LobiRankingAPIBridge.RankingCursorOrigin.Selfを選択時前後何人取得するか指定してください。
 
-> NOTE
+> **NOTE**  
 > ORIGINにLobiRankingAPIBridge.RankingCursorOrigin.Selfを指定した場合は (Limit に指定した数値 * 2 + 1) 取得します。
 
 
@@ -529,11 +529,11 @@ LobiRankingAPIBridge.GetRankingList(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, ID, 
 	- Range.Today（本日）
 	- Range.Week（今週）
 	- Range.All（全体）
-	- Range.LastWeek（先週）
+	- Range.LastWeek（先週）  
 
 	ランキングの範囲を選択してください。  
 
-- UID
+- UID  
 	取得するユーザのIDを指定します。
 
 ```csharp
