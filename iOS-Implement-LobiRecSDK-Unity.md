@@ -363,7 +363,16 @@ UnityのViewControllerを取得、また、Lobi SDKを初期化をするため�
 
 ## プログラムの実装 - Lobi Rec SDK録画処理
 
-動画をキャプチャする為に`Classes/Unity/GlesHelper.mm`に以下の修正を行ってください
+動画をキャプチャする為に`Classes/Unity/GlesHelper.mm`に**LobiRec**の処理を挿入してください
+
+- `setCurrentContext:withGLView:` メソッド
+- `createFramebuffer:` メソッド
+- `activeFramebufferCallback` プロパティ
+- `isCapturing` プロパティ
+- `appendFrame:` メソッド
+- `prepareFrame` メソッド
+
+の挿入を行います。
 
 ```objectivec
 
@@ -403,7 +412,7 @@ void CreateUnityRenderBuffers(UnityRenderingSurface* surface)
 	surface->unityDepthBuffer = UnityCreateUpdateExternalDepthSurface(api, surface->unityDepthBuffer, 0, surface->depthRB, w, h, surface->use24bitDepth);
 
     // コンテキスト及びフレームバッファを設定する
-    [LobiRec setCurrentContext:setCurrentContext:surface->context withGLView:UnityGetGLView()];
+    [LobiRec setCurrentContext:surface->context withGLView:UnityGetGLView()];
     [LobiRec createFramebuffer:surface->systemFB];
     [LobiRec sharedInstance].activeFramebufferCallback = ^(GLuint activeFramebuffer){
         gDefaultFBO = activeFramebuffer;
