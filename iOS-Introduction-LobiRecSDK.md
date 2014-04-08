@@ -31,7 +31,7 @@ gitのファイルサイズの制限のため分割ファイルで提供させ�
 Unity_XCodeディレクトリ内の cat_sample.sh を起動し、sample.zipを生成してください。  
 sample.zipを解凍し、sampleディレクトリ内のUnity-iPhone.xcodeprojよりご確認いただけます。  
 
-<img src="./images/rec/unity_sample.png" />  
+![](images/rec/unity_sample.png)  
 
 <a name="1.2"></a>
 
@@ -39,7 +39,7 @@ sample.zipを解凍し、sampleディレクトリ内のUnity-iPhone.xcodeprojよ
 
 cocos2d/RecTest/RecTest.xcodeprojよりご確認いただけます。  
 
-<img src="./images/rec/cocos2d_sample.png" />  
+![](images/rec/cocos2d_sample.png)  
 
 
 <a name="1.3"></a>
@@ -48,7 +48,7 @@ cocos2d/RecTest/RecTest.xcodeprojよりご確認いただけます。
 
 cocos2dx/projects/RecTest/proj.ios/RecTest.xcodeprojよりご確認いただけます。  
 
-<img src="./images/rec/cocos2d-x_sample.png" />  
+![](images/rec/cocos2d-x_sample.png)  
 
 
 <a name="1.4"></a>
@@ -57,7 +57,7 @@ cocos2dx/projects/RecTest/proj.ios/RecTest.xcodeprojよりご確認いただけ�
 
 GLKit/GLKitTest.xcodeprojよりご確認いただけます。  
 
-<img src="./images/rec/GLKit_sample.png" />  
+![](images/rec/GLKit_sample.png)  
 
 
 <a name="2"></a>

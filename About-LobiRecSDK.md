@@ -13,7 +13,7 @@
 
 # Lobi Rec SDKでできる事
 
-<a href="http://www.youtube.com/watch?v=sii-JYsA-rk" target="_blank"><img src="http://img.youtube.com/vi/sii-JYsA-rk/0.jpg"></a>  
+<a href="http://www.youtube.com/watch?v=sii-JYsA-rk" target="_blank">![](http://img.youtube.com/vi/sii-JYsA-rk/0.jpg)</a>  
 <a href="http://www.youtube.com/watch?v=sii-JYsA-rk" target="_blank">Lobi Rec SDKでできる事</a>
 
 ## ゲームの実況録画・SNSへシェア
@@ -21,7 +21,7 @@
 - ゲームシステムは今のままで実況録画機能を導入することができます。  
 - Twitter / Facebook / Lobi / Youtube / LINE にゲームリプレイ動画をシェアすることができます。  
 - シェアされたリプレイ動画サイトにはアプリへのストアリンクが付けられます。  
-<img src="./images/rec/feature-intro.png">
+![](images/rec/feature-intro.png)
 
 
 <a name="2"></a>
@@ -42,74 +42,74 @@
 
 ### 1. 実況録画機能
 - スマホのフロントカメラをつかって実況しながらゲームプレイを録画することができます。  
-<img src="./images/rec/face_screen.png">  
+![](images/rec/face_screen.png)  
 
 - カメラを用いない音声のみの実況や、ユーザが指定したアイコンを使った実況で録画をすることができます。  
-<img src="./images/rec/icon_screen.png">  
+![](images/rec/icon_screen.png)  
 
 - 実況機能を使わない、ゲームリプレイ動画のみを生成する機能として使うことができます。  
 - ゲームプレイ中の画面にはカメラを使ったワイプを非表示にし、ゲームリプレイ動画のプレビュー時だけにワイプを表示させることができます。  
-<img src="./images/rec/face_off_screen.png">
-<img src="./images/rec/face_on_screen.png">   
+![](images/rec/face_off_screen.png)
+![](images/rec/face_on_screen.png)   
 
 <a name="2.2"></a>
 
 ### 2. シェア機能  
 - Twitter / Facebook / Lobi / Youtube / LINE にゲームリプレイ動画をシェアすることができます。  
 ※Youtubeは動画投稿時のみにシェアすることができます。  
-<img src="./images/rec/share_screen.png">  
+![](images/rec/share_screen.png)  
 
 <a name="2.3"></a>
 
 ### 3. アフレコ・ゲームリプレイ動画編集機能
 - 生成されたゲームリプレイ動画に対して、フロントカメラを使ったアフレコをすることができます。
 - カメラを用いない音声のみのアフレコをすることができます。  
-<img src="./images/rec/afrec_screen.png">  
+![](images/rec/afrec_screen.png)  
 
 - ゲームリプレイ動画を任意の長さにトリミングすることができます。  
-<img src="./images/rec/trim_screen.png">  
+![](images/rec/trim_screen.png)  
 
 
 <a name="2.4"></a>
 
 ### 4. ココそこ機能
 - ゲームリプレイ動画のアフレコ中に、画面上にポインタで示しながら解説することができます。  
-<img src="./images/rec/afrec_pointer.png">  
+![](images/rec/afrec_pointer.png)  
 
 
 <a name="2.5"></a>
 
 ### 5. ネタバレ防止機能
 - ゲームプレイ中の任意のタイミングで、生成するゲームリプレイ動画にモザイクを入れることができます。  
-<img src="./images/rec/spoil_screen.png">  
+![](images/rec/spoil_screen.png)  
 
 <a name="2.6"></a>
 
 ### 6. スクリーンショット機能
 - ゲームプレイ中の任意のタイミングで、画面のスクリーンショットを取得することができます。  
-<img src="./images/rec/afrec_ss.png">  
+![](images/rec/afrec_ss.png)  
 
 
 <a name="2.7"></a>
 
 ### 7. リプレイ動画サイトの提供
 - シェアされたゲームリプレイ動画は[Lobi Play](https://play.lobi.co/videos)に投稿され、ゲーム内で閲覧することができます。  
-<img src="./images/rec/game_to_list_screen.png">
-<img src="./images/rec/list_screen.png">  
-<img src="./images/rec/detail_screen.png">
-<img src="./images/rec/movie_screen.png">
+![](images/rec/game_to_list_screen.png)
+![](images/rec/list_screen.png)  
+![](images/rec/detail_screen.png)
+![](images/rec/movie_screen.png)
 
 - リプレイ動画サイトに投稿された動画にコメントをつけたり、SNSへシェアすることができます。  
-<img src="./images/rec/comment_on_list_screen.png">
-<img src="./images/rec/share_on_list_screen.png">
+![](images/rec/comment_on_list_screen.png)
+![](images/rec/share_on_list_screen.png)
 
 
 - ゲームリプレイ動画はスマホのブラウザ、PCのブラウザより[Lobi Play](https://play.lobi.co/videos)にて閲覧することができます。  
-<img src="./images/rec/public_list_screen.png">  
+![](images/rec/public_list_screen.png)  
 
 - リプレイ動画サイトではiTunes Store / Google Playへのリンクが表示されます。  
-<img src="./images/rec/store_screen.png">  
-<img src="./images/rec/pc_store_screen.png">  
+![](images/rec/store_screen.png)  
+![](images/rec/pc_store_screen.png)  
 
 
 <a name="3"></a>
@@ -122,38 +122,38 @@ Lobi Rec SDKはゲームシステムを変更すること無く導入するこ�
 以下の導入済みアプリよりLobi Rec SDKを体験することができます。  
 
 - <a href="https://itunes.apple.com/jp/app/id694499023?mt=8" target="_blank">姫騎士と最後の百竜戦争</a>  
-<a href="https://itunes.apple.com/jp/app/id694499023?mt=8" target="_blank"><img src="./images/rec/hime100.png" /></a>  
+<a href="https://itunes.apple.com/jp/app/id694499023?mt=8" target="_blank">![](images/rec/hime100.png)</a>  
 斬るキル見切ル！快感カウンターバトルRPG  
 タイミングが命とりのバトルアクション！  
 モンスターとのバトルは、超シンプル！  
 [　　防　御　　]　と　[　　攻　撃　　]　をタイミングよく押して敵をフルボッコしよう！  
 
 - <a href="https://itunes.apple.com/jp/app/id654858084?mt=8" target="_blank">タップ忍者２</a>  
-<a href="https://itunes.apple.com/jp/app/id654858084?mt=8" target="_blank"><img src="./images/rec/tapnin2.png" /></a>  
+<a href="https://itunes.apple.com/jp/app/id654858084?mt=8" target="_blank">![](images/rec/tapnin2.png)</a>  
 App Store Best of 2012で入賞したあのタップ忍者の続編がついに登場じゃ!!!!ハマりすぎに要注意じゃ！！  
 国内初！スマホゲーム実況録画機能追加じゃ！！  
 
 - <a href="https://itunes.apple.com/jp/app/id526347904?mt=8" target="_blank">タップ忍者</a>  
-<a href="https://itunes.apple.com/jp/app/id526347904?mt=8" target="_blank"><img src="./images/rec/tapnin1.png" /></a>  
+<a href="https://itunes.apple.com/jp/app/id526347904?mt=8" target="_blank">![](images/rec/tapnin1.png)</a>  
 App Store Best of 2012のランニングゲーム部門入賞！！  
 +ハマリすぎに要注意!!  
 +ファミ通app、4gamer、Gamerなど多数メディアに掲載!  
 キミは、どこまで走れるか!?風よりも素早く、誰よりも遠くに駆けぬけろ!!  
 
 - <a href="https://itunes.apple.com/jp/app/id523994263?mt=8" target="_blank">ズバッと射て！</a>  
-<a href="https://itunes.apple.com/jp/app/id523994263?mt=8" target="_blank"><img src="./images/rec/shoot_the_monster.png" /></a>  
+<a href="https://itunes.apple.com/jp/app/id523994263?mt=8" target="_blank">![](images/rec/shoot_the_monster.png)</a>  
 森に迷い込んだでしまった狩人。しかし、そこはモンスターたちの巣だった!  
 襲いくるモンスターを、弓矢でズバズバうちまくろう!  
 
 
 - <a href="https://itunes.apple.com/jp/app/id588897432?mt=8" target="_blank">ボーナスステージ</a>  
-<a href="https://itunes.apple.com/jp/app/id588897432?mt=8" target="_blank"><img src="./images/rec/bonus_stage.png" /></a>  
+<a href="https://itunes.apple.com/jp/app/id588897432?mt=8" target="_blank">![](images/rec/bonus_stage.png)</a>  
 やばい、これはクセになる！車をボコボコに壊すって気持ちよすぎる！  
 さぁ連打するだけで、車をボコボコに壊してスッキリしよう。さらに車を壊し続けると、いろいろな技を覚られるぞ。  
 技は全部で、24種類！あの超必殺技も繰り出そう！  
 
 - <a href="https://itunes.apple.com/jp/app/id533736276?mt=8" target="_blank">なぞダン －なぞるだけダンジョン－</a>  
-<a href="https://itunes.apple.com/jp/app/id533736276?mt=8" target="_blank"><img src="./images/rec/nazodan.png" /></a>  
+<a href="https://itunes.apple.com/jp/app/id533736276?mt=8" target="_blank">![](images/rec/nazodan.png)</a>  
 RPG史上、最も速く動ける主人公!  
 コインや武器をゲットするのも、モンスターとのバトルも、ほんの一瞬。「なぞダン」は、あなたの指を熱くします!  
 
@@ -207,7 +207,7 @@ LobiRecSDKでは、録画されたデータを"送信する前"に以下URL利�
 この他に、事前にユーザの許可を得ること無くゲームを録画することも17.1ガイドラインに抵触する可能性があります。  
 録画を開始する前までに、ユーザに当該ゲームシーンが録画されることを通知し、これに同意できない場合は録画をしないゲームプレイが可能になるよう実装してください。  
 
-<img src="images/rec/conflict_guideline.png" />  
+<img src="images/rec/conflict_guideline.png)  
 
 
 <a name="6"></a>

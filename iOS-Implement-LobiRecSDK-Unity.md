@@ -1,6 +1,6 @@
 # Unity Lobi Rec SDK 導入手順書
 
-<img src="images/modularize/rec-common14.png" />  
+![](images/modularize/rec-common14.png)  
 
 - [Unity 導入準備](#1)
 - [インストール手順 - iOS Unity](#2)
@@ -261,7 +261,7 @@ public class RecWrapper : object {
 LobiSDKでは、各機能のチャット / Rec / ランキングを利用する際にLobiCoreフレームワークが必要になります。  
 LobiCore.framework、LobiCore.bundleをファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
 
-<img src="images/modularize/common01.png" />  
+![](images/modularize/common01.png)  
 
 <a name="2.8"></a>
  
@@ -269,7 +269,7 @@ LobiCore.framework、LobiCore.bundleをファイルシステムからドラッ�
 
 TARGETSの設定 -> Build SettingsのOther Linker Flags に`-ObjC`が無ければ追加してください。  
 
-<img src="images/modularize/common02.png" />  
+![](images/modularize/common02.png)  
 
 <a name="2.9"></a>
 
@@ -279,7 +279,7 @@ Lobi本体アプリへのアカウントの接続やアプリ間連携のため�
 `nakamapapp-<クライアントID>`という形式のURLスキームを登録してください。  
 クライアントIDの取得は[Lobi SDK導入までのフロー](./iOS-Introduction-LobiSDK)を参照してください。  
 
-<img src="images/modularize/common03.png" />  
+![](images/modularize/common03.png)  
 
 
 <a name="2.10"></a>
@@ -288,7 +288,7 @@ Lobi本体アプリへのアカウントの接続やアプリ間連携のため�
 
 LobiRec.framework、LobiRec.bundleをファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
 
-<img src="images/modularize/rec-common02.png" />  
+![](images/modularize/rec-common02.png)  
 
 
 <a name="2.11"></a>
@@ -306,7 +306,7 @@ LobiRec.framework、LobiRec.bundleをファイルシステムからドラッグ�
 
 追加後のライブラリは以下のイメージになります。  
 
-<img src="images/modularize/rec-common01.png" />  
+![](images/modularize/rec-common01.png)  
 
 
 <a name="3"></a>

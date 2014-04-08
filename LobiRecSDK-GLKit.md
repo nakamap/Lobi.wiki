@@ -69,7 +69,7 @@ Lobi Rec SDKを利用するには、クライアントIDを用意する必要が
 ### LobiRecSDKライブラリの追加
 
 LobiRecSDKライブラリを含むLobiRecSDKディレクトリををファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
-<img src="./images/rec/gl_drag_lib.png" />  
+![](images/rec/gl_drag_lib.png)  
 
 <a name="2.2"></a>
 
@@ -90,7 +90,7 @@ LobiRecSDKライブラリを含むLobiRecSDKディレクトリををファイル
 
 追加後のライブラリは以下のイメージになります。  
 
-<img src="./images/rec/dependencies_libs.png" />  
+![](images/rec/dependencies_libs.png)  
 
 <a name="2.3"></a>
  
@@ -98,7 +98,7 @@ LobiRecSDKライブラリを含むLobiRecSDKディレクトリををファイル
 
 TARGETSの設定 -> Build SettingsのOther Linker Flags に`-ObjC`が無ければ追加してください。  
 
-<img src="./images/rec/other_linker_flag.png" />  
+![](images/rec/other_linker_flag.png)  
 
 <a name="2.4"></a>
 
@@ -108,7 +108,7 @@ Lobi本体アプリへのアカウントの接続やアプリ間連携のため�
 `nakamapapp-<クライアントID>`という形式のURLスキームを登録してください。  
 クライアントIDの取得は[Lobi Rec SDK導入までのフロー](./iOS-Introduction-LobiRecSDK)を参照してください。  
 
-<img src="images/rec/urlscheme_client_id.png" />
+![](images/rec/urlscheme_client_id.png)
 
 
 <a name="3"></a>
@@ -130,7 +130,7 @@ LobiRecSDKを初期化するため、AppDelegateに対して以下のヘッダ�
 #import "NakamapRanking.h"
 ```  
 
-<img src="images/rec/appdelegate_import.png" />  
+![](images/rec/appdelegate_import.png)  
 
 アプリ起動時に`KLRConfiguration`の設定を行います。  
 AppDelegateの`application:didFinishLaunchingWithOptions:`メソッドに以下のコードを挿入してください。  
@@ -141,7 +141,7 @@ configuration.clientID = @"<クライアントID>";
 configuration.accountBaseName = @"<デフォルトのユーザー名>";
 ```  
 
-<img src="images/rec/initconfigure.png" />  
+![](images/rec/initconfigure.png)  
 
 
 - `clientID` (必須)  
@@ -181,7 +181,7 @@ URLスキームによるイベントをハンドルするため、AppDelegateに
 }
 ```  
 
-<img src="images/rec/openURL_with_client_id.png" />  
+![](images/rec/openURL_with_client_id.png)  
 
 <a name="3.3"></a>
 
@@ -210,7 +210,7 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 `GLKView`を保持するコントローラクラスへの実装 (録画を実行するためのコードを挿入)  
 `EAGLContext*`インスタンスと`GLKView`を保持するViewControllerクラスに録画コードを挿入します。  
 
-<img src="images/rec/GLView_file.png" />  
+![](images/rec/GLView_file.png)  
 
 <a name="4.2"></a>
 
@@ -222,7 +222,7 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 #import "KLMVideoCapture.h"
 ```  
 
-<img src="images/rec/import_on_GLKView.png" />  
+![](images/rec/import_on_GLKView.png)  
 
 <a name="4.3"></a>
 
@@ -256,7 +256,7 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 }
 ```  
 
-<img src="images/rec/implement_GLKView1.png" />  
+![](images/rec/implement_GLKView1.png)  
 
 <a name="4.4"></a>
 
@@ -273,7 +273,7 @@ GLint型のframeBufferをクラスのメンバーに用意します。
 }
 ```  
 
-<img src="images/rec/implement_GLKView_frameBuffer.png" />  
+![](images/rec/implement_GLKView_frameBuffer.png)  
 
 GLKViewのprotocolの  
 `- (void)glkView:(GLKView *)view drawInRect:(CGRect)rect;`  
@@ -290,7 +290,7 @@ GLKViewのprotocolの
 
 ```
 
-<img src="images/rec/implement_GLKView2.png" />  
+![](images/rec/implement_GLKView2.png)  
 
 
 <a name="4.5"></a>
@@ -346,7 +346,7 @@ GLKViewのprotocolの
 }
 ```  
 
-<img src="images/rec/implement_GLKView3.png" />  
+![](images/rec/implement_GLKView3.png)  
 
 <a name="5"></a>
 
@@ -437,7 +437,7 @@ UIButtonなどのセレクタに録画開始処理を実装してください。
 }
 ```  
 
-<img src="images/rec/implement_GLKView4.png" />  
+![](images/rec/implement_GLKView4.png)  
 
 ### 録画終了処理
 
@@ -454,7 +454,7 @@ UIButtonなどのセレクタなどに録画終了処理を実装してくださ
 }
 ```  
 
-<img src="images/rec/implement_GLKView5.png" />  
+![](images/rec/implement_GLKView5.png)  
 
 <a name="6"></a>
 
@@ -486,7 +486,7 @@ UIButtonなどのセレクタにシェア画面の表示を実装してくださ
     }
 }
 ```  
-<img src="images/rec/implement_GLKView6.png" />  
+![](images/rec/implement_GLKView6.png)  
 
 <a name="7"></a>
 
@@ -505,7 +505,7 @@ UIButtonなどのセレクタにリプレイ動画一覧表示処理を実装し
 }
 ```  
 
-<img src="images/rec/implement_GLKView7.png" />  
+![](images/rec/implement_GLKView7.png)  
 
 
 <a name="8"></a>

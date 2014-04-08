@@ -1,6 +1,6 @@
 # Unity Lobiランキングの実装・導入方法
 
-<img src="images/modularize/rec-common14.png" />  
+![](images/modularize/rec-common14.png)  
 
 - [Unity 導入準備](#1)
 - [インストール手順 - iOS Unity](#2)
@@ -155,7 +155,7 @@ LobiSDKとUnityプログラムとの連携を行うためのファイルが格�
 LobiSDKでは、各機能のチャット / Rec / ランキングを利用する際にLobiCoreフレームワークが必要になります。  
 LobiCore.framework、LobiCore.bundleをファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
 
-<img src="images/modularize/common01.png" />  
+![](images/modularize/common01.png)  
 
 
 <a name="2.3"></a>
@@ -164,7 +164,7 @@ LobiCore.framework、LobiCore.bundleをファイルシステムからドラッ�
 
 TARGETSの設定 -> Build SettingsのOther Linker Flags に`-ObjC`が無ければ追加してください。  
 
-<img src="images/modularize/common02.png" />  
+![](images/modularize/common02.png)  
 
 <a name="2.4"></a>
 
@@ -174,7 +174,7 @@ Lobi本体アプリへのアカウントの接続やアプリ間連携のため�
 `nakamapapp-<クライアントID>`という形式のURLスキームを登録してください。  
 クライアントIDの取得は[Lobi SDK導入までのフロー](./iOS-Introduction-LobiSDK)を参照してください。  
 
-<img src="images/modularize/common03.png" />  
+![](images/modularize/common03.png)  
 
 
 <a name="2.5"></a>
@@ -183,7 +183,7 @@ Lobi本体アプリへのアカウントの接続やアプリ間連携のため�
 
 LobiRanking.framework、LobiRanking.bundleをファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
 
-<img src="images/modularize/ranking-common01.png" />  
+![](images/modularize/ranking-common01.png)  
 
 
 <a name="2.6"></a>
@@ -201,7 +201,7 @@ LobiRanking.framework、LobiRanking.bundleをファイルシステムからド�
 
 追加後のライブラリは以下のイメージになります。  
 
-<img src="images/modularize/rec-common01.png" />  
+![](images/modularize/rec-common01.png)  
 
 
 <a name="3"></a>

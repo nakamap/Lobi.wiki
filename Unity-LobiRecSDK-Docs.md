@@ -38,10 +38,10 @@ LobiRecSDKは動画一覧画面と、プレイ動画シェア画面を提供し�
 <center>
   <table cellspacing="10" border="0">
     <tr>
-      <td><img src="images/rec/KLMPlayWebViewController.png" /></td>
-      <td><img src="images/rec/movie_func_screen.png" /></td>
-      <td><img src="images/rec/movie_detail_screen.png" /></td>
-      <td><img src="images/rec/movie_profile_screen.png" /></td>
+      <td>![](images/rec/KLMPlayWebViewController.png)</td>
+      <td>![](images/rec/movie_func_screen.png)</td>
+      <td>![](images/rec/movie_detail_screen.png)</td>
+      <td>![](images/rec/movie_profile_screen.png)</td>
     </tr>
     <tr>
       <td><center>動画一覧画面</center></td>
@@ -62,7 +62,7 @@ LobiRecSDKは動画一覧画面と、プレイ動画シェア画面を提供し�
 - ユーザプロフィール画像の変更
 
 <center>[KLMPostVideoViewController]</center>
-<center><img src="images/rec/KLMPostVideoViewController.png" /></center>
+<center>![](images/rec/KLMPostVideoViewController.png)</center>
 
 プレイ動画シェア画面は、ユーザによってプレイされたゲーム実況動画のプレビュー、投稿をすることができます。投稿には利用規約の同意が必要になります。  
 ユーザはプレイ動画シェア画面上から、以下のことを行うことができます。
@@ -89,10 +89,10 @@ LobiRecSDKは初回起動時にユニークなIDを発行し、これを元にLo
 <center>
   <table cellspacing="10" border="0">
     <tr>
-      <td><img src="images/rec/game_screen.png" /></td>
-      <td><img src="images/rec/face_screen.png" /></td>
-      <td><img src="images/rec/KLMPostVideoViewController.png" /></td>
-      <td><img src="images/rec/KLMPlayWebViewController.png" /></td>
+      <td>![](images/rec/game_screen.png)</td>
+      <td>![](images/rec/face_screen.png)</td>
+      <td>![](images/rec/KLMPostVideoViewController.png)</td>
+      <td>![](images/rec/KLMPlayWebViewController.png)</td>
     </tr>
     <tr>
       <td><center>ゲームホーム画面</center></td>
@@ -293,9 +293,9 @@ libLobiRecSDK.a / headerファイル / LobiRec.bundle をファイルシステ�
       <td><center>Cocos2d-x</center></td>
     </tr>
     <tr>
-      <td valign="top"><img src="images/rec/XCode-Unity.png" /></td>
-      <td valign="top"><img src="images/rec/XCode-Cocos2d.png" /></td>
-      <td valign="top"><img src="images/rec/XCode-Cocos2dx.png" /></td>
+      <td valign="top">![](images/rec/XCode-Unity.png)</td>
+      <td valign="top">![](images/rec/XCode-Cocos2d.png)</td>
+      <td valign="top">![](images/rec/XCode-Cocos2dx.png)</td>
     </tr>
   </table>
 </center>
@@ -317,7 +317,7 @@ Lobi本体アプリへのアカウントの接続やアプリ間連携のため�
 
 ※下図の`NAKAMAP_CLIENT_ID`は、クライアントIDと置き換えてください。
 
-<center><img src="images/rec/XCode-urlScheme.png" /></center>
+<center>![](images/rec/XCode-urlScheme.png)</center>
 
 <a name="wiki-2.10"></a>
 

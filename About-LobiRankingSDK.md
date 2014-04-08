@@ -13,7 +13,7 @@
 
 Lobi ランキングではゲームシステムを変更すること無くiOS / Android 両プラットフォームで見られるゲームランキングを提供します。  
 
-<img src="./images/ranking/all.png" />
+![](images/ranking/all.png)
 
 <a name="2"></a>
 
@@ -32,7 +32,7 @@ Lobi ランキングではゲームシステムを変更すること無くiOS / 
 
 - ゲーム内のランキング全てを一覧で表示します。各ランキングにはタイトルとアイコンを設定することができます。  
 
-<img src="./images/ranking/rankinglist.png">  
+![](images/ranking/rankinglist.png)  
 
 
 <a name="2.2"></a>
@@ -45,10 +45,10 @@ Lobi ランキングではゲームシステムを変更すること無くiOS / 
 	- 今週
 	- 先週
 
-<img src="./images/ranking/all.png">
-<img src="./images/ranking/today.png">  
-<img src="./images/ranking/thisweek.png">
-<img src="./images/ranking/lastweek.png">  
+![](images/ranking/all.png)
+![](images/ranking/today.png)  
+![](images/ranking/thisweek.png)
+![](images/ranking/lastweek.png)  
 
 - 表示形式
 	- 整数値: (123)
@@ -68,9 +68,9 @@ Lobi ランキングではゲームシステムを変更すること無くiOS / 
 ランキングの送受信はLobiランキングフレームワークの公開APIをご利用いただけます。  
 APIによるランキング取得機能により、デフォルトのリーダーボードを使わずに、 **カスタマイズしたリーダーボード** を実装することができます。
 
-<img src="./images/ranking/api.png" />  
-<img src="./images/ranking/tapnin2.png" />  
-<img src="./images/ranking/tatsunoko.png" />    
+![](images/ranking/api.png)  
+![](images/ranking/tapnin2.png)  
+![](images/ranking/tatsunoko.png)    
 
 ランキングAPIでは本日のランキング、今週、全体、先週までの取得が可能です。  
 先週のランキングは推移のない確定した情報を返します。  
@@ -82,7 +82,7 @@ APIによるランキング取得機能により、デフォルトのリーダ�
 
 友だちのプレイヤーのスコアを追い抜いたり、追いぬかれたりするとお知らせ機能で対象のプレイヤーに通知されます。  
 
-<img src="./images/ranking/notice.png">  
+![](images/ranking/notice.png)  
 
 <a name="3"></a>
 
@@ -92,23 +92,23 @@ APIによるランキング取得機能により、デフォルトのリーダ�
 
 
 - <a href="https://itunes.apple.com/jp/app/id654858084?mt=8" target="_blank">タップ忍者２</a>  
-<a href="https://itunes.apple.com/jp/app/id654858084?mt=8" target="_blank"><img src="./images/ranking/tapnin2.png" /></a>  
+<a href="https://itunes.apple.com/jp/app/id654858084?mt=8" target="_blank">![](images/ranking/tapnin2.png)</a>  
 App Store Best of 2012で入賞したあのタップ忍者の続編がついに登場じゃ!!!!ハマりすぎに要注意じゃ！！  
 
 - <a href="https://itunes.apple.com/jp/app/id655517893?mt=8" target="_blank">すぐツモ</a>  
-<a href="https://itunes.apple.com/jp/app/id655517893?mt=8" target="_blank"><img src="./images/ranking/sugutsumo.jpg" /></a>  
+<a href="https://itunes.apple.com/jp/app/id655517893?mt=8" target="_blank">![](images/ranking/sugutsumo.jpg)</a>  
 1分でツモォ！？  
 今すぐツモって点棒ざくざく！！  
 速攻タイプの麻雀ゲームが登場！  
 
 
 - <a href="https://itunes.apple.com/jp/app/id649640491?mt=8" target="_blank">英雄になりたい！ダッシュ</a>  
-<a href="https://itunes.apple.com/jp/app/id649640491?mt=8" target="_blank"><img src="./images/ranking/herodash.jpg" /></a>  
+<a href="https://itunes.apple.com/jp/app/id649640491?mt=8" target="_blank">![](images/ranking/herodash.jpg)</a>  
 登録不要&無料で楽しめる、指一本で遊ぶ  
 新感覚のバトル×ジャンプアクションゲーム！！  
 
 - <a href="https://itunes.apple.com/jp/app/id687816209?mt=8" target="_blank">タツノコウォーズ【ランナーアクションゲーム】</a>  
-<a href="https://itunes.apple.com/jp/app/id687816209?mt=8" target="_blank"><img src="./images/ranking/tatsunokoss.jpg" /></a>  
+<a href="https://itunes.apple.com/jp/app/id687816209?mt=8" target="_blank">![](images/ranking/tatsunokoss.jpg)</a>  
 
 あの『ガッチャマン』や『ヤッターマン』などのタツノコヒーローが登場する爽快ランナーアクションゲームがiPhoneアプリで登場!!ヒーローのレベルをあげると、攻撃もできるようになるぞ！
 『ガッチャマンクラウズ』の一ノ瀬はじめもコラボ参戦！

@@ -36,7 +36,7 @@
 - プライベートグループ：ゲーム内の友だちと作成するグループです。参加しないとグループ内での発言や閲覧ができません。
 - 公開グループ：ゲームに参加している人ならだれでも参加・発言が可能です。
 
-<img src="images/chat/public_chat.png" />  <img src="images/chat/private_chat.png" />
+![](images/chat/public_chat.png)  ![](images/chat/private_chat.png)
 
 
 <a name="2.3"></a>

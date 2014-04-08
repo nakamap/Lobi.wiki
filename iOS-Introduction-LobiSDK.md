@@ -10,7 +10,7 @@
 
 Lobi SDKはCocoa Touch Frameworkを始め、Unity / Cocos2d / Cocos2d-x などの開発環境に対応しています。  
 
-<img src="images/modularize/support.png" />  
+![](images/modularize/support.png)  
 
 ※Lobi RecフレームワークはOpenGLでの描画処理を行ったアプリケーションに対応しています。
 
@@ -41,7 +41,7 @@ gitのファイルサイズの制限のため分割ファイルで提供させ�
 Unity_Xcodeディレクトリ内の cat_sample.sh を起動し、sample.zipを生成してください。  
 sample.zipを解凍し、sampleディレクトリ内のUnity-iPhone.xcodeprojよりご確認いただけます。  
 
-<img src="images/rec/unity_sample.png" />  
+![](images/rec/unity_sample.png)  
 
 <a name="2.2"></a>
 
@@ -52,7 +52,7 @@ sample.zipを解凍し、sampleディレクトリ内のUnity-iPhone.xcodeprojよ
 - Cocos2d-x
 	- cocos2d-x/projects/LobiSDKSample/proj.ios/LobiSDKSample.xcodeprojよりご確認いただけます。 
 	 
-<img src="images/modularize/cocos2d_sample.png" />  
+![](images/modularize/cocos2d_sample.png)  
 
 
 <a name="2.3"></a>
@@ -61,7 +61,7 @@ sample.zipを解凍し、sampleディレクトリ内のUnity-iPhone.xcodeprojよ
 
 GLKit/GLKitTest.xcodeprojよりご確認いただけます。  
 
-<img src="images/modularize/GLKit_sample.png" />  
+![](images/modularize/GLKit_sample.png)  
 
 
 <a name="3"></a>

@@ -1,6 +1,6 @@
 # Cocos2d Lobi Rec SDK 導入手順書
 
-<img src="images/modularize/rec-common08.png" />  
+![](images/modularize/rec-common08.png)  
 
 - [Cocos2d 導入準備](#1)
 - [Xcodeプロジェクトへのライブラリ追加・プロジェクト設定](#2)
@@ -71,7 +71,7 @@ Lobi SDKを利用するには、クライアントIDを用意する必要があ�
 LobiSDKでは、各機能のチャット / Rec / ランキングを利用する際にLobiCoreフレームワークが必要になります。  
 LobiCore.framework、LobiCore.bundleをファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
 
-<img src="images/modularize/common01.png" />  
+![](images/modularize/common01.png)  
 
 
 <a name="2.2"></a>
@@ -80,7 +80,7 @@ LobiCore.framework、LobiCore.bundleをファイルシステムからドラッ�
 
 TARGETSの設定 -> Build SettingsのOther Linker Flags に`-ObjC`が無ければ追加してください。  
 
-<img src="images/modularize/common02.png" />  
+![](images/modularize/common02.png)  
 
 <a name="2.3"></a>
 
@@ -90,7 +90,7 @@ Lobi本体アプリへのアカウントの接続やアプリ間連携のため�
 `nakamapapp-<クライアントID>`という形式のURLスキームを登録してください。  
 クライアントIDの取得は[Lobi SDK導入までのフロー](./iOS-Introduction-LobiSDK)を参照してください。  
 
-<img src="images/modularize/common03.png" />  
+![](images/modularize/common03.png)  
 
 
 <a name="2.4"></a>
@@ -99,7 +99,7 @@ Lobi本体アプリへのアカウントの接続やアプリ間連携のため�
 
 LobiRec.framework、LobiRec.bundleをファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
 
-<img src="images/modularize/rec-common02.png" />  
+![](images/modularize/rec-common02.png)  
 
 
 <a name="2.5"></a>
@@ -117,7 +117,7 @@ LobiRec.framework、LobiRec.bundleをファイルシステムからドラッグ�
 
 追加後のライブラリは以下のイメージになります。  
 
-<img src="images/modularize/rec-common01.png" />  
+![](images/modularize/rec-common01.png)  
 
 
 <a name="3"></a>
@@ -149,7 +149,7 @@ AppDelegateの`application:didFinishLaunchingWithOptions:`メソッドに以下�
 
 ```  
 
-<img src="images/modularize/common04.png" />  
+![](images/modularize/common04.png)  
 
 
 - `clientID` (必須)  
@@ -197,7 +197,7 @@ AppDelegateの`application:didFinishLaunchingWithOptions:`メソッドに以下�
 }
 ```  
 
-<img src="images/modularize/common06.png" />  
+![](images/modularize/common06.png)  
 
 
 <a name="3.3"></a>
@@ -219,7 +219,7 @@ URLスキームによるイベントをハンドルするため、AppDelegateに
 }
 ```  
 
-<img src="images/modularize/common05.png" />  
+![](images/modularize/common05.png)  
 
 <a name="3.4"></a>
 
@@ -242,7 +242,7 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 ### CCES2Rendererクラスの確認
 
 `CCES2Renderer`クラスへの実装 (録画を実行するためのコードを挿入)  
-<img src="images/modularize/rec-common03.png" />  
+![](images/modularize/rec-common03.png)  
 
 <a name="4.2"></a>
 
@@ -286,7 +286,7 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 }
 ```  
 
-<img src="images/modularize/rec-common04.png" />
+![](images/modularize/rec-common04.png)
 
 ----
 
@@ -302,7 +302,7 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 
 `CCGLView`クラスへの実装 (録画を実行するためのコードを挿入)  
 
-<img src="images/rec/CCGLView_file.png" />
+![](images/rec/CCGLView_file.png)
 
 <a name="4.5"></a>
 
@@ -344,7 +344,7 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 }
 ```  
 
-<img src="images/modularize/rec-common10.png" />  
+![](images/modularize/rec-common10.png)  
 
 <a name="4.7"></a>
 
@@ -390,7 +390,7 @@ LobiRecSDKの組み込むための最小限の実装は以上です。次のこ�
 }
 ```  
 
-<img src="images/modularize/rec-common11.png" />  
+![](images/modularize/rec-common11.png)  
 
 <a name="5"></a>
 

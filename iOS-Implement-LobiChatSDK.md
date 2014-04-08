@@ -69,9 +69,9 @@ LobiChatSDKによるチャット機能を導入することのよるユーザー
 ### ユーザーが体験するフローの典型例
   <table cellspacing="10" border="0">
     <tr>
-      <td><img src="images/chat/game_screen.png" /></td>
-      <td><img src="images/chat/login_screen.png" /></td>
-      <td><img src="images/chat/group_list_screen.png" /></td>
+      <td>![](images/chat/game_screen.png)</td>
+      <td>![](images/chat/login_screen.png)</td>
+      <td>![](images/chat/group_list_screen.png)</td>
     </tr>
     <tr>
       <td><center>ゲーム画面</center></td>
@@ -95,7 +95,7 @@ LobiChatクラスは以下の機能を提供します。
 
 LobiChatクラスによって表示するViewControllerの内部はLobiアプリ本体の提供するチャットシステムを利用しています。
 
-<img src="images/chat/chat_activity.png" />
+![](images/chat/chat_activity.png)
 
 <a name="2"></a>
 
@@ -114,7 +114,7 @@ LobiChatクラスによって表示するViewControllerの内部はLobiアプリ
 LobiSDKでは、各機能のチャット / Rec / ランキングを利用する際にLobiCoreフレームワークが必要になります。  
 LobiCore.framework、LobiCore.bundleをファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
 
-<img src="images/modularize/common01.png" />  
+![](images/modularize/common01.png)  
 
 <a name="2.2"></a>
  
@@ -122,7 +122,7 @@ LobiCore.framework、LobiCore.bundleをファイルシステムからドラッ�
 
 TARGETSの設定 -> Build SettingsのOther Linker Flags に`-ObjC`が無ければ追加してください。  
 
-<img src="images/modularize/common02.png" />  
+![](images/modularize/common02.png)  
 
 <a name="2.3"></a>
 
@@ -132,7 +132,7 @@ Lobi本体アプリへのアカウントの接続やアプリ間連携のため�
 `nakamapapp-<クライアントID>`という形式のURLスキームを登録してください。  
 クライアントIDの取得は[Lobi SDK導入までのフロー](./iOS-Introduction-LobiSDK)を参照してください。  
 
-<img src="images/modularize/common03.png" />  
+![](images/modularize/common03.png)  
 
 
 <a name="2.4"></a>
@@ -143,7 +143,7 @@ Lobi本体アプリへのアカウントの接続やアプリ間連携のため�
 
 LobiChat.framework、LobiChat.bundleをファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
 
-<img src="images/chat/chat-common01.png" />  
+![](images/chat/chat-common01.png)  
 
 
 <a name="2.5"></a>
@@ -162,7 +162,7 @@ LobiChat.framework、LobiChat.bundleをファイルシステムからドラッ�
 
 追加後のライブラリは以下のイメージになります。  
 
-<img src="images/chat/chat-common02.png" />
+![](images/chat/chat-common02.png)
 
 <a name="3"></a>
 
@@ -193,7 +193,7 @@ AppDelegateの`application:didFinishLaunchingWithOptions:`メソッドに以下�
 
 ```  
 
-<img src="images/modularize/common04.png" />  
+![](images/modularize/common04.png)  
 
 
 - `clientID` (必須)  
@@ -238,7 +238,7 @@ AppDelegateの`application:didFinishLaunchingWithOptions:`メソッドに以下�
 
 ```  
 
-<img src="images/modularize/common06.png" />  
+![](images/modularize/common06.png)  
 
 
 <a name="3.3"></a>
@@ -260,7 +260,7 @@ URLスキームによるイベントをハンドルするため、`AppDelegate.m
 }
 ```  
 
-<img src="images/modularize/common05.png" />  
+![](images/modularize/common05.png)  
 
 <a name="3.4"></a>
 
@@ -409,7 +409,7 @@ LobiAPIの詳細な利用方法は、こちらの[ドキュメント](http://kay
 SDKメニューバーより→[アプリ一覧]→[対象となるアプリ]→[基本情報を編集]→[リンク機能]
 リンク機能を有効にしてください。
 
-<img src="images/chat/activate_link.png" />
+![](images/chat/activate_link.png)
 
 チャットに「#<文字列>」を含めることで、アプリ側にその文字列を受け渡すことができます。
 アプリ側は文字列を受け取るためにAppDelegateに以下のような実装が必要となります。
@@ -435,7 +435,7 @@ SDKメニューバーより→[アプリ一覧]→[対象となるアプリ]→[
 }
 ```
 
-<img src="images/chat/openApp.png" />
+![](images/chat/openApp.png)
 
 <a name="8"></a>
 
@@ -463,17 +463,17 @@ LobiSDKは現在、日本語と英語の表記に対応しています。
 
 デフォルトの言語を変更しても日本語のLobiSDKが表示されない場合は、プロジェクトに`InfoPlist.strings`を追加します。
 
-<img src="images/chat/infoplist_string01.png" />
+![](images/chat/infoplist_string01.png)
 
 Xcode右のユーティリティを開き、`InfoPlist.strings`のローカライズを行います。
 
-<img src="images/chat/infoplist_string02.png" />
+![](images/chat/infoplist_string02.png)
 
 追加したInfoPlist.stringsが言語ごとに作成されます。
 
 多言語対応は以上です。 LobiSDK上で日本語が表示されることを確認してください。
 
-<img src="images/chat/infoplist_string03.png" />
+![](images/chat/infoplist_string03.png)
 
 <a name="10"></a>
 

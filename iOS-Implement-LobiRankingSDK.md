@@ -68,7 +68,7 @@ Lobi SDKを利用するには、クライアントIDを用意する必要があ�
 LobiSDKでは、各機能のチャット / Rec / ランキングを利用する際にLobiCoreフレームワークが必要になります。  
 LobiCore.framework、LobiCore.bundleをファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
 
-<img src="images/modularize/common01.png" />  
+![](images/modularize/common01.png)  
 
 
 <a name="2.2"></a>
@@ -77,7 +77,7 @@ LobiCore.framework、LobiCore.bundleをファイルシステムからドラッ�
 
 TARGETSの設定 -> Build SettingsのOther Linker Flags に`-ObjC`が無ければ追加してください。  
 
-<img src="images/modularize/common02.png" />  
+![](images/modularize/common02.png)  
 
 <a name="2.3"></a>
 
@@ -87,7 +87,7 @@ Lobi本体アプリへのアカウントの接続やアプリ間連携のため�
 `nakamapapp-<クライアントID>`という形式のURLスキームを登録してください。  
 クライアントIDの取得は[Lobi SDK導入までのフロー](./iOS-Introduction-LobiSDK)を参照してください。  
 
-<img src="images/modularize/common03.png" />  
+![](images/modularize/common03.png)  
 
 
 <a name="2.4"></a>
@@ -96,7 +96,7 @@ Lobi本体アプリへのアカウントの接続やアプリ間連携のため�
 
 LobiRanking.framework、LobiRanking.bundleをファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
 
-<img src="images/modularize/ranking-common01.png" />  
+![](images/modularize/ranking-common01.png)  
 
 
 <a name="2.5"></a>
@@ -114,7 +114,7 @@ LobiRanking.framework、LobiRanking.bundleをファイルシステムからド�
 
 追加後のライブラリは以下のイメージになります。  
 
-<img src="images/modularize/rec-common01.png" />  
+![](images/modularize/rec-common01.png)  
 
 
 <a name="3"></a>
@@ -146,7 +146,7 @@ AppDelegateの`application:didFinishLaunchingWithOptions:`メソッドに以下�
 
 ```  
 
-<img src="images/modularize/common04.png" />  
+![](images/modularize/common04.png)  
 
 
 - `clientID` (必須)  
@@ -183,7 +183,7 @@ AppDelegateの`application:didFinishLaunchingWithOptions:`メソッドに以下�
 
 ```  
 
-<img src="images/modularize/ranking-common02.png" />  
+![](images/modularize/ranking-common02.png)  
 
 
 <a name="3.3"></a>
@@ -205,7 +205,7 @@ URLスキームによるイベントをハンドルするため、AppDelegateに
 }
 ```  
 
-<img src="images/modularize/common05.png" />  
+![](images/modularize/common05.png)  
 
 
 <a name="4"></a>

@@ -42,21 +42,9 @@ SDKが作成するアカウントはアプリ用のアカウントであり、Lo
 
 ### 1.2 ユーザーが体験するフローの典型例
 
-</table>
-<center>
-  <table cellspacing="10" border="0">
-    <tr>
-      <td><img src="images/ios/ranking_scene_01.png" /></td>
-      <td><img src="images/ios/ranking_scene_02.png" /></td>
-      <td><img src="images/ios/ranking_scene_03.png" /></td>
-    </tr>
-    <tr>
-      <td><center>ゲーム画面</center></td>
-      <td><center>利用規約確認画面</center></td>
-      <td><center>ランキング画面</center></td>
-    </tr>
-  </table>
-</center>
+![](images/ios/ranking_scene_01.png)
+![](images/ios/ranking_scene_02.png)
+![](images/ios/ranking_scene_03.png)  
 
 1. ゲームからランキング表示を押下します。
 2. 初回起動時、利用規約同意画面が表示されます。
@@ -69,11 +57,13 @@ SDKが作成するアカウントはアプリ用のアカウントであり、Lo
 SDKを利用するにはクライアントIDを用意する必要があります。
 クライアントIDは開発者向けページ([http://developer.lobi.co](http://developer.lobi.co))から取得することができます。
 
-<center><img src="images/ios/ranking_developer_page.png" /></center>
+![](images/ios/ranking_developer_page.png)  
 Ranking アプリの登録
-<center><img src="images/ios/ranking_developer_client_id.png" /></center>
+
+![](images/ios/ranking_developer_client_id.png)  
 クライアント ID の確認
-<center><img src="images/ios/ranking_developer_create_ranking.png" /></center>
+
+![](images/ios/ranking_developer_create_ranking.png)  
 ランキングの作成
 
 <a name="wiki-2.1"></a>
@@ -83,7 +73,7 @@ Ranking アプリの登録
 `SDK/LobiRankingSDK` を eclipse にインポートします。
 その後、対象のプロジェクトから `LobiRankingSDK` への参照を追加してください。
 
-<center><img src="images/android/ranking_set_library.png" /></center>
+<center>![](images/android/ranking_set_library.png)</center>
 
 <a name="wiki-2.2"></a>
 
@@ -445,19 +435,8 @@ startActivity(intent);
 
 ランキング画面外から直接表示させる場合は以下のコードを記述してください。
 
-</table>
-<center>
-  <table cellspacing="10" border="0">
-    <tr>
-      <td><img src="images/ios/ranking_ad_scene_01.jpg" /></td>
-      <td><img src="images/ios/ranking_ad_scene_02.jpg" /></td>
-    </tr>
-    <tr>
-      <td><center>ゲーム画面</center></td>
-      <td><center>AD ウォール画面</center></td>
-    </tr>
-  </table>
-</center>
+![](images/ios/ranking_ad_scene_01.jpg)
+![](images/ios/ranking_ad_scene_02.jpg)   
 
 > **NOTE**  
 > アカウントが作成されていない場合、`Configuration.currentConfiguration().setAccountBaseName` に設定された名前を元に自動で新たなアカウントが作成されます。
