@@ -57,7 +57,8 @@ Lobi SDKでは、ゲームアプリ開発者の皆様向けに開発・運用を
 ![](wiki/images/modularize/profile02.png)  
 
 ![](wiki/images/modularize/profile03.png)
-![](wiki/images/modularize/profile04.png)  
+![](wiki/images/modularize/profile04.png)
+![](wiki/images/modularize/menu.png)  
 
 <a name="2"></a>
 ## Lobi チャット
