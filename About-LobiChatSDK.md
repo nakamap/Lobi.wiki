@@ -72,7 +72,8 @@
 ## Lobi SDK導入までのフロー
 
 - [Lobi SDK導入フロー(iOS)](./iOS-Introduction-LobiSDK)  
-- [Lobi チャットの実装・導入方法(iOS)](./iOS-Implement-LobiChatSDK)  
+- [Lobi チャットの実装・導入方法(iOS)](iOS-Implement-LobiChatSDK)  
+- [Unity向けLobi チャットの実装・導入方法(iOS)](iOS-Implement-LobiChatSDK-Unity)
 
 ----
 

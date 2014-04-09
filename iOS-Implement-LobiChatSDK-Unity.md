@@ -280,9 +280,6 @@ UnityのViewControllerを取得、また、Lobi SDKを初期化をするため�
     // UnityのViewControllerを取得する 
     LobiCore_set_root_view_controller_func(UnityGetGLViewController);
 
-    // UnityPause関数を取得する
-    LobiRec_set_unity_pause_func(UnityPause);
-
     // 初期化を行う
     [LobiCore setupClientId:@"<クライアントID>"
             accountBaseName:@"<デフォルトのユーザ名>"];
@@ -328,16 +325,16 @@ LobiSDKにサインアップする際のデフォルトのユーザー名とな�
 
 ### チャットグループ一覧画面表示
 
-Lobiのチャットグループ一覧画面（公開グループ一覧・プライベートグループ一覧）を表示するために`PresentGroupListWithGroupListType`を使います。`GroupListType`には公開グループ一覧（Public）とプライベートグループ一覧（Private）の指定が可能です。
+Lobiのチャットグループ一覧画面（公開グループ一覧・プライベートグループ一覧）を表示するためには`LobiChatBridge.PresentGroupListWithGroupListType`を使います。`GroupListType`には公開グループ一覧（Public）とプライベートグループ一覧（Private）の指定が可能です。
 
 チャットグループ一覧を表示するための任意のボタンを設置し、例に示すように`PresentGroupListWithGroupListType`を実装してください。
 
 ```csharp
 
-// 公開グループ一覧
+// 公開グループ一覧の表示
 LobiChatBridge.PresentGroupListWithGroupListType(GroupListType.Public);
 
-// プライベートグループ一覧
+// プライベートグループ一覧の表示
 LobiChatBridge.PresentGroupListWithGroupListType(GroupListType.Private);
 
 ```
@@ -357,7 +354,7 @@ LobiChatBridge.PresentGroupListWithGroupListType(GroupListType.Private);
 ## プログラムの実装 - チャットグループ作成して表示する。
 
 - [グループの作成](#5.1)
-- [処理の確認](#5.3)
+- [処理の確認](#5.2)
 
 
 <a name="5.1"></a>
@@ -367,8 +364,7 @@ LobiChatBridge.PresentGroupListWithGroupListType(GroupListType.Private);
 任意の名前（重複は不可）を設定してチャットグループを作成することができます。
 `CreateGroupWithGroupExId`メソッドは`GroupExID`と`グループ名`を指定してプライベートグループを作成し、作成したViewControllerを表示します
 
-※　
-`GroupExID`と`グループ名`は導入いただいているゲームの独自のものになります。以下の例のように実装します。
+※ `GroupExID`と`グループ名`は導入いただいているゲームの独自のものになります。以下の例のように実装します。
 
 
 ```csharp
@@ -392,7 +388,7 @@ LobiChatBridge.CreateGroupWithGroupExId(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, 
 > 既にアカウントが作成されている場合は新規アカウントが作成されません。  
 
 ```csharp
-if (GUI.Button(new Rect(0, 0, 200, 50), "Signup"))
+if (GUI.Button(new Rect(0, 0, 200, 50), "CreateGroupWithGroupExId"))
 {
     LobiChatBridge.CreateGroupWithGroupExId(name, "CreateGroupWithGroupExIdCallback", "lobichatsdksampleID", "LobiChatSDKsampleName");
 }
