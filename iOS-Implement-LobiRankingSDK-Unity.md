@@ -17,10 +17,12 @@
     - [ランキング詳細取得](#4.3)
     - [ランキング一覧の取得](#4.4)
     - [ランキング画面の表示](#4.5)
+- [LobiSDKの多言語化対応](#5)
 
 ----
 
-- [他のフレームワークの実装・導入](#5)
+- [他のフレームワークの実装・導入](#6)
+
 
 ## 事前にお読みください
 
@@ -622,9 +624,30 @@ void GetRankingCallback(string message){
 LobiRankingBridge.PresentRanking();
 ```
 
+<a name="5"></a>
+
+## LobiSDKの多言語化対応
+
+LobiSDKは現在、日本語と英語の表記に対応しています。
+日本語のみを対象としているゲーム内のLobiSDKにおいて英語しか表示されないといった場合には、導入されるプロジェクト自体のデフォルト言語を変更する必要があります。
+
+下図のようにTARGETのInfoタブより、`Localization native development region`の値を`Japan`に設定し、`Localizations`の値を`Japanese`に変更することで対応可能です。
+
+デフォルトの言語を変更しても日本語のLobiSDKが表示されない場合は、プロジェクトに`InfoPlist.strings`を追加します。
+
+![](images/chat/infoplist_string01.png)
+
+Xcode右のユーティリティを開き、`InfoPlist.strings`のローカライズを行います。
+
+![](images/chat/infoplist_string02.png)
+
+追加したInfoPlist.stringsが言語ごとに作成されます。
+
+![](images/chat/infoplist_string03.png)
+
 ----
 
-<a name="5"></a>
+<a name="6"></a>
 
 ## 他のフレームワークの実装・導入
 

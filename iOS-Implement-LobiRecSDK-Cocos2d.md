@@ -10,10 +10,11 @@
 - [プログラムの実装 - プレイ動画シェア画面](#6)
 - [プログラムの実装 - リプレイ動画一覧画面](#7)
 - [プログラムの実装 - 通知のハンドリング](#8)
+- [LobiSDKの多言語化対応](#9)
 
 ----
 
-- [他のフレームワークの実装・導入](#9)
+- [他のフレームワークの実装・導入](#10)
 
 ## 事前にお読みください
 
@@ -587,9 +588,30 @@ Lobi Recでは以下のイベントで通知を行います。
 - `NSString *const KLVDismissingPostVideoViewControllerNotification;`  
 動画ポストviewControllerを閉じた時に、userInfoに動画のポスト処理の有無を格納して通知する通知名称です。  
 
+<a name="9"></a>
+
+## LobiSDKの多言語化対応
+
+LobiSDKは現在、日本語と英語の表記に対応しています。
+日本語のみを対象としているゲーム内のLobiSDKにおいて英語しか表示されないといった場合には、導入されるプロジェクト自体のデフォルト言語を変更する必要があります。
+
+下図のようにTARGETのInfoタブより、`Localization native development region`の値を`Japan`に設定し、`Localizations`の値を`Japanese`に変更することで対応可能です。
+
+デフォルトの言語を変更しても日本語のLobiSDKが表示されない場合は、プロジェクトに`InfoPlist.strings`を追加します。
+
+![](images/chat/infoplist_string01.png)
+
+Xcode右のユーティリティを開き、`InfoPlist.strings`のローカライズを行います。
+
+![](images/chat/infoplist_string02.png)
+
+追加したInfoPlist.stringsが言語ごとに作成されます。
+
+![](images/chat/infoplist_string03.png)
+
 ----
 
-<a name="9"></a>
+<a name="10"></a>
 
 ## 他のフレームワークの実装・導入
 
