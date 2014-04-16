@@ -272,6 +272,7 @@ UnityのViewControllerを取得、また、Lobi SDKを初期化をするため�
 
 // Lobi用にヘッダをインポートする
 #import <LobiCore/LobiCore.h>
+#include "../Libraries/LobiCoreBridge.h"
 
 ... 
 

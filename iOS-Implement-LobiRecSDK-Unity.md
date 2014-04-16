@@ -182,7 +182,7 @@ using Kayac.Lobi;
 public class RecWrapper : object {
 
     void StartRecoding() {
-        LobiRecBridge.MicEnable(true);             // 実況用にマイクを有効にする
+        LobiRecBridge.SetMicEnable(true);             // 実況用にマイクを有効にする
         LobiRecBridge.SetMicVolume(1.0f);          // マイクの入力音量を指定する
         LobiRecBridge.SetGameSoundVolume(0.2f);    // ゲームの入力音量を指定する
     
@@ -331,6 +331,9 @@ UnityのViewControllerを取得、また、Lobi SDKを初期化をするため�
 
 // Lobi用にヘッダをインポートする
 #import <LobiCore/LobiCore.h>
+#include "../Libraries/LobiCoreBridge.h"
+// 録画機能使用時のみ必要
+#include "../Libraries/LobiRecBridge.h"
 
 ... 
 
