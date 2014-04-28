@@ -156,7 +156,7 @@ $(call import-module,cocos2dx)
 ```
 
 
-`<COCOS2DX_PROJECT_ROOT>/proj.android/Application.mk` に以下を追記してください。
+`<COCOS2DX_PROJECT_ROOT>/proj.android/jni/Application.mk` に以下を追記してください。
 
 ```make
 # ARMv7-A向けにもビルドする
