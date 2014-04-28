@@ -20,6 +20,14 @@
 
 - [Lobi SDK導入までのフロー](./Android-Introduction-LobiSDK)
 
+## Android版の留意点
+
+- **初期設定では録画を無効**にし、ユーザ操作によって**有効・無効が切り替えられる**ようにしてください。
+- 端末が録画機能に対応しているかを取得（後述の`bool KLMVideoCapture::isSupported()`を利用）し、
+  **対応しない場合はユーザが録画機能を有効にできないように**してください。
+- 端末が録画機能に対応しているかのフラグは**保存せず**、
+  常に`bool KLMVideoCapture::isSupported()`を用いて取得してください。
+
 <a name="1"></a>
 
 ## Cocos2d-x 導入準備  
