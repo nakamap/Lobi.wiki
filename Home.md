@@ -94,7 +94,8 @@ iOS / Android 両プラットフォームで見られるゲームランキング
 ### [Lobi SDK導入までのフロー(Android)](Android-Introduction-LobiSDK)  
 
 - [Lobi チャットの実装・導入方法(Android)](https://github.com/nakamap/docs/wiki/Android-SDK-Docs)
-- [Lobi ランキングの実装・導入方法(Android)](Android-LobiRankingSDK-Docs)  
+- [Lobi ランキングの実装・導入方法(Android)](Android-LobiRankingSDK-Docs)
+- [Lobi Recの実装・導入方法(Android)](Android-implement-LobiRecSDK-Cocos2d-x)  
 
 
 
