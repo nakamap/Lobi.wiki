@@ -1,8 +1,8 @@
 - [Lobi Rec SDKでできる事](#1)  
 - [Lobi Rec SDK 機能一覧](#2) 
 - [導入済みアプリケーションの紹介](#3) 
-- [Lobi Rec SDKのスペック(iOS)](#4)  
-- [ゲーム録画における留意事項(iOS)](#5)  
+- [Lobi Rec SDKのスペック](#4)  
+- [ゲーム録画における留意事項](#5)  
 
 ----
 
@@ -159,7 +159,9 @@ RPG史上、最も速く動ける主人公!
 
 <a name="4"></a>
 
-## Lobi Rec SDKのスペック - iOS
+## Lobi Rec SDKのスペック
+
+### iOS
 
 - 対応OS iOS 5.1以上（iPhone 4s以上 / iPad 3以上推奨）
 - 対応開発環境 unity / cocos2d v2.x以上 / cocos2d-x v2.x以上 / iOS GLKit
@@ -188,9 +190,29 @@ RPG史上、最も速く動ける主人公!
 	- Youtube連携フラグ : Youtubeへのシェア有無
 	- 動画データ : 動画データ
 
+### Android
+
+- 対応OS Android 4.1以上
+- 対応開発環境 cocos2d-x v2.2.x以上
+- Lobi Rec SDKにてサーバに送信する情報
+	- token : アプリとユーザを紐付けるID
+	- タイトル : 動画のタイトル
+	- 説明 : 動画の説明文
+	- スコア : ゲームのスコア
+	- スコアID : リプレイ動画サイトにて動画をカテゴリ化するID
+	- プレイ時間 : 動画の再生時間
+	- 動画サイズ : 動画のデータサイズ
+	- 音声有無フラグ : 実況音声の有無
+	- Facebook連携フラグ : Facebookへのシェア有無
+	- Twitter連携フラグ : Twitterへのシェア有無
+	- Youtube連携フラグ : Youtubeへのシェア有無
+	- 動画データ : 動画データ
+
 <a name="5"></a>
 
-## ゲーム録画における留意事項(iOS)
+## ゲーム録画における留意事項
+
+### iOS
 
 アプリの制作において以下のAppleのガイドラインに留意して実装をしてください。  
 [https://developer.apple.com/appstore/resources/approval/guidelines.html](https://developer.apple.com/appstore/resources/approval/guidelines.html)  
@@ -209,12 +231,23 @@ LobiRecSDKでは、録画されたデータを"送信する前"に以下URL利�
 
 ![](images/rec/conflict_guideline.png)  
 
+### Android
+
+- **初期設定では録画を無効**にし、ユーザ操作によって**有効・無効が切り替えられる**ようにしてください。
+- 端末が録画機能に対応しているかを取得（後述の`bool KLMVideoCapture::isSupported()`を利用）し、
+  **対応しない場合はユーザが録画機能を有効にできないように**してください。
+- 端末が録画機能に対応しているかのフラグは**保存せず**、
+  常に`bool KLMVideoCapture::isSupported()`を用いて取得してください。
 
 <a name="6"></a>
 ## Lobi SDK導入までのフロー
 
 [Lobi SDK導入フロー(iOS)](./iOS-Introduction-LobiSDK)  
 [Lobi RECの実装・導入方法(iOS)](./iOS-Implement-LobiRecSDK)  
+
+[Lobi SDK導入フロー(Android)](./Android-Introduction-LobiSDK)  
+[Lobi RECの実装・導入方法(Android, cocos2d-x)](./Android-implement-LobiRecSDK-Cocos2d-x)  
+
 
 ----
 
