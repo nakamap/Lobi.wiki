@@ -120,7 +120,7 @@ Cocos2d-xライブラリプロジェクトのプロパティを開き、`Android
 
 を`<COCOS2DX_PROJECT_ROOT>/Classes`以下に配置してください。
 
-`<COCOS2DX_PROJECT_ROOT>/proj.android/Android.mk` に以下を追記してください。
+`<COCOS2DX_PROJECT_ROOT>/proj.android/jni/Android.mk` に以下を追記してください。
 
 ```make
 LOCAL_PATH := $(call my-dir)
