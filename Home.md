@@ -28,6 +28,9 @@ Lobi SDKでは、ゲームアプリ開発者の皆様向けに開発・運用を
 
 ![](wiki/images/modularize/synergy.png)
 
+**※ Android版では現在、複数のフレームワークを同時に導入することはできません**  
+**※ Android版Lobi Recは現在、cocos2d-xのみのサポートとなります**  
+
 ## お知らせ機能
 
 お知らせ機能では
