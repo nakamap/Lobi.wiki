@@ -176,7 +176,7 @@ public class Sample : MonoBehaviour {
 
 ```csharp
 
-using Kayac.Lobi;
+using Kayac.Lobi.SDK;
 ...
 
 public class RecWrapper : object {
@@ -209,13 +209,13 @@ public class RecWrapper : object {
 
 ```csharp
 
-using Kayac.Lobi;
+using Kayac.Lobi.SDK;
 ...
 
 public class RecWrapper : object {
 
-    void OpenPostVideo(){
-        LobiRecBridge.OpenPostVideo(
+    void PresentLobiPost(){
+        LobiRecBridge.PresentLobiPost(
             "sample title",          // 動画タイトルを設定します。
             "sample description",    // 動画詳細を設定します。
             123,                     // ゲームで獲得した得点等を設定します。
@@ -235,13 +235,13 @@ public class RecWrapper : object {
 
 ```csharp
 
-using Kayac.Lobi;
+using Kayac.Lobi.SDK;
 ...
 
 public class RecWrapper : object {
 
-    void OpenPlayVideo(){
-        LobiRecBridge.OpenPlayVideo();
+    void PresentLobiPlay(){
+        LobiRecBridge.PresentLobiPlay();
     }
 }
 
