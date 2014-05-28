@@ -106,14 +106,21 @@ LobiRec.framework、LobiRec.bundleをファイルシステムからドラッグ�
 
 ### 依存ライブラリの追加
 
-プロジェクトのTARGETの設定 -> Build PhasesのLink Binary with Librariesに下記のframeworkを追加してください。
+プロジェクトのTARGETの設定 -> Build PhasesのLink Binary with Librariesに下記のframeworkを追加してください。  
+※iOS4.3を含むiOSをターゲットとする場合、フレームワークをrequiredからoptionalに設定してください。  
 
 - LobiCore.framework
 - libsqlite3.0.dylib
 - OpenGLES.framework
 - QuartzCore.framework
-- AVFoundation.framework
-- AudioToolbox.framework
+- CoreImage.framework (optional)
+- StoreKit.framework (optional)
+- AVFoundation.framework (optional)
+- Foundation.framework (optional)
+- AudioToolbox.framework (optional)
+- AssetsLibrary.framework (optional)
+- StoreKit.framework (optional)
+- UIKit.framework (optional)
 
 追加後のライブラリは以下のイメージになります。  
 
