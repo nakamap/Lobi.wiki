@@ -162,7 +162,9 @@ public class Sample : MonoBehaviour {
 	// Use this for initialization
 	void Start () {
 		// Lobi Rec SDK を使用する際は起動時に以下の設定を必ず行ってください。
+        #if UNITY_IOS || UNITY_IPHONE
 		AudioSettings.outputSampleRate = 44100;
+        #endif
 	}
 
 ```
