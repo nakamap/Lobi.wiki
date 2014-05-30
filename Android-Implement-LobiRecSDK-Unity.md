@@ -114,7 +114,7 @@ Unityプロジェクトの`Assets/Plugins/Android`内に`AndroidManifest.xml`が
 
 `Assets/Plugins/Android/LobiRankingRecSDK`内の`AndroidManifest.xml`には、
 サンプル用のクライアントIDが設定されています。
-以下の2箇所を取得したクライアントIDで置き換えてください、
+以下の2箇所を取得したクライアントIDで置き換えてください。
 
 ```xml
     <application>
@@ -230,7 +230,7 @@ public class RecWrapper : object {
 すでに`Assets/Plugins/Android`直下に`AndroidManifest.xml`がある場合は、
 以下の手順によって競合を解消する必要があります。
 
-まず、その`AndroidManifest.xml`を開き、
+まず、その`AndroidManifest.xml`を開いて
 `<application>`コンポーネントの`android:name`属性を検索してください。
 
 ```xml
