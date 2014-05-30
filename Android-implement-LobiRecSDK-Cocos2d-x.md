@@ -37,7 +37,7 @@ LobiRecSDKではAndroidアプリにゲーム実況録画機能を提供します
 - 対応OS: Android 4.1 またはそれ以降のバージョン  
 - 最小動作OS: Android 2.2（録画はできません）
 - 対応Cocos2dx : 2.2.x
-- 動作確認端末 : [一覧](./Android-Cocos2dx-Support-Devices.md)  
+- 動作確認端末 : [一覧](./Android-Cocos2dx-Support-Devices)  
 - 事前に用意いただくファイル・情報  
     - LobiRankingSDK  
     - Client ID  
