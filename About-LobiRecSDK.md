@@ -193,7 +193,7 @@ RPG史上、最も速く動ける主人公!
 ### Android
 
 - 対応OS Android 4.1以上
-- 対応開発環境 cocos2d-x v2.2.x以上
+- 対応開発環境 unity / cocos2d-x v2.2.x以上
 - Lobi Rec SDKにてサーバに送信する情報
 	- token : アプリとユーザを紐付けるID
 	- タイトル : 動画のタイトル
@@ -234,10 +234,10 @@ LobiRecSDKでは、録画されたデータを"送信する前"に以下URL利�
 ### Android
 
 - **初期設定では録画を無効**にし、ユーザ操作によって**有効・無効が切り替えられる**ようにしてください。
-- 端末が録画機能に対応しているかを取得（後述の`bool KLMVideoCapture::isSupported()`を利用）し、
+- 端末が録画機能に対応しているかをAPIを用いて取得し、
   **対応しない場合はユーザが録画機能を有効にできないように**してください。
 - 端末が録画機能に対応しているかのフラグは**保存せず**、
-  常に`bool KLMVideoCapture::isSupported()`を用いて取得してください。
+  常にAPIを用いて取得してください。
 
 <a name="6"></a>
 ## Lobi SDK導入までのフロー
@@ -246,8 +246,7 @@ LobiRecSDKでは、録画されたデータを"送信する前"に以下URL利�
 [Lobi RECの実装・導入方法(iOS)](./iOS-Implement-LobiRecSDK)  
 
 [Lobi SDK導入フロー(Android)](./Android-Introduction-LobiSDK)  
-[Lobi RECの実装・導入方法(Android, cocos2d-x)](./Android-implement-LobiRecSDK-Cocos2d-x)  
-
+[Lobi RECの実装・導入方法(Android)](./Android-Implement-LobiRecSDK)  
 
 ----
 
