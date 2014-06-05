@@ -112,6 +112,8 @@ Unityプロジェクトの`Assets/Plugins/Android`内に`AndroidManifest.xml`が
 
 ### リリース準備
 
+#### クライアントIDの設定
+
 `Assets/Plugins/Android/LobiRankingRecSDK`内の`AndroidManifest.xml`には、
 サンプル用のクライアントIDが設定されています。
 以下の2箇所を取得したクライアントIDで置き換えてください。
@@ -127,8 +129,12 @@ Unityプロジェクトの`Assets/Plugins/Android`内に`AndroidManifest.xml`が
                 <data android:scheme="nakamapapp-f92bd261db0bf4a1cf277fcee37d26d07d1e06ec" />
 ```
 
-また、基本ユーザ名の設定も行えます。
-ユーザ名を指定せずにアカウントが作成される時に使われます。
+> **NOTE**  
+> クライアントIDを置き換えた後は、アプリを **アンインストール** してからインストールし直してください。
+
+#### 基本ユーザ名の設定
+
+名前を指定せずにアカウントを作成する場合、基本ユーザ名を元にして名前が設定されます。
 
 ```xml
     <application>
