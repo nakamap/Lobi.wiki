@@ -64,8 +64,6 @@
 - P-02E
 - P-03E
 - PTL21
-- SC-02F
-- SC-03E
 - SC-04E
 - SCL22
 - SGPT12
