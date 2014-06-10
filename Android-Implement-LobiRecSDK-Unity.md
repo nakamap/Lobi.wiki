@@ -108,6 +108,10 @@ Unityプロジェクトの`Assets/Plugins/Android`内に`AndroidManifest.xml`が
 
 （なお、Unity 4.2以前ではEclipseプロジェクト経由のビルドのみ対応しています）
 
+> **NOTE**  
+> クライアントIDを置き換えるまでは、アップロードした動画はサンプル用のクライアントIDで
+> **公開** されますので、ご注意ください。
+
 <a name="h2-set-client-id"></a>
 
 ### リリース準備
