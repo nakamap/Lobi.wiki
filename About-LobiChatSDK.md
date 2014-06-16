@@ -25,7 +25,7 @@
 
 - ユーザーはログインやアカウント登録など面倒な認証なしで、誰でも簡単にチャットに参加することが可能です！
 
-![](https://developer.lobi.co/img/top/section3/img_01.png)
+![](images/chat/img_01.png)
 
 
 
@@ -45,7 +45,7 @@
 
 - ギルドメンバーしか入れない、ギルドメンバーだけのチャットグループを作成することができます。
 
-![](https://developer.lobi.co/img/top/section3/img_02.png)
+![](images/chat/img_02.png)
 
 
 <a name="2.4"></a>
@@ -56,7 +56,7 @@
 - 救援要請やリーダー任命、応援などフレンド同士の連携を強化できます！
 - 友だちのプレイヤーのスコアを追い抜いたり、追いぬかれたりするとお知らせ機能で対象のプレイヤーに通知されます。  
 
-![](https://developer.lobi.co/img/top/section3/img_04.png)
+![](images/chat/img_04.png)
 
 <a name="2.5"></a>
 
@@ -64,7 +64,7 @@
 
 - イベントやタスク、図鑑連動など一定の条件をクリアしたユーザーのみスタンプを入手できる、ゲームと連動したスタンプ配信の実装が可能！
 
-![](https://developer.lobi.co/img/top/section3/img_05.png)
+![](images/chat/img_05.png)
 
 
 ----
