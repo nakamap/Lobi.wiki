@@ -1,4 +1,4 @@
-# Unity Lobi Rec SDK 導入手順書
+# Android Unity Lobi Rec SDK 導入手順書
 
 ![](images/modularize/rec-common14.png)  
 
@@ -17,6 +17,17 @@
 - [FAQ](#h1-faq)
     - [すでに定義したAndroidManifest.xmlと競合する](#h2-conflict-android-manifest)
     - [録音された音の速度がおかしい](#h2-output-sampling-rate)
+
+
+***************************************************************
+
+RecSDK導入に関してお困りのことがありましたら、
+お気軽にお問い合わせください。  
+すべてのメールに回答いたします。
+
+お問い合わせ先：[info@lobi.co](mailto:info@lobi.co?subject=Unity%20LobiRecSDK%20for%20Android)
+
+***************************************************************
 
 
 ## 事前にお読みください
