@@ -359,6 +359,9 @@ button.frame = CGRectMake(100,100,120,32);
 ※　指定されたGroupExIDが既に存在している場合、グループIDで指定されたチャットグループを返します。
 `GroupExID`と`グループ名`は導入いただいているゲームの独自のものになります。以下の例のように実装します。
 
+ExIDについて  
+[https://github.com/nakamap/docs/wiki/ExID](https://github.com/nakamap/docs/wiki/ExID)  
+
 <a name="5.2"></a>
 
 ### presentChatViewController:メソッドの実装
