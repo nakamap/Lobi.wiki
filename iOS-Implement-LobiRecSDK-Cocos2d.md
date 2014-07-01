@@ -120,7 +120,6 @@ LobiRec.framework、LobiRec.bundleをファイルシステムからドラッグ�
 - Foundation.framework (optional)
 - AudioToolbox.framework (optional)
 - AssetsLibrary.framework (optional)
-- StoreKit.framework (optional)
 - UIKit.framework (optional)
 
 
