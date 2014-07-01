@@ -13,7 +13,7 @@
 
 5.3.0より前の、Ranking・REC SDKを導入されている方は、
 一旦プロジェクトから `Assets/Plugin/Android/LobiRankingRecSDK` を削除してから、
-`Lobi.unitypackage`を開いて下さい。
+最新の`Lobi.unitypackage`を開いて下さい。
 
 ### Cocos2d-x
 
