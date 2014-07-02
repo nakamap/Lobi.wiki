@@ -67,7 +67,12 @@ Lobi SDKの動作には、 `AndroidManifest.xml` の編集が必要です。
  - `LobiCore/AndroidManifest.xml` には、どのSDKでも共通して必要な、
  - `LobiChat/AndroidManifest.xml`・`LobiRanking/AndroidManifest.xml`・`LobiRec/AndroidManifest.xml` には、それぞれのモジュールで必要な、
 
-activity・receiver・serviceが記述されていますので、利用したいモジュールに応じて必要な設定をコピーするようにして下さい。
+permission・activity・receiver・serviceが記述されていますので、利用したいモジュールに応じて必要な設定をコピーするようにして下さい。
+
+ - [LobiCore用AndroidManifest (permission・activity・receiver・service)](https://github.com/kayac/Lobi/blob/master/Android/LobiCore/AndroidManifest.xml)
+ - [LobiChat用AndroidManifest (activity)](https://github.com/kayac/Lobi/blob/master/Android/LobiChat/AndroidManifest.xml)
+ - [LobiRanking用AndroidManifest (activity)](https://github.com/kayac/Lobi/blob/master/Android/LobiRanking/AndroidManifest.xml)
+ - [LobiRec用AndroidManifest (permission・activity・service)](https://github.com/kayac/Lobi/blob/master/Android/LobiRec/AndroidManifest.xml)
 
 また、AndroidManifestには、先ほど作成したClient ID、SDKで作成するデフォルトのユーザー名を指定する必要があります。
 
