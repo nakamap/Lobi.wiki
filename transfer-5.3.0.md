@@ -19,6 +19,8 @@
 
 permissionについては、いままでのSDKから変更はないので、修正の必要はありません。
 
+なお、5.3.0以降のSDKでは、client id・account basenameの設定もAndroidManifestに移っていますので、こちらについては別途、[最新のドキュメント](./Android-Implement-Native-SDK)を参考にしてください。
+
 ### Applicationの上書きが不要になります
 
 旧SDKでは、`android.app.Application`を継承したクラスを作成し、そのなかでSDKの初期化を行う必要がありましたが、
@@ -34,6 +36,18 @@ permissionについては、いままでのSDKから変更はないので、修�
 ### Assets/Plugins/Androidの削除
 
 5.3.0より前のSDKを導入されている方は、プロジェクトの`Assets/Plugin/Android/`以下にある、Lobi SDKのディレクトリを削除して下さい。
+
+削除した後、最新のSDKの`Lobi.unitypackage`をimportすれば、Android用のソースコードを最新版にできるはずです。
+
+### AndroidManifest.xmlの削除
+
+`Assets/Plugins/Android/AndroidManifest.xml`というファイルを用意して頂いていたかと思いますが、**5.3.0以降のSDKでは、Unityでこのファイルを作成する必要はありません**。
+
+Lobi以外のSDKやライブラリで使用していないのであれば、ファイルごと削除してしまってもかまいません。
+
+Lobiの部分だけを削除したい場合は、
+
+以後、[最新のドキュメント](./Android-Implement-Unity-SDK)を参考に組み込んでみてください。
 
 ## Cocos2d-x
 
