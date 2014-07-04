@@ -11,6 +11,7 @@
 ディレクトリ構成やメソッド名、組み込み方が変更になっていますので、
 一旦Lobiをlibrary projectから削除してください。
 
+<a name="reduce-android-manifest"></a>
 ### AndroidManifest.xmlからの旧SDK削除
 
 旧SDKと共通しているActivity等もありますが、パッケージ名が変更されているため、
@@ -45,7 +46,7 @@ permissionについては、いままでのSDKから変更はないので、修�
 
 Lobi以外のSDKやライブラリで使用していないのであれば、ファイルごと削除してしまってもかまいません。
 
-Lobiの部分だけを削除したい場合は、
+Lobiの部分だけを削除したい場合は、(Android(ネイティブ)の場合)[#reduce-android-manifest]を参考に、不要な部分を見つけて削除して下さい。
 
 以後、[最新のドキュメント](./Android-Implement-Unity-SDK)を参考に組み込んでみてください。
 
