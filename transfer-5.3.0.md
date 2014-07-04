@@ -19,6 +19,14 @@
 
 permissionについては、いままでのSDKから変更はないので、修正の必要はありません。
 
+### Applicationの上書きが不要になります
+
+旧SDKでは、`android.app.Application`を継承したクラスを作成し、そのなかでSDKの初期化を行う必要がありましたが、
+
+5.3.0以降のSDKでは、これが不要になりました。Lobi SDKのメソッドを最初に呼び出す前に、どこかのActivityで`LobiCore.setup(Context context)` を実行すれば問題ありません。
+
+そのため、Lobi SDKのために`Application`を上書きして組み込んでいた方は、これを削除しても問題ありません。(クラスの削除・`AndroidManifest`の`application`要素の`android:name`の削除)
+
 以後、[最新のドキュメント](./Android-Implement-Native-SDK)を参考に組み込んでみてください。
 
 ## Android Unity
