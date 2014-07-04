@@ -31,9 +31,9 @@ permissionについては、いままでのSDKから変更はないので、修�
 
 ## Android Unity
 
-5.3.0より前の、Ranking・REC SDKを導入されている方は、
-一旦プロジェクトから `Assets/Plugin/Android/LobiRankingRecSDK` を削除してから、
-最新の`Lobi.unitypackage`を開いて下さい。
+### Assets/Plugins/Androidの削除
+
+5.3.0より前のSDKを導入されている方は、プロジェクトの`Assets/Plugin/Android/`以下にある、Lobi SDKのディレクトリを削除して下さい。
 
 ## Cocos2d-x
 
