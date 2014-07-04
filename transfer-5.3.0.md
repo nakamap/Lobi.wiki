@@ -46,7 +46,7 @@ permissionについては、いままでのSDKから変更はないので、修�
 
 Lobi以外のSDKやライブラリで使用していないのであれば、ファイルごと削除してしまってもかまいません。
 
-Lobiの部分だけを削除したい場合は、(Android(ネイティブ)の場合)[#reduce-android-manifest]を参考に、不要な部分を見つけて削除して下さい。
+Lobiの部分だけを削除したい場合は、[Android(ネイティブ)の場合](#reduce-android-manifest)を参考に、不要な部分を見つけて削除して下さい。
 
 以後、[最新のドキュメント](./Android-Implement-Unity-SDK)を参考に組み込んでみてください。
 
