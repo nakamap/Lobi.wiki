@@ -1,5 +1,7 @@
 # Unityを使ったAndroidアプリへのLobi SDK組み込み手順
 
+**※5.3.0より前のSDKを既に組み込んでいる方は、[移行ガイド](./transfer-5.3.0#android-unity)も参考にしてみてください**
+
 ## ダウンロード
 
 まずは[Lobi SDKのGithub](http://github.com/kayac/Lobi)から、最新のSDKをダウンロードしてください。
