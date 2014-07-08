@@ -34,5 +34,17 @@ Lobi SDKのご利用はアカウント登録後、[ダッシュボード](https:
 登録いただいたアプリケーション画面に遷移し、基本情報内にClient IDが発行されていることを確認してください。  
 このClient IDは、導入時にプログラムコード内に記述する必要があるIDです。  
 
+<a name="4"></a>
+
+## 導入
+
+ - [AndroidネイティブアプリへのLobi SDK組み込み手順](./Android-Implement-Native-SDK)
+ - [Unityを使ったAndroidアプリへのLobi SDK組み込み手順](./Android-Implement-Unity-SDK)
+ - Rec機能の実装
+   - [Unity](./Android-Implement-LobiRecSDK-Unity)
+   - Cocos2d-x (準備中)
+
+================
+
 - [Lobi チャットの実装・導入方法(Android)](https://github.com/nakamap/docs/wiki/Android-SDK-Docs)  
 - [Lobi ランキングの実装・導入方法(Android)](./Android-LobiRankingSDK-Docs)  
