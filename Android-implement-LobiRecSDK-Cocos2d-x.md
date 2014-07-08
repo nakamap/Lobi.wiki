@@ -293,7 +293,7 @@ LobiInterface::recStop();
 #include "LobiInterface.h"
 ...
 
-LobiInterface::presetShare();
+LobiInterface::presentShare();
 ```
 
 <a name="6"></a>

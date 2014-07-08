@@ -50,7 +50,38 @@ Lobiの部分だけを削除したい場合は、[Android(ネイティブ)の場
 
 以後、[最新のドキュメント](./Android-Implement-Unity-SDK)を参考に組み込んでみてください。
 
-## Cocos2d-x
+## Cocos2d-x RecSDK
 
-AndroidのCocos2d-x版SDKは、**5.3.0〜5.3.1では非対応となっております**。
-こちらは近日のアップデートで、対応予定です。
+[最新のドキュメント](./Android-Implement-LobiRecSDK-Cocos2d-x)を参照してください。
+
+### プロジェクト分割に伴う変更
+
+ライブラリプロジェクトが分割されました。Eclipseへインポートした旧SDKは削除してください。
+新しいSDKをインポートして、ライブラリの依存関係を設定し直してください。
+
+`AndroidManifest.xml`のLobi関連の項目も上記ドキュメントを参照して書き換えてください。
+
+### Cocos2d-xのカスタムファイルの変更
+
+Cocos2d-xカスタムファイルは`Android/LobiRec/cocos2dx/java`に移動されました。
+Cocos2d-xライブラリプロジェクトのファイルへ上書きを再度行ってください。
+
+### Applicationの上書きが不要になります
+
+旧SDKでは、`android.app.Application`を継承したクラスを作成し、そのなかでSDKの初期化を行う必要がありましたが、
+
+5.3.0以降のSDKでは、これが不要になりました。
+
+そのため、Lobi SDKのために独自の`Application`を用意していた場合は削除してください。(クラスの削除・`AndroidManifest`の`application`要素の`android:name`の削除)
+
+
+### C++インタフェースの変更
+
+includeファイルは`Android/LobiRec/cocos2dx/cpp`に移動されました。
+以下のようにクラス名が変更されました。
+
+- `KLMVideoCapture` -> `LobiRec/LobiAndroidRec`
+- `KLRInterface` -> `LobiInterface`
+
+また`KLRInterface`については関数名も変更されています。
+
