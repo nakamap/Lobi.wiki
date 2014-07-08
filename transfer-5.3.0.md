@@ -97,7 +97,8 @@ includeファイルは`Android/LobiRec/cocos2dx/cpp`に移動されました。
 - `KLMVideoCapture` -> `LobiRec/LobiAndroidRec`
 - `KLRInterface` -> `LobiInterface`
 
-また`KLRInterface`については関数名も変更されています。
+また`KLRInterface`については関数名も変更され、
+`LobiInterface.h`はiOSと共通に利用できるようになりました。
 
 これらのファイルの置き換えと、
 

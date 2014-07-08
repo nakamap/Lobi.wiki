@@ -210,7 +210,7 @@ APP_ABI := armeabi armeabi-v7a
 **クラス構成**
 
 - `LobiRec/LobiAndroidRec` : LobiRecSDKのJavaメソッドをラップするクラス。編集する必要はありません。
-- `LobiInterface` : `LobiAndroidRec`を使うインタフェースクラス。サンプルとして実装してありますので、編集してお使いいただけます。
+- `LobiInterface` : `LobiAndroidRec`を使うインタフェースクラス。サンプルとして実装してありますので、編集してお使いいただけます。ヘッダファイル`LobiInterface.h`はiOSと共通です。
 
 ### 録画機能のサポートチェック処理
 
