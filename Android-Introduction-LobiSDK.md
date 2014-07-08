@@ -42,7 +42,7 @@ Lobi SDKのご利用はアカウント登録後、[ダッシュボード](https:
  - [Unityを使ったAndroidアプリへのLobi SDK組み込み手順](./Android-Implement-Unity-SDK)
  - Rec機能の実装
    - [Unity](./Android-Implement-LobiRecSDK-Unity)
-   - Cocos2d-x (準備中)
+   - [Cocos2d-x](./Android-implement-LobiRecSDK-Cocos2d-x)
 
 ================
 
