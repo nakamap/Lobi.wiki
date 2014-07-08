@@ -52,24 +52,38 @@ Lobiの部分だけを削除したい場合は、[Android(ネイティブ)の場
 
 ## Cocos2d-x RecSDK
 
-[最新のドキュメント](./Android-Implement-LobiRecSDK-Cocos2d-x)を参照してください。
+### Eclipseへの再インポート
 
-### プロジェクト分割に伴う変更
+ライブラリプロジェクトが分割されました。Eclipseへインポートした旧SDK（LobiRankingSDK）は削除してください。
+新しい分割されたSDKをインポートして、ライブラリの依存関係を設定し直してください。
 
-ライブラリプロジェクトが分割されました。Eclipseへインポートした旧SDKは削除してください。
-新しいSDKをインポートして、ライブラリの依存関係を設定し直してください。
+詳細は
+[最新のドキュメント『Eclipseへのインポート』](./Android-Implement-LobiRecSDK-Cocos2d-x#eclipse%E3%81%B8%E3%81%AE%E3%82%A4%E3%83%B3%E3%83%9D%E3%83%BC%E3%83%88)
+をご覧ください。
 
-`AndroidManifest.xml`のLobi関連の項目も上記ドキュメントを参照して書き換えてください。
+### AndroidManifest.xmlの再設定
 
-### Cocos2d-xのカスタムファイルの変更
+旧SDKと共通しているActivity等もありますが、パッケージ名が変更されているため、
+
+組み込み先アプリの`AndroidManifest.xml`から、**`com.kayac.lobi.*`以下のactivity・service・receiverは一旦すべて削除してください**。
+
+なお、5.3.0以降のSDKでは、client id・account basenameの設定もAndroidManifestに移っています。
+
+[ネイティブの場合](Android-Implement-Native-SDK#androidmanifest%E3%81%AE%E7%B7%A8%E9%9B%86)
+同様に設定しなおしてください。
+
+### Cocos2d-xのカスタムファイルの再上書き
 
 Cocos2d-xカスタムファイルは`Android/LobiRec/cocos2dx/java`に移動されました。
-Cocos2d-xライブラリプロジェクトのファイルへ上書きを再度行ってください。
+ファイルに更新があるため、Cocos2d-xライブラリプロジェクトへの上書きを再度行ってください。
 
-### Applicationの上書きが不要になります
+詳細は
+[最新のドキュメント『Cocos2d-xライブラリプロジェクトのファイルを上書き』](./Android-Implement-LobiRecSDK-Cocos2d-x#cocos2d-x%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%81%AE%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E4%B8%8A%E6%9B%B8%E3%81%8D)
+をご覧ください。
+
+### Lobi用Applicationの削除
 
 旧SDKでは、`android.app.Application`を継承したクラスを作成し、そのなかでSDKの初期化を行う必要がありましたが、
-
 5.3.0以降のSDKでは、これが不要になりました。
 
 そのため、Lobi SDKのために独自の`Application`を用意していた場合は削除してください。(クラスの削除・`AndroidManifest`の`application`要素の`android:name`の削除)
@@ -85,3 +99,13 @@ includeファイルは`Android/LobiRec/cocos2dx/cpp`に移動されました。
 
 また`KLRInterface`については関数名も変更されています。
 
+これらのファイルの置き換えと、
+
+- `Classes` 内のLobiRec使用クラス
+- `proj.android/jni/Android.mk`
+
+に関して変更が必要です。
+
+詳細は
+[最新のドキュメント『LobiRecSDK用ファイルの追加』](./Android-Implement-LobiRecSDK-Cocos2d-x#3.1)
+をご覧ください。
