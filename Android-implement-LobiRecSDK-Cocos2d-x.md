@@ -3,7 +3,7 @@
 ![](images/modularize/rec-common09.png)  
 
 - [Cocos2d-x 導入準備](#1)
-- [Cocos2d-xプロジェクト設定](#2)
+- [Cocos2d-x への導入](#2)
 - [プログラムの実装 - Lobi SDK初期化処理](#3)
 - [プログラムの実装 - 録画開始/終了](#4)
 - [プログラムの実装 - プレイ動画シェア画面](#5)
@@ -21,9 +21,6 @@ RecSDK導入に関してお困りのことがありましたら、
 
 ***************************************************************
 
-> **NOTE**  
-> Android版LobiRankingSDKはLobiRecSDKと統合されました
-
 ## 事前にお読みください
 
 - [Lobi SDK導入までのフロー](./Android-Introduction-LobiSDK)
@@ -31,10 +28,10 @@ RecSDK導入に関してお困りのことがありましたら、
 ## Android版の留意点
 
 - **初期設定では録画を無効**にし、ユーザ操作によって**有効・無効が切り替えられる**ようにしてください。
-- 端末が録画機能に対応しているかを取得（後述の`bool KLMVideoCapture::isSupported()`を利用）し、
+- 端末が録画機能に対応しているかを取得（後述の`bool LobiAndroidRec::isSupported()`を利用）し、
   **対応しない場合はユーザが録画機能を有効にできないように**してください。
 - 端末が録画機能に対応しているかのフラグは**保存せず**、
-  常に`bool KLMVideoCapture::isSupported()`を用いて取得してください。
+  常に`bool LobiAndroidRec::isSupported()`を用いて取得してください。
 
 <a name="1"></a>
 
@@ -47,32 +44,35 @@ LobiRecSDKではAndroidアプリにゲーム実況録画機能を提供します
 - 対応Cocos2dx : 2.2.x
 - 動作確認端末 : [一覧](./Android-Cocos2dx-Support-Devices)  
 - 事前に用意いただくファイル・情報  
-    - LobiRankingSDK  
+    - LobiRecSDK  
     - Client ID  
 
 ### LobiRecSDK構成  
 
-LobiRecSDKは以下のファイル群で構成されています。  
+LobiRecSDKは[LobiSDK](https://github.com/kayac/Lobi)に含まれています。
 
-#### LobiRankingSDKライブラリプロジェクト
+以下のファイル群で構成されています。  
 
-- LobiRankingSDKライブラリプロジェクト
+#### Android ライブラリプロジェクト
 
-#### Cocos2dxカスタマイズファイル
+- Android/LobiCore
+- Android/LobiRec
 
-java
+#### Cocos2dx カスタマイズファイル
 
-- Cocos2dxMusic.java
-- Cocos2dxSound.java
-- Cocos2dxRenderer.java
-- Cocos2dxGLSurfaceView.java
+Android/LobiRec/cocos2dx/java
 
-cpp
+- `Cocos2dxMusic.java`
+- `Cocos2dxSound.java`
+- `Cocos2dxRenderer.java`
+- `Cocos2dxGLSurfaceView.java`
 
-- KLMVideoCapture.cpp
-- KLMVideoCapture.h
-- KLRInterface.cpp
-- KLRInterface.h
+Android/LobiRec/cocos2dx/cpp
+
+- `LobiRec/LobiAndroidRec.cpp`
+- `LobiRec/LobiAndroidRec.h`
+- `LobiInterface.cpp`
+- `LobiInterface.h`
 
 ### Client ID
 
@@ -82,61 +82,78 @@ Lobi SDKを利用するには、クライアントIDを用意する必要があ�
 
 <a name="2"></a>
 
-## Cocos2d-xプロジェクト設定  
+## Cocos2d-x への導入  
 
-- [Cocos2d-xファイルの置換](#2.1)
-- [Cocos2d-xライブラリプロジェクトへLobiRankingSDKライブラリプロジェクトを追加](#2.2)
+- [Cocos2d-xライブラリプロジェクトのファイルを上書き](#2.1)
+- [Eclipseへのインポート](#2.2)
 
 <a name="2.1"></a>
 
-### Cocos2d-xファイルの置換
+### Cocos2d-xライブラリプロジェクトのファイルを上書き
 
-[http://www.cocos2d-x.org/download](http://www.cocos2d-x.org/download)からCocos2d-x v2.2.xを取得し、LobiRanking内のファイルで置換します。  
+[http://www.cocos2d-x.org/download](http://www.cocos2d-x.org/download)から取得したCocos2d-x v2.2.xに対して、
 
-Cocos2d-xの以下のファイル
+`<COCOS2DX_LIBRARY_ROOT>/platform/android/java/src/org/cocos2dx/lib`
 
-- `<COCOS2DX_LIBRARY_ROOT>/platform/android/java/src/org/cocos2dx/lib/Cocos2dxMusic.java`
-- `<COCOS2DX_LIBRARY_ROOT>/platform/android/java/src/org/cocos2dx/lib/Cocos2dxSound.java`
-- `<COCOS2DX_LIBRARY_ROOT>/platform/android/java/src/org/cocos2dx/lib/Cocos2dxRenderer.java`
-- `<COCOS2DX_LIBRARY_ROOT>/platform/android/java/src/org/cocos2dx/lib/Cocos2dxGLSurfaceView.java`
+内の以下の4ファイル
 
-を以下で置き換えます。
+- `Cocos2dxMusic.java`
+- `Cocos2dxSound.java`
+- `Cocos2dxRenderer.java`
+- `Cocos2dxGLSurfaceView.java`
 
-- `<LOBI_RANKING_SDK_ROOT>/cocos2dx/java/Cocos2dxMusic.java`
-- `<LOBI_RANKING_SDK_ROOT>/cocos2dx/java/Cocos2dxSound.java`
-- `<LOBI_RANKING_SDK_ROOT>/cocos2dx/java/Cocos2dxRenderer.java`
-- `<LOBI_RANKING_SDK_ROOT>/cocos2dx/java/Cocos2dxGLSurfaceView.java`
+を
+
+`Android/LobiRec/cocos2dx/java`
+
+内の同名4ファイルで上書きしてください。
+
+なお、上記の上書き作業を行ったCocos2d-xのライブラリプロジェクトは、以下に同梱されています。
+`Android/cocos2d-x/platform/android/java`
+
 
 <a name="2.2"></a>
 
-### LobiRankingSDKライブラリプロジェクトへの参照
+### Eclipseへのインポート
 
-録画機能を使用するためには、Cocos2d-xライブラリプロジェクトからLobiRankingSDKライブラリプロジェクトを参照する必要があります。  
-Cocos2d-xライブラリプロジェクトのプロパティを開き、`Android` > `Library` > `Reference` > `Add...` からLobiRankingSDKを選択してください。
+Eclipseに以下の4プロジェクトをインポートしてください。
 
-![](images/android/add_lobirec_to_cocos2dx.png)  
+- LobiCore
+- LobiRec
+- 上書き処理を行ったCococs2d-xライブラリプロジェクト
+- ゲームのAndroidプロジェクト
+
+ライブラリプロジェクトの参照関係は以下のように設定してください。
+
+- ゲームのAndroidプロジェクト から Cocos2d-xライブラリプロジェクト へ
+- Cocos2d-xライブラリプロジェクト から LobiRec へ
+- LobiRec から LobiCore へ
+
+参照関係を追加するには、
+参照元プロジェクトのプロパティを開き、`Android` > `Library` > `Reference` > `Add...` から
+参照先プロジェクトを選択してください。
 
 <a name="3"></a>
  
 ## プログラムの実装 - Lobi SDK初期化処理
 
 - [LobiRecSDK用ファイルの追加](#3.1)
-- [LobiRecSDKの初期化処理](#3.2)
-- [AndroidManifest.xmlの修正](#3.3)
+- [AndroidManifest.xmlの修正](#3.2)
 
 <a name="3.1"></a>
 
 ### LobiRecSDK用ファイルの追加
 
-`<LOBI_RANKING_SDK_ROOT>/cocos2dx/Classes`以下の
+`Android/LobiRec/cocos2dx/cpp` 内の以下の4ファイル
 
-- `<LOBI_RANKING_SDK_ROOT>/cocos2dx/cpp/KLMVideoCapture.cpp`
-- `<LOBI_RANKING_SDK_ROOT>/cocos2dx/cpp/KLMVideoCapture.h`
-- `<LOBI_RANKING_SDK_ROOT>/cocos2dx/cpp/KLRInterface.cpp`
-- `<LOBI_RANKING_SDK_ROOT>/cocos2dx/cpp/KLRInterface.h`
+- `LobiRec/LobiAndroidRec.cpp`
+- `LobiRec/LobiAndroidRec.h`
+- `LobiInterface.cpp`
+- `LobiInterface.h`
 
-を`<COCOS2DX_PROJECT_ROOT>/Classes`以下に配置してください。
+を `<COCOS2DX_PROJECT_ROOT>/Classes` 以下に配置してください。
 
+そして、
 `<COCOS2DX_PROJECT_ROOT>/proj.android/jni/Android.mk` に以下を追記してください。
 
 ```make
@@ -152,7 +169,7 @@ LOCAL_SRC_FILES := hellocpp/main.cpp \
                    ...
 
 # LobiRecSDKで使用するために追加
-LOCAL_SRC_FILES += ../../Classes/KLMVideoCapture.cpp ../../Classes/KLRInterface.cpp
+LOCAL_SRC_FILES += ../../Classes/LobiRec/LobiAndroidRec.cpp ../../Classes/LobiInterface.cpp
 
 LOCAL_C_INCLUDES := $(LOCAL_PATH)/../../Classes                   
 
@@ -175,138 +192,11 @@ APP_ABI := armeabi armeabi-v7a
 
 <a name="3.2"></a>
 
-### LobiRecSDKの初期化処理
-
-LobiRecSDKの初期化をするために以下のように`android.app.Application`を継承したクラスを作成する必要があります  
-
-```java
-package org.cocos2dx.simplegame;
-
-import com.kayac.lobi.ranking.sdk.NakamapRanking;
-import com.kayac.lobi.ranking.sdk.model.Configuration;
-
-import android.app.Application;
-
-public class MyApplication extends Application {
-
-    @Override
-    public void onCreate() {
-        super.onCreate();
-
-        // SDK の初期化
-        // RankingSDKとRecSDKは統合されたため、
-        // RankingSDKの初期化を行うことで、RecSDKの初期化も行われます。
-        NakamapRanking.sharedInstance().setContext(this);
-        Configuration.currentConfiguration().setCliendId("<CLIENT_ID>");
-    }
-}
-
-```
-
-> **NOTE**  
-> 取得したクライアントIDが`1234`の場合は`Configuration.currentConfiguration().setCliendId("1234");`としてください
-
-<a name="3.3"></a>
-
 ### AndroidManifest.xmlの修正
 
-LobiRecSDKでは動画投稿画面、動画閲覧画面や動画投稿サービス等の機能があります。そのため`AndroidManifest.xml`に以下を記述してください。  
-また、`nakamapapp-<CLIENT_ID>`はあらかじめ取得したクライアントIDと置き換えてください。
+[ネイティブアプリに組み込む場合](./Android-Implement-Native-SDK#androidmanifest%E3%81%AE%E7%B7%A8%E9%9B%86)
+と同様にして、AndroidManifest.xmlに必要な項目を追加してください。
 
-> **NOTE**  
-> 取得したクライアントIDが`1234`の場合は`nakamapapp-1234`としてください
-
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-      package="org.cocos2dx.simplegame"
-      android:versionCode="1"
-      android:versionName="1.0">
-
-    <!-- 以下のパーミッションを許可してください -->
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-    <!-- 実況を有効にする場合のみ必要です -->
-    <uses-permission android:name="android.permission.RECORD_AUDIO" />
-
-    <uses-sdk android:minSdkVersion="8"/>
-    <uses-feature android:glEsVersion="0x00020000" />
-
-    <!-- LobiRecSDKの初期化処理ので作成したorg.cocos2dx.simplegame.MyApplicationを使用するように指定します -->
-    <application android:label="@string/app_name"
-        android:name="org.cocos2dx.simplegame.MyApplication"
-        android:icon="@drawable/icon">
-
-        <activity android:name=".SimpleGame"
-                  android:label="@string/app_name"
-                  android:screenOrientation="landscape"
-                  android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
-                  android:configChanges="orientation">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-
-        <!-- for LobiRecSDK START -->
-        <!-- 現在はRankingSDK同梱されているためRankingSDK用の設定も必要です -->
-        <activity
-            android:name="com.kayac.lobi.ranking.sdk.activity.RankingActivity"
-            android:configChanges="keyboard|keyboardHidden|orientation|screenSize"
-            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
-            >
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="nakamapapp-<CLIENT_ID>" />
-            </intent-filter>
-        </activity>
-
-        <!-- リプレイ動画一覧画面 -->
-        <activity
-            android:name="com.kayac.lobi.rec.ui.RecPlayActivity"
-            android:configChanges="keyboard|keyboardHidden|orientation|screenSize"
-            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
-            />
-        <!-- プレイ動画シェア画面 -->
-        <activity
-            android:name="com.kayac.lobi.rec.ui.RecPostVideoActivity"
-            android:configChanges="keyboard|keyboardHidden|orientation|screenSize"
-            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
-            />
-        <!-- プレイ動画シェア時用のSNSログイン画面 -->
-        <activity
-            android:name="com.kayac.lobi.rec.ui.RecSNSLoginActivity"
-            android:configChanges="keyboard|keyboardHidden|orientation|screenSize"
-            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
-            />
-        <!-- 動画再生画面 -->
-        <activity
-            android:name="com.kayac.lobi.rec.ui.RecVideoPlayerActivity"
-            android:configChanges="keyboard|keyboardHidden|orientation|screenSize"
-            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
-            />
-        <!-- プレイ動画投稿サービス -->
-        <service android:name="com.kayac.lobi.rec.service.MovieUploadService" />
-        <!-- 広告の効果測定の為に使用します -->
-        <receiver
-            android:name="com.kayac.lobi.ranking.sdk.receiver.PackageAddedReceiver"
-            android:exported="true" >
-            <intent-filter>
-                <action android:name="com.android.vending.INSTALL_REFERRER" />
-            </intent-filter>
-        </receiver>
-        <!-- for LobiRecSDK END -->
-        
-    </application>
-    <supports-screens android:largeScreens="true"
-                      android:smallScreens="true"
-                      android:anyDensity="true"
-                      android:normalScreens="true"/>
-</manifest> 
-```
 
 <a name="4"></a>
 
@@ -319,8 +209,8 @@ LobiRecSDKでは動画投稿画面、動画閲覧画面や動画投稿サービ�
 
 **クラス構成**
 
-- `KLMVideoCapture` : LobiRecSDKのJavaメソッドをラップするクラス。編集する必要はありません。
-- `KLRInterface` : `KLMVideoCapture`を使うインタフェースクラス。サンプルとして実装してありますので、編集してお使いいただけます。
+- `LobiRec/LobiAndroidRec` : LobiRecSDKのJavaメソッドをラップするクラス。編集する必要はありません。
+- `LobiInterface` : `LobiAndroidRec`を使うインタフェースクラス。サンプルとして実装してありますので、編集してお使いいただけます。
 
 ### 録画機能のサポートチェック処理
 
@@ -331,7 +221,7 @@ LobiRecSDKでは動画投稿画面、動画閲覧画面や動画投稿サービ�
 
 
 ```cpp
-bool KLMVideoCapture::isSupported();
+bool LobiAndroidRec::isSupported();
 ```
 
 録画機能をサポートするかどうかは、端末のスペックに依存します。  
@@ -344,58 +234,52 @@ bool KLMVideoCapture::isSupported();
 
 ### 録画開始処理
 
-ゲーム録画は任意のタイミングで行えます。録画の開始をする場合は`KLMVideoCapture::startCapturing()`を呼びます。  
+ゲーム録画は任意のタイミングで行えます。録画の開始をする場合は`LobiAndroidRec::startCapturing()`を呼びます。  
 録画開始までに以下の録画設定を行うことができます。  
 
-- `KLMVideoCapture::setMicEnable(bool enabled)`  
+- `LobiAndroidRec::setMicEnable(bool enabled)`  
 録画中のマイク入力可否を設定します。  
-- `KLMVideoCapture::setMicVolume(double volume)`  
+- `LobiAndroidRec::setMicVolume(double volume)`  
 録画中のマイク入力ボリュームの大きさを設定します。(0.0 - 1.0)  
-- `KLMVideoCapture::setGameSoundVolume(double volume)`  
+- `LobiAndroidRec::setGameSoundVolume(double volume)`  
 録画中のゲームボリュームの大きさを設定します。(0.0 - 1.0)  
-- `KLMVideoCapture::setCapturePerFrame(int frames)`  
+- `LobiAndroidRec::setCapturePerFrame(int frames)`  
 レンダリングループのフレームに対してゲーム録画ファイルに出力する回数を設定します。  
 
 なお、上記以外のiOS版に実装されている機能は、現在Android版ではサポートされません。  
 
-ゲーム開始処理の実装例は`KLRInterface::startCapturing(int)`にあります。  
+ゲーム開始処理の実装例は`LobiInterface::recStart()`にあります。  
 用途に応じて書き換えてご利用ください。  
 
 **組み込み例** ：
 
 ```cpp
-#include "KLRInterface.h"
+#include "LobiInterface.h"
 ...
 
-if (/* 録画しない */) {
-    // 何もしない
-} else if (/* 実況なし録画 */) {
-    KLRInterface::startCapturing(1);
-} else if (/* 実況あり録画 */) {
-    KLRInterface::startCapturing(2);
-}
+LobiInterface::recStart();
 
 ```
 
 
 ### 録画終了処理
 
-録画の終了をする場合は`KLMVideoCapture::stopCapturing()`を呼びます。  
+録画の終了をする場合は`LobiAndroidRec::stopCapturing()`を呼びます。  
 
 **組み込み例** ：
 
 ```cpp
-#include "KLRInterface.h"
+#include "LobiInterface.h"
 ...
 
-KLRInterface::stopCapturing();
+LobiInterface::recStop();
 
 ```
 
 ### 状態の取得
 
-- `bool KLMVideoCapture::hasMovie()` 未送信の録画ファイルがあるかどうかを返します。
-- `bool KLMVideoCapture::isCapturing()` 録画中かどうかを返します。
+- `bool LobiAndroidRec::hasMovie()` 未送信の録画ファイルがあるかどうかを返します。
+- `bool LobiAndroidRec::isCapturing()` 録画中かどうかを返します。
 
 <a name="5"></a>
 
@@ -406,10 +290,10 @@ KLRInterface::stopCapturing();
 **組み込み例** ：
 
 ```cpp
-#include "KLRInterface.h"
+#include "LobiInterface.h"
 ...
 
-KLRInterface::openPostViewController();
+LobiInterface::presetShare();
 ```
 
 <a name="6"></a>
@@ -421,10 +305,10 @@ KLRInterface::openPostViewController();
 **組み込み例** ：
 
 ```cpp
-#include "KLRInterface.h"
+#include "LobiInterface.h"
 ...
 
-KLRInterface::openWebViewController();
+LobiInterface::presentLobiPlay();
 ```
 
 <a name="7"></a>
@@ -436,20 +320,20 @@ KLRInterface::openWebViewController();
 LobiRecSDKでは以下のイベント発生時に`Broadcast Intent`の送信を行います。  
 適宜通知を受け取った際に処理してください。  
 
-- `com.kayac.lobi.rec.LobiRec.ACTION_MOVIE_CREATED`  
-プレイ動画情報をサーバにPOSTした際に、Extraに`com.kayac.lobi.rec.LobiRec.EXTRA_MOVIE_CREATED_URL`をキーとした[http://play.lobi.co](http://play.lobi.co)のプレビューURLを文字列で格納して通知する通知名称です。  
+- `com.kayac.lobi.libnakamap.rec.LobiRec.ACTION_MOVIE_CREATED`  
+プレイ動画情報をサーバにPOSTした際に、Extraに`com.kayac.lobi.libnakamap.rec.LobiRec.EXTRA_MOVIE_CREATED_URL`をキーとした[http://play.lobi.co](http://play.lobi.co)のプレビューURLを文字列で格納して通知する通知名称です。  
 
-- `com.kayac.lobi.rec.LobiRec.ACTION_MOVIE_CREATED_ERROR`  
+- `com.kayac.lobi.libnakamap.rec.LobiRec.ACTION_MOVIE_CREATED_ERROR`  
 プレイ動画情報をサーバにPOST中にエラーが発生した際に通知する通知名称です。  
 
-- `com.kayac.lobi.rec.LobiRec.ACTION_MOVIE_UPLOADED`  
+- `com.kayac.lobi.libnakamap.rec.LobiRec.ACTION_MOVIE_UPLOADED`  
 プレイ動画ファイルをサーバにPOSTした際に通知する通知名称です。  
 
-- `com.kayac.lobi.rec.LobiRec.ACTION_MOVIE_UPLOADED_ERROR`  
+- `com.kayac.lobi.libnakamap.rec.LobiRec.ACTION_MOVIE_UPLOADED_ERROR`  
 プレイ動画ファイルをサーバにPOST中にエラーが発生した際に通知する通知名称です。  
 
-- `com.kayac.lobi.rec.LobiRec.ACTION_FINISH_POST_VIDEO_ACTIVITY`  
-プレイ動画シェア画面(`com.kayac.lobi.rec.ui.RecPostVideoActivity`)を閉じた際に,`EXTRA_FINISH_POST_VIDEO_ACTIVITY_TRY_POST`に動画投稿を試みたかどうかをboolean型で格納して通知する通知名称です。  
+- `com.kayac.lobi.libnakamap.rec.LobiRec.ACTION_FINISH_POST_VIDEO_ACTIVITY`  
+プレイ動画シェア画面(`com.kayac.lobi.sdk.rec.activity.RecPostVideoActivity`)を閉じた際に,`EXTRA_FINISH_POST_VIDEO_ACTIVITY_TRY_POST`に動画投稿を試みたかどうかをboolean型で格納して通知する通知名称です。  
 
 <a name="8"></a>
 
@@ -465,5 +349,5 @@ apkを作成しようとした際に以下のエラーが発生する
 ```
 
 `android-support-v4.jar`が重複しています。  
-`LobiRecSDK/libs/android-support-v4.jar`を削除後再度apkを作成してください
+`Android/LobiCore/libs/android-support-v4.jar`を削除後再度apkを作成してください
 
