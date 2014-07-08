@@ -17,6 +17,7 @@
 - [FAQ](#h1-faq)
     - [すでに定義したAndroidManifest.xmlと競合する](#h2-conflict-android-manifest)
     - [録音された音の速度がおかしい](#h2-output-sampling-rate)
+    - [一部のカメラしか録画されない](#h2-camera-script-problem)
 
 
 ***************************************************************
@@ -306,3 +307,10 @@ Androidでは行わないでください。
 		AudioSettings.outputSampleRate = 44100;
         #endif
 ```
+
+<a name="h2-camera-script-problem"></a>
+
+### 一部のカメラしか録画されない
+
+`Assets/LobiSDK/Scripts/LobiRecCamera.cs`
+を録画したい全てのカメラにアタッチしてください。
