@@ -43,8 +43,3 @@ Lobi SDKのご利用はアカウント登録後、[ダッシュボード](https:
  - Rec機能の実装
    - [Unity](./Android-Implement-LobiRecSDK-Unity)
    - [Cocos2d-x](./Android-implement-LobiRecSDK-Cocos2d-x)
-
-================
-
-- [Lobi チャットの実装・導入方法(Android)](https://github.com/nakamap/docs/wiki/Android-SDK-Docs)  
-- [Lobi ランキングの実装・導入方法(Android)](./Android-LobiRankingSDK-Docs)  
