@@ -6,16 +6,14 @@
 - [インストール手順 - Android Unity](#h1-how-to-install)
 	- [Unityプロジェクトへの追加](#h2-import-unitypackage)
     - [プレハブの設置](#h2-put-prefab)
-    - [AndroidManifest.xmlの設定](#h2-set-android-manifest)
     - [動作確認](#h2-how-to-build)
-    - [リリース準備](#h2-set-client-id)
     
 - [録画機能の実装](#h1-implementaion)  
 	- [録画を開始、終了する](#h2-how-to-record)
 	- [プレイ動画の投稿画面を表示する](#h2-how-to-post)
 	- [動画一覧画面を表示する](#h2-how-to-list)
 - [FAQ](#h1-faq)
-    - [すでに定義したAndroidManifest.xmlと競合する](#h2-conflict-android-manifest)
+    - [5.3.0よりも前のLobi Rec SDKからバージョンアップしたい](#h2-transfer-530)
     - [録音された音の速度がおかしい](#h2-output-sampling-rate)
     - [一部のカメラしか録画されない](#h2-camera-script-problem)
 
@@ -40,7 +38,6 @@ RecSDK導入に関してお困りのことがありましたら、
 
 ## Android版の留意点
 
-- Rec SDK は Ranking SDK に同梱されています。
 - **初期設定では録画を無効**にし、ユーザ操作によって**有効・無効が切り替えられる**ようにしてください。
 - 端末が録画機能に対応しているかを取得（後述の`LobiRecBridge.IsSupported()`を利用）し、
   **対応しない場合はユーザが録画機能を有効にできないように**してください。
@@ -57,40 +54,12 @@ LobiRecSDKではAndroidアプリにゲーム実況録画機能を提供します
 - 動作確認端末 : [一覧](./Android-Unity-Support-Devices)  
 - 事前に用意いただくファイル・情報  
     - Lobi.unitypackage
-    - Client ID  
+    - [Client ID](https://github.com/kayac/Lobi/wiki/Android-Introduction-LobiSDK#lobi-developer-%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E7%99%BB%E9%8C%B2)
 
-### Client ID
+### Unity projectへのLobi SDKインストール
 
-Lobi SDKを利用するには、クライアントIDを用意する必要があります。  
-クライアントIDは[開発者向けページ](http://developer.lobi.co)にて取得することができます。  
-詳しくは[Lobi SDK導入までのフロー](./iOS-Introduction-LobiSDK)を参照してください。  
-
-<a name="h1-how-to-install"></a>
-
-## インストール手順 - Android Unity
-
-<a name="h2-import-unitypackage"></a>
-
-### Unityプロジェクトへの追加
-
-通常のUnityパッケージと同様に`Assets->Import Package->Custom Package...`から`Lobi.unitypackage`を選択し、インポートしてください。  
-Android Rec SDKでは以下のファイルのみを用います。  
-
-#### Assets/LobiSDK/Scenes
-
-- LobiRecScene/LobiRecScene.cs
-
-#### Assets/LobiSDK/Scripts
-
-- LobiRec.cs
-- LobiRec.prefab
-- LobiRecCamera.cs
-
-#### Assets/Plugins/Android
-
-- LobiRankingRecSDKAndroidManifest.xml
-- LobiRankingRecSDK（ディレクトリ）
-
+ - `Lobi.unitypackage`を使って、`LobiCore`と`LobiRec`のscript・pluginsをとりこみ、`AndroidManifest.xml`でclient idを設定して下さい。
+ - 詳しくは、[Unityを使ったAndroidアプリへのLobi SDK組み込み手順](https://github.com/kayac/Lobi/wiki/Android-Implement-Unity-SDK)を参照して下さい。
 
 <a name="h2-put-prefab"></a>
 
@@ -100,16 +69,6 @@ Android Rec SDKでは以下のファイルのみを用います。
 
 録画機能を操作するサンプルのGUIも用意してあります。
 `LobiRecScene/LobiRecScene.cs`をメインカメラなどにアタッチしてください。
-
-<a name="h2-set-android-manifest"></a>
-
-### AndroidManifest.xmlの設定
-
-Unityプロジェクトの`Assets/Plugins/Android`内に`AndroidManifest.xml`がない場合は、
-`LobiRankingRecSDKAndroidManifest.xml`を`AndroidManifest.xml`に名前変更してください。
-
-すでに`Assets/Plugins/Android`内に`AndroidManifest.xml`がある場合は、
-[すでに定義したAndroidManifest.xmlと競合する](#h2-conflict-android-manifest)をご覧になってください。
 
 <a name="h2-how-to-build"></a>
 
@@ -125,38 +84,6 @@ Unityプロジェクトの`Assets/Plugins/Android`内に`AndroidManifest.xml`が
 > **公開** されますので、ご注意ください。
 
 <a name="h2-set-client-id"></a>
-
-### リリース準備
-
-#### クライアントIDの設定
-
-`Assets/Plugins/Android/LobiRankingRecSDK`内の`AndroidManifest.xml`には、
-サンプル用のクライアントIDが設定されています。
-以下の2箇所を取得したクライアントIDで置き換えてください。
-
-```xml
-    <application>
-        <!-- Client ID を設定してください。-->
-        <meta-data android:value="f92bd261db0bf4a1cf277fcee37d26d07d1e06ec" android:name="client_id" />
-        <activity
-            android:name="com.kayac.lobi.ranking.sdk.activity.RankingActivity" >
-            <intent-filter>
-                <!-- Client ID を設定してください。-->
-                <data android:scheme="nakamapapp-f92bd261db0bf4a1cf277fcee37d26d07d1e06ec" />
-```
-
-> **NOTE**  
-> クライアントIDを置き換えた後は、アプリを **アンインストール** してからインストールし直してください。
-
-#### 基本ユーザ名の設定
-
-名前を指定せずにアカウントを作成する場合、基本ユーザ名を元にして名前が設定されます。
-
-```xml
-    <application>
-        <!-- 基本ユーザ名 を設定してください。 -->
-        <meta-data android:value="account base name" android:name="account_base_name" />
-```
 
 <a name="h1-implementaion"></a>
 
@@ -245,55 +172,12 @@ public class RecWrapper : object {
 
 ## FAQ
 
-<a name="h2-conflict-android-manifest"></a>
+<a name="h2-transfer-530"></a>
 
-### すでに定義したAndroidManifest.xmlと競合する
+### 5.3.0よりも前のLobi Rec SDKからバージョンアップしたい
 
-すでに`Assets/Plugins/Android`直下に`AndroidManifest.xml`がある場合は、
-以下の手順によって競合を解消する必要があります。
-
-まず、その`AndroidManifest.xml`を開いて
-`<application>`コンポーネントの`android:name`属性を検索してください。
-
-```xml
-    <application
-        android:name="com.my.plugin.MyApplication"
-        ... >
-```
-
-`android:name`属性の記述がない場合は、以下のように変更することで競合を解消できます。
-
-```xml
-    <application
-        android:name="com.kayac.lobi.ranking.sdk.utils.LobiRankingSDKApplication"
-        ... >
-```
-
-すでに`android:name`属性が定義されている場合は、Applicationの競合を解消する必要があります。
-
-本SDKではAndroidアプリに1つしか定義できない「Applicationクラス」を用いて初期化処理を行います。
-すでに利用しているApplicationの処理の中に、本SDKの初期化処理を追加してください。
-
-`android:name`属性に該当するApplicationクラス内のonCreate内に以下の処理を追記してください。
-
-```java
-import com.kayac.lobi.ranking.sdk.unity.LobiBridge;
-
-public class MyApplication extends Application {
-
-        @Override
-        public void onCreate() {
-                super.onCreate();
-                // 本SDKの初期化処理
-                LobiBridge.init(this);
-                
-                // その他の処理
-                // ...
-        }
-        // ...
-}
-```
-
+ - [移行ガイド](https://github.com/kayac/Lobi/wiki/transfer-5.3.0)を参考にして下さい。
+ - 古いAssetsの削除・古い`AndroidManifest.xml`の削除、などが必要です。
 
 <a name="h2-output-sampling-rate"></a>
 
