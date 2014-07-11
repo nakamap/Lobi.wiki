@@ -5,7 +5,6 @@
 - [Cocos2d 導入準備](#1)
 - [Xcodeプロジェクトへのライブラリ追加・プロジェクト設定](#2)
 - [プログラムの実装 - Lobi Rec初期化処理](#3)
-- [プログラムの実装 - 録画コードの挿入](#4)
 - [プログラムの実装 - 録画開始/終了](#5)
 - [プログラムの実装 - プレイ動画シェア画面](#6)
 - [プログラムの実装 - リプレイ動画一覧画面](#7)
@@ -33,23 +32,13 @@ LobiRecフレームワークではiOSアプリにゲーム実況録画機能を�
     - LobiRecフレームワーク・バンドル
     - Client ID
 
+### 導入に必要な資材 
 
-### LobiRecフレームワーク構成  
-
-LobiRecフレームワークは以下のファイル群で構成されています。  
-
-#### フレームワークファイル
 - LobiRec.framework  
-LobiRecのプログラムを含むフレームワーク本体  
-
-#### ヘッダーファイル
-- LobiRec.h (LobiRecフレームワーク同梱)
-
-#### バンドルファイル
 - LobiRec.bundle  
-LobiRecの画像ファイルやローカライズファイル含む、素材をまとめたファイルです。  
-
-### Client ID
+- LobiCore.framework
+- LobiCore.bundle
+- Client ID
 
 Lobi SDKを利用するには、クライアントIDを用意する必要があります。  
 クライアントIDは[開発者向けページ](http://developer.lobi.co)にて取得することができます。  
@@ -60,10 +49,10 @@ Lobi SDKを利用するには、クライアントIDを用意する必要があ�
 ## Xcodeプロジェクトへのフレームワーク追加・プロジェクト設定
 
 - [LobiCoreフレームワークの追加](#2.1)
-- [Other Linker Flags の設定](#2.2)
+- [LobiRecフレームワークの追加](#2.2)
 - [Info.plistの設定](#2.3)
-- [LobiRecフレームワークの追加](#2.4)
-- [依存ライブラリの追加](#2.5)  
+- [依存ライブラリの追加](#2.4)  
+
 
 <a name="2.1"></a>
 
@@ -74,14 +63,13 @@ LobiCore.framework、LobiCore.bundleをファイルシステムからドラッ�
 
 ![](images/modularize/common01.png)  
 
-
 <a name="2.2"></a>
- 
-### Other Linker Flags の設定
 
-TARGETSの設定 -> Build SettingsのOther Linker Flags に`-ObjC`が無ければ追加してください。  
+### LobiRecフレームワークの追加
 
-![](images/modularize/common02.png)  
+LobiRec.framework、LobiRec.bundleをファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
+
+![](images/modularize/rec-common02.png)  
 
 <a name="2.3"></a>
 
@@ -95,15 +83,6 @@ Lobi本体アプリへのアカウントの接続やアプリ間連携のため�
 
 
 <a name="2.4"></a>
-
-### LobiRecフレームワークの追加
-
-LobiRec.framework、LobiRec.bundleをファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
-
-![](images/modularize/rec-common02.png)  
-
-
-<a name="2.5"></a>
 
 ### 依存ライブラリの追加
 
@@ -121,11 +100,6 @@ LobiRec.framework、LobiRec.bundleをファイルシステムからドラッグ�
 - AudioToolbox.framework (optional)
 - AssetsLibrary.framework (optional)
 - UIKit.framework (optional)
-
-
-追加後のライブラリは以下のイメージになります。  
-
-![](images/modularize/rec-common01.png)  
 
 
 <a name="3"></a>
@@ -153,6 +127,8 @@ AppDelegateの`application:didFinishLaunchingWithOptions:`メソッドに以下�
 ```objectivec
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
+
+  // LobiSDKの初期化設定
 	[LobiCore setupClientId:@"クライアントID" accountBaseName:@"デフォルトのユーザ名"];
 
 ```  
@@ -190,7 +166,11 @@ AppDelegateの`application:didFinishLaunchingWithOptions:`メソッドに以下�
 	// Create a Navigation Controller with the Director
 	navController_ = [[MyNavigationController alloc] initWithRootViewController:director_];
 	navController_.navigationBarHidden = YES;
-    [LobiCore setRootViewController:navController_];
+  
+
+  // navController_をrootViewControllerとして利用する。
+  [LobiCore setRootViewController:navController_];
+
 
 	// for rotation and other messages
 	[director_ setDelegate:navController_];
@@ -229,176 +209,53 @@ URLスキームによるイベントをハンドルするため、AppDelegateに
 
 ![](images/modularize/common05.png)  
 
+- safariから"nakamapapp-<クライアントID>://"にアクセスするとアプリが起動することを確認して下さい。
+
 <a name="3.4"></a>
 
-### 処理の確認
+### 処理の確認・録画チェック
 
-LobiRecSDKの組み込むための最小限の実装は以上です。次のことが正しく実行されることを確認してください。  
+- clientIdの設定
+- viewControllerの設定
+- URLスキームの設定
 
-- safariから"nakamapapp-<クライアントID>://"にアクセスするとアプリが起動すること。
+以上を設定後、録画開始、終了のテストコードを設定し録画されることを確認します。
 
-<a name="4"></a>
-
-## プログラムの実装 - 録画コードの挿入
-
-- [CCES2Rendererクラスの確認](#4.1)
-- [LobiRecのimport](#4.2)
-- [createFramebufferメソッドの実装](#4.3)
-
-<a name="4.1"></a>
-
-### CCES2Rendererクラスの確認
-
-`CCES2Renderer`クラスへの実装 (録画を実行するためのコードを挿入)  
-![](images/modularize/rec-common03.png)  
-
-<a name="4.2"></a>
-
-### LobiRecのimport
-
-`<LobiRec/LobiRec.h>`をインポートします。  
-
-```objectivec
-#import <LobiRec/LobiRec.h>
-```  
-
-<a name="4.3"></a>
-
-### createFramebufferメソッドの実装
-
-`CCES2Renderer`の初期化で作られるフレームバッファ`_defaultFramebuffer`を  
-`LobiRec`クラスの  
-`+ (void)createFramebuffer:(GLuint)framebufferRef`  
-のパラメータに渡します。  
-
-`CCES2Renderer`クラスの以下のメソッドに実装してください。
-
-```objectivec
-// Create an OpenGL ES 2.0 context
-- (id) initWithDepthFormat:(unsigned int)depthFormat
-           withPixelFormat:(unsigned int)pixelFormat
-            withSharegroup:(EAGLSharegroup *)sharegroup
-         withMultiSampling:(BOOL)multiSampling
-       withNumberOfSamples:(unsigned int)requestedSamples
+```
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-    self = [super init];
-    if (self)
-    {
-/// 中略 ...
-        [LobiRec createFramebuffer:_defaultFramebuffer];
-
-		CHECK_GL_ERROR_DEBUG();
-    }
-
-    return self;
-}
-```  
-
-![](images/modularize/rec-common04.png)
-
-----
-
-- [CCGLViewクラスの確認](#4.4)
-- [LobiRecのimport](#4.5)
-- [setCurrentContextメソッドの実装](#4.6)
-- [prepareFrameメソッドの実装](#4.7)
-- [appendFrameメソッドの実装](#4.8)
-
-<a name="4.4"></a>
-
-### CCGLViewクラスの確認
-
-`CCGLView`クラスへの実装 (録画を実行するためのコードを挿入)  
-
-![](images/rec/CCGLView_file.png)
-
-<a name="4.5"></a>
-
-### LobiRecのimport
-
-`<LobiRec/LobiRec.h>`をインポートします。
-
-```objectivec
-#import <LobiRec/LobiRec.h>
-```  
-
-<a name="4.6"></a>
-
-### setCurrentContextメソッドの実装
-
-`CCES2Renderer`クラスが持つ `EAGLContext *context` と `CCGLView` のviewインスタンスを  
-`LobiRec`クラスの  
-`- (void)setCurrentContext:(EAGLContext*)context withGLView:(UIView*)glView`  
-に渡します。  
-
-`CCGLView`クラスの以下のメソッドに実装してください。  
-
-```objectivec
--(BOOL) setupSurfaceWithSharegroup:(EAGLSharegroup*)sharegroup
-{
-/// 中略 ...
-	if (!_renderer)
-		return NO;
-
-	_context = [_renderer context];
-
-	_discardFramebufferSupported = [[CCConfiguration sharedConfiguration] supportsDiscardFramebuffer];
-
-    [LobiRec setCurrentContext:_context withGLView:self];
-
-	CHECK_GL_ERROR_DEBUG();
-
-	return YES;
-}
-```  
-
-![](images/modularize/rec-common10.png)  
-
-<a name="4.7"></a>
-
-### prepareFrameメソッドの実装
-
-`[_context presentRenderbuffer:GL_RENDERBUFFER]`の直前に  
-`LobiRec`クラスの  
-`- (BOOL)prepareFrame`を挿入します。
-
-<a name="4.8"></a>
-
-### appendFrameメソッドの実装
-
-`[_context presentRenderbuffer:GL_RENDERBUFFER]`の直後に  
-`LobiRec`クラスの  
-`- (BOOL)appendFrame:(GLuint)framebufferRef`を挿入します。
-
-`CCGLView`クラスの以下のメソッドに実装してください。  
-
-```objectivec
-- (void) swapBuffers
-{
-	// IMPORTANT:
-	// - preconditions
-	//	-> _context MUST be the OpenGL context
-	//	-> renderbuffer_ must be the the RENDER BUFFER
-
-/// 中略 ...
-
-    [LobiRec prepareFrame];
+    // 冒頭に記述してください。
+    // クライアントID、アカウント名の設定
+    [LobiCore setupClientId:@"<clientId>" accountBaseName:@"<kayac>"];
     
-	if(![_context presentRenderbuffer:GL_RENDERBUFFER])
-		CCLOG(@"cocos2d: Failed to swap renderbuffer in %s\n", __FUNCTION__);
-
-    [LobiRec appendFrame:[_renderer defaultFrameBuffer]];
-
-	// We can safely re-bind the framebuffer here, since this will be the
-	// 1st instruction of the new main loop
-	if( _multiSampling )
-		glBindFramebuffer(GL_FRAMEBUFFER, [_renderer msaaFrameBuffer]);
-
-	CHECK_GL_ERROR_DEBUG();
+    
+    // cocos2dのゲームの画面初期化・・・
+    
+    
+    // 処理の最後に記述してください。
+    // viewControllerの設定
+    [LobiCore setRootViewController:navController_];
+    
+    // 録画開始
+    [LobiRec startCapturing];
+    
+    // 10秒後録画停止。ポスト画面を開きます。
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(10 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        [LobiRec stopCapturingWithHandler:^{
+            [LobiRec presentLobiPostWithTitle:@"キタコレ"
+                               postDescrition:@"まじキタコレ"
+                                    postScore:100
+                                 postCategory:@""
+                               prepareHandler:^{
+                                   [[CCDirector sharedDirector] stopAnimation];
+                               } afterHandler:^{
+                                   [[CCDirector sharedDirector] startAnimation];
+                               }];
+        }];
+    });
+    return YES;
 }
-```  
-
-![](images/modularize/rec-common11.png)  
+```
 
 <a name="5"></a>
 
@@ -498,7 +355,6 @@ CCMenuItem *postVideo = [CCMenuItemFont itemWithString:@"動画シェア" block:
                        postDescrition:postDescriotion
                             postScore:100
                          postCategory:@""
-                    hidePostAnotation:NO
                        prepareHandler:^{
                            [[CCDirector sharedDirector] stopAnimation];
                        } afterHandler:^{
@@ -514,7 +370,6 @@ CCMenuItem *postVideo = [CCMenuItemFont itemWithString:@"動画シェア" block:
                   postDescrition:(NSString *)postDescrition
                        postScore:(int64_t)postScore
                     postCategory:(NSString *)postCategory
-               hidePostAnotation:(BOOL)hidePostAnotation
                   prepareHandler:(void(^)(void))prepareHandler
                     afterHandler:(void(^)(void))afterHandler;
 ```  
