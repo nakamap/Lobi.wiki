@@ -43,22 +43,13 @@ LobiRecフレームワークではiOSアプリにゲーム実況録画機能を�
     - LobiRecフレームワーク・バンドル
     - Client ID
 
-### LobiRecフレームワーク構成  
+### 導入に必要な資材 
 
-LobiRecフレームワークは以下のファイル群で構成されています。  
-
-#### フレームワークファイル
 - LobiRec.framework  
-LobiRecのプログラムを含むフレームワーク本体  
-
-#### ヘッダーファイル
-- LobiRec.h (LobiRecフレームワーク同梱)
-
-#### バンドルファイル
 - LobiRec.bundle  
-LobiRecの画像ファイルやローカライズファイル含む、素材をまとめたファイルです。  
-
-### Client ID
+- LobiCore.framework
+- LobiCore.bundle
+- Client ID
 
 Lobi SDKを利用するには、クライアントIDを用意する必要があります。  
 クライアントIDは[開発者向けページ](http://developer.lobi.co)にて取得することができます。  
@@ -71,31 +62,11 @@ Lobi SDKを利用するには、クライアントIDを用意する必要があ�
 ### Unitypackageの構成
 
 - Lobi.unitypackage  
+
 LobiSDKとUnityプログラムとの連携を行うためのファイルが格納されたUnityパッケージです。  
+全てのフレームワークはLobiCoreに依存するため、LobiCore*を含めてください。  
 
-以下のファイルが含まれます。
-
-- Plugins/iOS/LobiCoreCommon.h
-- Plugins/iOS/LobiCoreAPICommon.h
-- Plugins/iOS/LobiCoreAPICommon.m
-- Plugins/iOS/LobiCoreBridge.h
-- Plugins/iOS/LobiCoreBridge.m
-- Plugins/iOS/LobiCoreAPIBridge.m
-- Plugins/iOS/LobiChatBridge.m
-- Plugins/iOS/LobiRecBridge.m
-- Plugins/iOS/LobiRankingBridge.m
-- Scripts/LobiCoreBridge.cs
-- Scripts/LobiCoreAPIBridge.cs
-- Scripts/LobiChatBridge.cs
-- Scripts/LobiChatAPIBridge.cs
-- Scripts/LobiRankingBridge.cs
-- Scripts/LobiRankingAPIBridge.cs
-- Scripts/LobiRecBridge.cs
-- Scripts/LobiRecAPIBridge.cs
-
-各フレームワークに必要なコードを使用してください。全てのフレームワークはLobiCoreに依存するため、LobiCore*を含めてください。
-
-（例）LobiRecフレームワークを利用する場合に必要なコード
+（例）LobiRecフレームワークを利用する場合に必要なコード  
 
 ```
 - Plugins/iOS/LobiCoreCommon.h
@@ -109,67 +80,16 @@ LobiSDKとUnityプログラムとの連携を行うためのファイルが格�
 - Scripts/LobiCoreAPIBridge.cs
 - Scripts/LobiRecBridge.cs
 - Scripts/LobiRecAPIBridge.cs
+- Scripts/LobiRec.cs
+- Scripts/LobiRec.prefab
+- Scripts/LobiRecCamera.cs
 ```
-
-（例）Lobiチャットフレームワークを利用する場合に必要なコード
-
-```
-- Plugins/iOS/LobiCoreCommon.h
-- Plugins/iOS/LobiCoreAPICommon.h
-- Plugins/iOS/LobiCoreAPICommon.m
-- Plugins/iOS/LobiCoreBridge.h
-- Plugins/iOS/LobiCoreBridge.m
-- Plugins/iOS/LobiCoreAPIBridge.m
-- Plugins/iOS/LobiChatBridge.m
-- Scripts/LobiCoreBridge.cs
-- Scripts/LobiCoreAPIBridge.cs
-- Scripts/LobiChatBridge.cs
-- Scripts/LobiChatAPIBridge.cs
-```
-
-（例）Lobiランキングフレームワークを利用する場合に必要なコード
-
-```
-- Plugins/iOS/LobiCoreCommon.h
-- Plugins/iOS/LobiCoreAPICommon.h
-- Plugins/iOS/LobiCoreAPICommon.m
-- Plugins/iOS/LobiCoreBridge.h
-- Plugins/iOS/LobiCoreBridge.m
-- Plugins/iOS/LobiCoreAPIBridge.m
-- Plugins/iOS/LobiRankingBridge.m
-- Scripts/LobiCoreBridge.cs
-- Scripts/LobiCoreAPIBridge.cs
-- Scripts/LobiRankingBridge.cs
-- Scripts/LobiRankingAPIBridge.cs
-```
-
 
 <a name="2.1"></a>
 
 ### Unityプロジェクトへの追加
 
 通常のUnityパッケージと同様に`Assets->Import Package->Custom Package...`から`Lobi.unitypackage`を選択し、インポートしてください。  
-
-<a name="2.2"></a>
-
-### AudioSettings.outputSampleRateの設定
-
-アプリの起動時に `AudioSettings.outputSampleRate = 44100` が行われるように以下のコードを記述してください。  
-
-```csharp
-
-public class Sample : MonoBehaviour {
-	// Use this for initialization
-	void Start () {
-		// Lobi Rec SDK を使用する際は起動時に以下の設定を必ず行ってください。
-        #if UNITY_IOS || UNITY_IPHONE
-		AudioSettings.outputSampleRate = 44100;
-        #endif
-	}
-
-```
-
-
 <a name="2.3"></a>
 
 ### 録画コードの実装
@@ -266,14 +186,6 @@ LobiCore.framework、LobiCore.bundleをファイルシステムからドラッ�
 
 ![](images/modularize/common01.png)  
 
-<a name="2.8"></a>
- 
-### Other Linker Flags の設定
-
-TARGETSの設定 -> Build SettingsのOther Linker Flags に`-ObjC`が無ければ追加してください。  
-
-![](images/modularize/common02.png)  
-
 <a name="2.9"></a>
 
 ### Info.plistの設定
@@ -292,7 +204,6 @@ Lobi本体アプリへのアカウントの接続やアプリ間連携のため�
 LobiRec.framework、LobiRec.bundleをファイルシステムからドラッグしてXcodeプロジェクトに追加します。  
 
 ![](images/modularize/rec-common02.png)  
-
 
 <a name="2.11"></a>
 
@@ -347,11 +258,14 @@ UnityのViewControllerを取得、また、Lobi SDKを初期化をするため�
 
 - (BOOL)application:(UIApplication*)application didFinishLaunchingWithOptions:(NSDictionary*)launchOptions
 {
-    // UnityのViewControllerを取得する 
+    // UnityのViewControllerを設定する 
     LobiCore_set_root_view_controller_func(UnityGetGLViewController);
 
-    // UnityPause関数を取得する
+    // UnityPause関数を設定する
     LobiRec_set_unity_pause_func(UnityPause);
+
+    // UnityGLViewを設定する
+	LobiRec_set_unity_gl_view(UnityGetGLView);
 
     // 初期化を行う
     [LobiCore setupClientId:@"<クライアントID>"
@@ -385,152 +299,6 @@ LobiSDKにサインアップする際のデフォルトのユーザー名とな�
 
 - LobiAPIクラスを利用してAPIを利用する
 - LobiCore / LobiChat / LobiRec / LobiRankingが提供するviewを表示する、機能を利用する
-
-<a name="4"></a>
-
-## プログラムの実装 - Lobi Rec SDK録画処理
-
-動画をキャプチャする為に`Classes/Unity/GlesHelper.mm`に**LobiRec**の処理を挿入してください
-
-- `setCurrentContext:withGLView:` メソッド
-- `createFramebuffer:` メソッド
-- `activeFramebufferCallback` プロパティ
-- `isCapturing` プロパティ
-- `appendFrame:` メソッド
-- `prepareFrame` メソッド
-
-の挿入を行います。
-
-```objectivec
-
-#include <OpenGLES/ES1/gl.h>
-#include <OpenGLES/ES1/glext.h>
-#include <OpenGLES/ES2/glext.h>
-
-#include <stdio.h>
-
-#include "GlesHelper.h"
-#include "EAGLContextHelper.h"
-
-#include "iPhone_Profiler.h"
-
-// Lobi用にヘッダをインポートする
-#import "iPhone_View.h"
-#import <LobiRec/LobiRec.h>
-
-...
-
-void CreateUnityRenderBuffers(UnityRenderingSurface* surface)
-{
-	extern void* UnityCreateUpdateExternalColorSurface(int api, void* surf, unsigned texid, unsigned rbid, int width, int height, bool is32bit);
-	extern void* UnityCreateUpdateExternalDepthSurface(int api, void* surf, unsigned texid, unsigned rbid, int width, int height, bool is24bit);
-
-	int w 	= surface->targetW;
-	int h 	= surface->targetH;
-	int api = surface->context.API;
-
-	unsigned texid = 0, rbid = 0;
-
-	if(surface->msaaFB)			rbid  = surface->msaaColorRB;
-	else if(surface->targetFB)	texid = surface->targetColorRT;
-	else						rbid  = surface->systemColorRB;
-
-	surface->unityColorBuffer = UnityCreateUpdateExternalColorSurface(api, surface->unityColorBuffer, texid, rbid, w, h, surface->use32bitColor);
-	surface->unityDepthBuffer = UnityCreateUpdateExternalDepthSurface(api, surface->unityDepthBuffer, 0, surface->depthRB, w, h, surface->use24bitDepth);
-
-    // コンテキスト及びフレームバッファを設定する
-    [LobiRec setCurrentContext:surface->context withGLView:UnityGetGLView()];
-    [LobiRec createFramebuffer:surface->systemFB];
-    [LobiRec sharedInstance].activeFramebufferCallback = ^(GLuint activeFramebuffer){
-        gDefaultFBO = activeFramebuffer;
-    };
-}
-
-...
-
-void PreparePresentRenderingSurface(UnityRenderingSurface* surface, EAGLContext* mainContext)
-{
-    // 録画中かどうか取得する
-    BOOL isCapturing = [LobiRec sharedInstance].isCapturing;
-
-	{
-		EAGLContextSetCurrentAutoRestore autorestore(surface->context);
-
-	#if GL_APPLE_framebuffer_multisample
-		if(surface->msaaSamples > 1 && _supportsMSAA)
-		{
-			Profiler_StartMSAAResolve();
-
-			GLuint targetFB = surface->targetFB ? surface->targetFB : surface->systemFB;
-
-			GLES_CHK(glBindFramebufferOES(GL_READ_FRAMEBUFFER_APPLE, surface->msaaFB));
-			GLES_CHK(glBindFramebufferOES(GL_DRAW_FRAMEBUFFER_APPLE, targetFB));
-			GLES_CHK(glResolveMultisampleFramebufferAPPLE());
-
-			Profiler_EndMSAAResolve();
-		}
-	#endif
-
-		if(surface->allowScreenshot && UnityIsCaptureScreenshotRequested())
-		{
-			GLint targetFB = surface->targetFB ? surface->targetFB : surface->systemFB;
-			GLES_CHK(glBindFramebufferOES(GL_FRAMEBUFFER_OES, targetFB));
-			UnityCaptureScreenshot();
-		}
-	}
-
-	if(surface->targetColorRT)
-	{
-		// shaders are bound to context
-		EAGLContextSetCurrentAutoRestore autorestore(mainContext);
-
-		gDefaultFBO = surface->systemFB;
-		GLES_CHK(glBindFramebufferOES(GL_FRAMEBUFFER_OES, gDefaultFBO));
-		UnityBlitToSystemFB(surface->targetColorRT, surface->targetW, surface->targetH, surface->systemW, surface->systemH);
-	}
-    // 録画フレームを追加する
-    else {
-        [LobiRec appendFrame:surface->systemFB];
-    }
-    
-#if GL_EXT_discard_framebuffer
-	// if(_supportsDiscard)
-    if(!isCapturing && _supportsDiscard)    // 条件に録画中かどうかを追加する
-	{
-		EAGLContextSetCurrentAutoRestore autorestore(surface->context);
-
-		GLenum	discardAttach[] = {GL_COLOR_ATTACHMENT0_OES, GL_DEPTH_ATTACHMENT_OES, GL_STENCIL_ATTACHMENT_OES};
-
-		if(surface->msaaFB)
-			GLES_CHK(glDiscardFramebufferEXT(GL_READ_FRAMEBUFFER_APPLE, 3, discardAttach));
-
-		if(surface->targetFB)
-		{
-			GLES_CHK(glBindFramebufferOES(GL_FRAMEBUFFER_OES, surface->targetFB));
-			GLES_CHK(glDiscardFramebufferEXT(GL_FRAMEBUFFER_OES, 3, discardAttach));
-		}
-
-		GLES_CHK(glBindFramebufferOES(GL_FRAMEBUFFER_OES, surface->systemFB));
-		GLES_CHK(glDiscardFramebufferEXT(GL_FRAMEBUFFER_OES, 2, &discardAttach[1]));
-	}
-#endif
-}
-
-void SetupUnityDefaultFBO(UnityRenderingSurface* surface)
-{
-	extern GLint gDefaultFBO;
-	if(surface->msaaFB)			gDefaultFBO = surface->msaaFB;
-	else if(surface->targetFB)	gDefaultFBO = surface->targetFB;
-	else						gDefaultFBO = surface->systemFB;
-
-	GLES_CHK(glBindFramebufferOES(GL_FRAMEBUFFER_OES, gDefaultFBO));
-    // 録画フレームの準備を行う
-    [LobiRec prepareFrame];
-}
-
-...
-
-```
 
 <a name="6"></a>
 
