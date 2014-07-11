@@ -10,11 +10,13 @@
 	- [プレイ動画シェア画面表示コードの実装](#2.4)
 	- [動画一覧画面表示コードの実装](#2.5)
 	- [Xcodeプロジェクトの出力](#2.6)
-	- [Xcodeプロジェクトへの追加](#2.7)
-	- [Other Linker Flags の設定](#2.8)
-	- [Info.plistの設定](#2.9)
-	- [LobiRecフレームワークの追加](#2.10)
-	- [依存ライブラリの追加](#2.11)
+	- [Xcodeプロジェクトの自動設定](#2.7)
+	- [テストボタンの表示](#2.8)
+	- [Xcodeプロジェクトへの追加](#2.9)
+	- [Other Linker Flags の設定](#2.10)
+	- [Info.plistの設定](#2.11)
+	- [LobiRecフレームワークの追加](#2.12)
+	- [依存ライブラリの追加](#2.13)
 - [プログラムの実装 - Lobi SDK初期化処理](#3)
 - [プログラムの実装 - Lobi Rec SDK録画処理](#4)
 - [プログラムの実装 - 通知のハンドリング](#5)
@@ -257,6 +259,38 @@ public class RecWrapper : object {
 
 <a name="2.7"></a>
 
+### Xcodeプロジェクトの自動設定
+Unityメニューの [Edit]-[Lobi Settings] を選択すると、Inspector に Lobi設定画面が表示されます。
+
+![](images/modularize/unity-inspector.png)
+
+「1) cliendID、accountBaseName」を入力し、「2) [iOS enabled]」
+のチェックをオンにしてXcodeプロジェクトを出力すると、後述の「Xcodeプロジェクトへの追加」〜「プログラムの実装 - Lobi SDK初期化処理」の設定が自動で実行されます。
+
+ただし、「LobiRecフレームワークの追加」の自動実行には、事前にUnityプロジェクトの"Assets/Plugins/Lobi/iOS"へ必要なbundleファイルとframeworkファイル（REC SDKの場合は、LobiCore.framework、LobiCore.bundle、LobiRec.framework、LobiRec.bundle）をインポートする必要があります。
+
+- `clientID` (必須)  
+開発者向けページ([http://developer.lobi.co](http://developer.lobi.co))から取得したIDを指定してください。
+
+- `accountBaseName` (必須)  
+LobiSDKにサインアップする際のデフォルトのユーザー名となります。  
+ユーザー名が重複している場合には自動的に異なるユーザー名に変更されます。  
+例えば、`accountBaseName`を"勇者"とした場合、ユーザー名は"勇者1", "勇者2", "勇者3" ...となります。  
+製作アプリにアカウントの概念が存在する場合、そのアカウント名を`accountBaseName`とすることを推奨します。  
+アカウントの概念が存在しない場合には固定値を入れることも可能です。 
+
+
+
+<a name="2.8"></a>
+
+### テストボタンの表示
+
+Lobi設定画面の「3) [Enable test buttons]」のチェックをオンにし、シーンに"Assets/LobiSDK/Scripts/LobiTestButton"プレハブを配置した状態でXcodeプロジェクトを出力すると、ゲーム画面にLobiテスト用のボタンが表示されます。
+
+![](images/modularize/unity-test.png)
+
+<a name="2.9"></a>
+
 ### Xcodeプロジェクトへの追加
 
 #### LobiCoreフレームワークの追加
@@ -266,7 +300,7 @@ LobiCore.framework、LobiCore.bundleをファイルシステムからドラッ�
 
 ![](images/modularize/common01.png)  
 
-<a name="2.8"></a>
+<a name="2.10"></a>
  
 ### Other Linker Flags の設定
 
@@ -274,7 +308,7 @@ TARGETSの設定 -> Build SettingsのOther Linker Flags に`-ObjC`が無けれ�
 
 ![](images/modularize/common02.png)  
 
-<a name="2.9"></a>
+<a name="2.11"></a>
 
 ### Info.plistの設定
 
@@ -285,7 +319,7 @@ Lobi本体アプリへのアカウントの接続やアプリ間連携のため�
 ![](images/modularize/common03.png)  
 
 
-<a name="2.10"></a>
+<a name="2.12"></a>
 
 ### LobiRecフレームワークの追加
 
@@ -294,7 +328,7 @@ LobiRec.framework、LobiRec.bundleをファイルシステムからドラッグ�
 ![](images/modularize/rec-common02.png)  
 
 
-<a name="2.11"></a>
+<a name="2.13"></a>
 
 ### 依存ライブラリの追加
 
