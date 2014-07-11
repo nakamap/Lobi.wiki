@@ -1,5 +1,7 @@
 # Unity Lobi Rec SDK 導入手順書
 
+- [LobiSDK v5.2以前をご利用の場合](./iOS-Implement-LobiRecSDK-Unity-5-2)  
+
 ![](images/modularize/rec-common14.png)  
 
 - [Unity 導入準備](#1)
@@ -18,7 +20,6 @@
 
 ## 事前にお読みください
 
-- [LobiSDK v5.2以前をご利用の場合](./iOS-Implement-LobiRecSDK-Unity-5-2)
 - [Lobi Recでできる事](./About-LobiRecSDK)
 - [Lobi SDK導入までのフロー](./iOS-Introduction-LobiSDK)  
 

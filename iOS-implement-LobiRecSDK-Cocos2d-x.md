@@ -1,6 +1,9 @@
 # Cocos2d-x Lobi Rec SDK 導入手順書
 
+- [LobiSDK v5.2以前をご利用の場合](./iOS-implement-LobiRecSDK-Cocos2d-x-5-2)
+
 ![](images/modularize/rec-common09.png)  
+
 
 - [Cocos2d-x 導入準備](#1)
 - [Xcodeプロジェクトへのライブラリ追加・プロジェクト設定](#2)
@@ -17,7 +20,6 @@
 
 ## 事前にお読みください
 
-- [LobiSDK v5.2以前をご利用の場合](./iOS-implement-LobiRecSDK-Cocos2d-x-5-2)
 - [Lobi Recでできる事](./About-LobiRecSDK)
 - [Lobi SDK導入までのフロー](./iOS-Introduction-LobiSDK)  
 <a name="1"></a>
