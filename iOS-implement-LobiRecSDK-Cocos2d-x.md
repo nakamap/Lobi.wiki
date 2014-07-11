@@ -17,6 +17,7 @@
 
 ## 事前にお読みください
 
+- [LobiSDK v5.2以前をご利用の場合](./iOS-implement-LobiRecSDK-Cocos2d-x-5-2)
 - [Lobi Recでできる事](./About-LobiRecSDK)
 - [Lobi SDK導入までのフロー](./iOS-Introduction-LobiSDK)  
 <a name="1"></a>
