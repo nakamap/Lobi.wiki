@@ -85,5 +85,5 @@ Android版SDKでは、[developer登録の際に作成した](Android-Introductio
 ```
 
 ## 各種機能の実装
- - [Chat機能の実装(Android/Unity)](./Android-Implement-LobiChatSDK-Unity)                                      
- - [Rec機能の実装(Anroid/Unity)](./Android-Implement-LobiRecSDK-Unity)
+ - [Chat機能の実装 (Android / Unity)](./Android-Implement-LobiChatSDK-Unity)                                      
+ - [Rec機能の実装 (Anroid / Unity)](./Android-Implement-LobiRecSDK-Unity)
