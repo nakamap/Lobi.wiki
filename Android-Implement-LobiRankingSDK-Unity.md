@@ -3,7 +3,7 @@
 ![](images/modularize/rec-common14.png)  
 
 ## 事前にお読みください
-
+- [Android Lobi SDK導入までのフロー](./Android-Introduction-LobiSDK)
 - [Unityを使ったAndroidアプリへのLobi SDK組み込み手順](./Android-Implement-Unity-SDK)
 
 <a name="1"></a>
