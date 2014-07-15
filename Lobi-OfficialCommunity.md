@@ -13,7 +13,7 @@
 
 #### iOSの実装サンプル
 
-```
+```objectivec
 - (void)openOfficialCommunity
 {
 
@@ -37,12 +37,36 @@
 
 #### Androidの実装サンプル
 
-```
+```java
+// Lobiチームよりご案内した<カテゴリId>を設定してください。
+private static final String LOBI_CATEGORY_ID = "<カテゴリId>";
+
+public static void openOfficialCommunity(Context context) {
+    PackageManager packageManager = context.getPackageManager();
+    Intent launchIntent = packageManager.getLaunchIntentForPackage("com.kayac.nakamap");
+
+    final String uri;
+    if (launchIntent == null) {
+        // Lobi is not installed
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.ICE_CREAM_SANDWICH) {
+            // Lobi Web supports Android 4.0 and newer
+            uri = "https://web.lobi.co/category/%s";
+        } else {
+            uri = "https://lobi.co/sp/official/%s";
+        }
+    } else {
+        // Lobi is installed
+        uri = "lobi://public_groups_tree?category=%s";
+    }
+    context.startActivity(new Intent(
+            Intent.ACTION_VIEW, 
+            Uri.parse(String.format(uri, LOBI_CATEGORY_ID))));
+}
 ```
 
 #### Unityの実装サンプル
 
-```
+```csharp
 // コミュニティ遷移用ブリッジ
 public class CommunityBridge : object {
  
@@ -91,7 +115,7 @@ public class CommunityBridge : object {
 
 #### Unity環境iOS対応は別途ブリッジするインターフェイスを作ってください。
 
-``` 
+```objectivec
 void OpenOfficialCommunity_ios()
 {
 	// Lobiチームよりご案内した<カテゴリId>を設定してください。
