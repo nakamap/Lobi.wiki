@@ -8,7 +8,7 @@
 
 ### 実装サンプル
 
-実装サンプル内で使用するカテゴリIdはLobiチームよりご案内差し上げます。  
+実装サンプル内で使用する<カテゴリId>はLobiチームよりご案内差し上げます。  
 
 
 #### iOSの実装サンプル
@@ -16,7 +16,7 @@
 ```
 - (void)openOfficialCommunity
 {
-	
+
 	// Lobiチームよりご案内した<カテゴリId>を設定してください。
 	NSString *const officialCommunityUrlString       = @"https://web.lobi.co/category/<カテゴリId>";
 	NSString *const officialCommunityUrlSchemeString = @"lobi://public_groups_tree?category=<カテゴリId>";
@@ -46,7 +46,7 @@
 // コミュニティ遷移用ブリッジ
 public class CommunityBridge : object {
  
-	private void OfficialCommunityHandler_android() {
+	private void OpenOfficialCommunity_android() {
 		using (AndroidJavaClass unityPlayer = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
 		using (AndroidJavaObject currentActivity = unityPlayer.GetStatic<AndroidJavaObject>("currentActivity"))
 		using (AndroidJavaObject packageManager = currentActivity.Call<AndroidJavaObject>("getPackageManager")) {
@@ -75,24 +75,24 @@ public class CommunityBridge : object {
  
 	public static void officialCommunityHandler() {
 		#if UNITY_ANDROID && !UNITY_EDITOR
-		OfficialCommunityHandler_android();
+		OpenOfficialCommunity_android();
 		#endif
 		#if ((UNITY_IOS || UNITY_IPHONE) && ! UNITY_EDITOR)
-		OfficialCommunityHandler_ios();
+		OpenOfficialCommunity_ios();
 		#endif
 	}
  
 	#if ((UNITY_IOS || UNITY_IPHONE) && ! UNITY_EDITOR)
 	[DllImport("__Internal")]
-	private static extern void OfficialCommunityHandler_ios();
+	private static extern void OpenOfficialCommunity_ios();
 	#endif
 }
 ```
 
-#### Unity環境iOS対応は別途ブリッジするインターフェイスを作ってください。LobiCommunityBridge.mなど。
+#### Unity環境iOS対応は別途ブリッジするインターフェイスを作ってください。
 
 ``` 
-void OfficialCommunityHandler_ios()
+void OpenOfficialCommunity_ios()
 {
 	// Lobiチームよりご案内した<カテゴリId>を設定してください。
 	NSString *const officialCommunityUrlString       = @"https://web.lobi.co/category/<カテゴリId>";
