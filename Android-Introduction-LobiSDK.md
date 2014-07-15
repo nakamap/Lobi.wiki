@@ -38,13 +38,14 @@ Lobi SDKのご利用はアカウント登録後、[ダッシュボード](https:
 
 ## 導入
 
- - 基本的な組み込み (LobiCore)
-   - [Androidネイティブ](./Android-Implement-Native-SDK)
-   - [Unity](./Android-Implement-Unity-SDK)
- - Chat機能の実装                                                                        
-   - [Unity](./Android-Implement-LobiChatSDK-Unity)
- - Ranking機能の実装
-   - [Unity](./Android-Implement-LobiRankingSDK-Unity)
- - Rec機能の実装
-   - [Unity](./Android-Implement-LobiRecSDK-Unity)
-   - [Cocos2d-x](./Android-implement-LobiRecSDK-Cocos2d-x)
+ - 組み込み
+   - [Android ネイティブ](./Android-Implement-Native-SDK)
+   - [Android Unity](./Android-Implement-Unity-SDK)
+ - 各種機能の実装
+   - Chat機能の実装                                                                        
+     - [Android Unity](./Android-Implement-LobiChatSDK-Unity)
+   - Ranking機能の実装
+     - [Android Unity](./Android-Implement-LobiRankingSDK-Unity)
+   - Rec機能の実装
+     - [Android Unity](./Android-Implement-LobiRecSDK-Unity)
+     - [Android Cocos2d-x](./Android-implement-LobiRecSDK-Cocos2d-x)
