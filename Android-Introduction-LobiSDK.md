@@ -38,8 +38,9 @@ Lobi SDKのご利用はアカウント登録後、[ダッシュボード](https:
 
 ## 導入
 
- - [AndroidネイティブアプリへのLobi SDK組み込み手順](./Android-Implement-Native-SDK)
- - [Unityを使ったAndroidアプリへのLobi SDK組み込み手順](./Android-Implement-Unity-SDK)
+ - 基本的な組み込み (LobiCore)
+   - [Androidネイティブ](./Android-Implement-Native-SDK)
+   - [Unity](./Android-Implement-Unity-SDK)
  - Chat機能の実装                                                                        
    - [Unity](./Android-Implement-LobiChatSDK-Unity)
  - Ranking機能の実装
