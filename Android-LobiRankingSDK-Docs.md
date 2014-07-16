@@ -1,44 +1,10 @@
-----
+## 1 Ranking SDK の概要
 
-[1 LobiRankingSDK の概要](#1)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[1.1 LobiRankingSDK へのサインアップ](#1.1)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[1.2 ユーザーが体験するフローの典型例](#1.2)<br />
-[2 インストール手順 - Android ](#2)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.1 LobiRankingSDKライブラリプロジェクトの追加](#2.1)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.2 AndroidManifest.xml の設定](#2.2)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.2.1 SDKのセットアップ](#2.2.1)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.2.2 アカウントの作成](#2.2.2)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.2.3 得点の送信](#2.2.3)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.2.4 ランキング詳細取得](#2.2.4)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.2.5 ランキング一覧の取得](#2.2.5)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.2.6 ランキング画面の表示](#2.2.6)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[2.2.7 AD ウォールの表示](#2.2.7)<br />
-
-
-----
-
-<a name="wiki-1"></a>
-
-## 1 LobiRankingSDK の概要
-
-LobiRankingSDKはiOS/Androidアプリにランキング機能を組み込むためのSDKです。
+Ranking SDKはiOS/Androidアプリにランキング機能を組み込むためのSDKです。
 
 SDKの組み込みはSDKをプロジェクトに追加しランキング送信 API を呼び出すだけです。
 
 - 対応OS: Android 2.3.3 またはそれ以降のバージョン  
-
-<a name="wiki-1.1"></a>
-
-### 1.1 LobiRankingSDK へのサインアップ
-
-LobiRankingSDKはサインアップ API 呼び出し時、もしくはランキングおよび広告画面表示時にアカウントが作成されます。
-SDKが作成するアカウントはアプリ用のアカウントであり、Lobi 本体で利用されるメインアカウントと紐付けることができます。
-メインアカウントと紐付けることにより Lobi 本体の友だちとランキングを競うことができます。
-
-> **NOTE**  
-> Ranking SDK で作成されたアカウントは Lobi 本体で使用することはできません。
-
-<a name="wiki-1.2"></a>
 
 ### 1.2 ユーザーが体験するフローの典型例
 
@@ -50,134 +16,24 @@ SDKが作成するアカウントはアプリ用のアカウントであり、Lo
 2. 初回起動時、利用規約同意画面が表示されます。
 3. ランキングを閲覧します。
 
-<a name="wiki-2"></a>
-
 ## 2 インストール手順 - Android 
 
-SDKを利用するにはクライアントIDを用意する必要があります。
-クライアントIDは開発者向けページ([http://developer.lobi.co](http://developer.lobi.co))から取得することができます。
+基本的なSDK組み込み手順については、
+[AndroidネイティブアプリへのLobi SDK組み込み手順](./Android-Implement-Native-SDK)を確認して下さい。
 
-![](images/ios/ranking_developer_page.png)  
-Ranking アプリの登録
-
-![](images/ios/ranking_developer_client_id.png)  
-クライアント ID の確認
-
-![](images/ios/ranking_developer_create_ranking.png)  
-ランキングの作成
-
-<a name="wiki-2.1"></a>
-
-### 2.1 LobiRankingSDKライブラリプロジェクトの追加
-
-`SDK/LobiRankingSDK` を eclipse にインポートします。
-その後、対象のプロジェクトから `LobiRankingSDK` への参照を追加してください。
-
-<center>![](images/android/ranking_set_library.png)</center>
-
-<a name="wiki-2.2"></a>
-
-### 2.2 AndroidManifest.xml の設定
-
-ランキング画面を表示するために以下を追加します。
-`CLIENT_ID` は開発者向けページ([http://developer.lobi.co](http://developer.lobi.co))から取得したものと置換してください。
-
-```xml
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    ...
-    >
-    <!-- ランキングデータの送受信に使用します -->
-    <uses-permission android:name="android.permission.INTERNET"/>
-
-    <application
-        ...
-        >
-        ... 
-        <!-- Lobi Ranking Templete START -->
-        <!-- ランキング/広告の表示に使用します --> 
-        <activity
-            android:name="com.kayac.lobi.ranking.sdk.activity.RankingActivity"
-            android:configChanges="keyboard|keyboardHidden|orientation|screenSize"
-            >
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="nakamapapp-CLIENT_ID" />    <!-- この CLIENT_ID を取得したものと置き換えます -->
-            </intent-filter>
-        </activity>
-        
-        <!-- 広告の効果測定の為に使用します -->
-        <receiver
-            android:name="com.kayac.lobi.ranking.sdk.receiver.PackageAddedReceiver"
-            android:exported="true" >
-            <intent-filter>
-                <action android:name="com.android.vending.INSTALL_REFERRER" />
-            </intent-filter>
-        </receiver>
-        <!-- Lobi Ranking Templete END -->
-        ....
-
-```
-
-<a name="wiki-2.2.1"></a>
-
-#### 2.2.1 SDKのセットアップ
-
-アプリ起動時にLobiRankingSDKの設定を行います。
-そのために、`android.app.Application` を継承したクラスを作成し、 `onCreate` 内で初期化を行ってください。
-
-```java
-import android.app.Application;
-import com.kayac.lobi.ranking.sdk.NakamapRanking;
-import com.kayac.lobi.ranking.sdk.model.Configuration;
-
-...
-public class YourExtendedApplication extends Application {
-    @Override
-    public void onCreate() {
-        /* init lobi sdk */
-        NakamapRanking.sharedInstance().setContext(this);
-		Configuration.currentConfiguration().setCliendId(CLIENT_ID);
-		Configuration.currentConfiguration().setAccountBaseName(ACCOUNT_BASE_NAME);
-        ...
-    }
-    ... 
-```
-- `CLIENT_ID`
-開発者向けページ([http://developer.lobi.co](http://developer.lobi.co))から取得したIDを指定してください。
-
-- `ACCOUNT_BASE_NAME`
-LobiRankingSDKにランキングおよび広告画面表示時に自動で作成されるユーザー名となります。
-既にユーザ名をアプリ内で設定している場合はその名前を`accountBaseName`とすることを推奨します。
-ユーザが個別の名前を持たない場合は適当な名前を指定してください。
-
-
-> **NOTE**  
-> 同じクライアント ID では同じユーザ名を使用することはできません。
-> たとえば、`accountBaseName`を"勇者"とした場合、ユーザー名は"勇者1", "勇者2", "勇者3" ...とシステムが自動的にユニークにします。
-
-また、AndroidManifest.xml 内に上記で作成した `android.app.Application` を継承したクラスが使用されるように以下の記述を行います。
-
-```xml
-<application
-    android:name="YourExtendedApplication"
-    ...
-    >
-```
-
-<a name="wiki-2.2.2"></a>
+ライブラリプロジェクトとして、`LobiCore`・`LobiRanking`をインポートして、
+組み込み先のアプリでdependenciesに追加すれば、Ranking SDKの機能にアクセスできます。
 
 #### 2.2.2 アカウントの作成
 
 アカウントを API を用いて作成する場合は以下のコードを使用してください。
 
 ```java
-API.signupWithBaseName(<NAME>,
-                       new API.Callback() {
+LobiCoreAPI.signupWithBaseName(<NAME>,
+                       new LobiCoreAPI.APICallback() {
     @Override
     public void onResult(int code, JSONObject response) {
-        if(code != API.Callback.SUCCESS){
+        if(code != LobiCoreAPI.APICallback.SUCCESS){
             /* アカウント作成に失敗した場合 */
         }
         else{
@@ -194,25 +50,24 @@ API.signupWithBaseName(<NAME>,
 > 既にアカウントが作成されている場合は新規アカウントが作成されません。
 
 
-<a name="wiki-2.2.3"></a>
-
 #### 2.2.3 得点の送信
 
 得点を送信する際は以下のコードを記述してください。
 
 ```java
 /* アカウントが作成済みかチェック */
-if(! NakamapRanking.isReady()){
+if(! LobiCore.isSignedIn()){
     Log.d("LobiSDK", "アカウントが作成されていません");
     return;
 }
 else {
-    API.sendRanking(<RANKING_ID>,
-                    <SCORE>,
-                    new API.Callback() {
-		@Override
-		public void onResult(int code, JSONObject response) {
-            if(code != API.Callback.SUCCESS){
+
+   LobiRankingAPI.sendRanking(<RANKING_ID>,
+                              <SCORE>,
+                              new LobiCoreAPI.APICallback() {
+       @Override
+       public void onResult(int code, JSONObject response) {
+            if(code != LobiCoreAPI.APICallback.SUCCESS){
                 /* スコアの送信に失敗した場合 */
             }
             else{
@@ -229,28 +84,26 @@ else {
 - `SCORE`  
 整数形式で得点を送ります。詳しくは開発者向けページ([http://developer.lobi.co/myapps](http://developer.lobi.co/myapps))を確認してください。
 
-<a name="wiki-2.2.4"></a>
-
 #### 2.2.4 ランキング詳細取得
 
 ランキング詳細を取得する場合は以下のコードを記述してください。
 
 ```java
 /* アカウントが作成済みかチェック */
-if(! NakamapRanking.isReady()){
+if(! LobiCore.isSignedIn()){
     Log.d("LobiSDK", "アカウントが作成されていません");
     return;
 }
 else {
-     API.getRanking(<RANKING_ID>,
+     LobiRankingAPI.getRanking(<RANKING_ID>,
                     <TYPE>,
                     <ORIGIN>,
                     <CURSOR>,
                     <LIMIT>,
-                    new API.Callback() {
+                    new LobiCoreAPI.APICallback() {
 		@Override
 		public void onResult(int code, JSONObject response) {
-            if(code != API.Callback.SUCCESS){
+            if(code != LobiCoreAPI.APICallback.SUCCESS){
                 /* スコアの送信に失敗した場合 */
             }
             else{
@@ -325,25 +178,23 @@ else {
 > **NOTE**  
 > `self_order`には自分のランキングデータが設定されます。もしユーザがランキングにスコアが投稿してない場合、`self_order`の値は空になります。
 
-<a name="wiki-2.2.5"></a>
-
 #### 2.2.5 ランキング一覧の取得
 
 指定したユーザのランキング一覧を取得する場合は以下のコードを記述してください。
 
 ```java
 /* アカウントが作成済みかチェック */
-if(! NakamapRanking.isReady()){
+if(! LobiCore.isSignedIn()){
     Log.d("LobiSDK", "アカウントが作成されていません");
     return;
 }
 else {
     /* 自分のランキング一覧を取得する場合 */
-    API.getRankingList(<RANKING_ID>,
-                       new API.Callback() {
+    LobiRankingAPI.getRankingList(<RANKING_ID>,
+                       new LobiCoreAPI.APICallback() {
 	    @Override
 	    public void onResult(int code, JSONObject response) {
-            if(code != API.Callback.SUCCESS){
+            if(code != LobiCoreAPI.APICallback.SUCCESS){
                 /* スコアの送信に失敗した場合 */
             }
             else{
@@ -354,12 +205,12 @@ else {
 
     ....
     /* 指定したユーザのランキング一覧を取得する場合 */
-    API.getRankingList(<RANKING_ID>,
+    LobiRankingAPI.getRankingList(<RANKING_ID>,
                        <UID>,
-                       new API.Callback() {
+                       new LobiCoreAPI.APICallback() {
 	    @Override
 	    public void onResult(int code, JSONObject response) {
-            if(code != API.Callback.SUCCESS){
+            if(code != LobiCoreAPI.APICallback.SUCCESS){
                 /* スコアの送信に失敗した場合 */
             }
             else{
@@ -414,35 +265,10 @@ else {
 > **NOTE**  
 > `order`には自分のランキングデータが設定されます。もしユーザがランキングにスコアが投稿してない場合、`order`の値は空になります。
 
-<a name="wiki-2.2.6"></a>
-
 #### 2.2.6 ランキング画面の表示
 
 ランキング画面を表示させる場合は以下のコードを記述してください。
 
-> **NOTE**  
-> アカウントが作成されていない場合、`Configuration.currentConfiguration().setAccountBaseName` に設定された名前を元に自動で新たなアカウントが作成されます。
-
 ```java
-Intent intent = new Intent(this, RankingActivity.class);
-intent.putExtra(RankingActivity.EXTRA_PAGE, RankingActivity.PAGE_RANKING_LIST);
-startActivity(intent);
-```
-
-<a name="wiki-2.2.7"></a>
-
-#### 2.2.7 AD ウォールの表示
-
-ランキング画面外から直接表示させる場合は以下のコードを記述してください。
-
-![](images/ios/ranking_ad_scene_01.jpg)
-![](images/ios/ranking_ad_scene_02.jpg)   
-
-> **NOTE**  
-> アカウントが作成されていない場合、`Configuration.currentConfiguration().setAccountBaseName` に設定された名前を元に自動で新たなアカウントが作成されます。
-
-```java
-Intent intent = new Intent(this, RankingActivity.class);
-intent.putExtra(RankingActivity.EXTRA_PAGE, RankingActivity.PAGE_AD_RECOMMEND);
-startActivity(intent);
+LobiRanking.presentRanking();
 ```
