@@ -179,3 +179,41 @@ if(! LobiCore.isSignedIn()){
     return;
 }
 ```
+
+
+## 特定のユーザーと、1対1のチャットを始める
+
+`LobiChat.create1on1GroupWithUserExternalId`を使うと、
+特定のユーザーと1対1のプライベートグループを作成し、すぐに開くことができます。
+
+ゲーム内で、「このユーザーに話しかける」というような機能を作成したいときに便利です。
+
+話しかけるユーザーの指定には[external ID](https://github.com/nakamap/docs/wiki/ExID)が必要です。
+
+```java
+// チャットを開始したい相手のuser external id
+String userExid = "sample_friend_exid";
+
+LobiChat.create1on1GroupWithUserExternalId(userExid, new APICallback() {
+    @Override
+    public void onResult(final int code, final JSONObject response) {
+        activity.runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                String msg;
+                if (code == APICallback.SUCCESS) {
+                    msg = String.format("\"%s\"とチャットを開始しました。", userExid);
+                } else {
+                    try {
+                        msg = response.getString("error");
+                    } catch (JSONException e) {
+                        msg = "unknown error.";
+                    }
+                            
+                }
+                Toast.makeText(activity, msg, Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+});
+```
