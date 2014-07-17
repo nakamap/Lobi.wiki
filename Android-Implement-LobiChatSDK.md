@@ -111,10 +111,10 @@ button2.setOnClickListener(new OnClickListener() {
 
 <a name="5.1"></a>
 
-### createGroupWithGroupExid:groupName:handler:メソッドの実装
+### LobiChat.openChatWithGroupExternalId
 
 任意の名前（重複は不可）を設定してチャットグループを作成することができます。
-`createGroupWithGroupExid:groupName:handler:`メソッドは`GroupExID`と`グループ名`を指定してプライベートグループを作成し、作成したViewControllerをBlocksで返します。
+`LobiChat.openChatWithGroupExternalId`メソッドは`GroupExID`と`グループ名`を指定してプライベートグループを作成し、作成したグループのチャット画面を開きます。
 ※　指定されたGroupExIDが存在しなければ、指定されているグループ名を元にチャットグループを作成します。
 ※　指定されたGroupExIDが既に存在している場合、グループIDで指定されたチャットグループを返します。
 `GroupExID`と`グループ名`は導入いただいているゲームの独自のものになります。以下の例のように実装します。
@@ -122,34 +122,35 @@ button2.setOnClickListener(new OnClickListener() {
 ExIDについて  
 [https://github.com/nakamap/docs/wiki/ExID](https://github.com/nakamap/docs/wiki/ExID)  
 
-<a name="5.2"></a>
+以下はそれぞれ、公開グループ一覧画面・プライベートグループ一覧画面を呼び出すボタンの実装例です。
 
-### presentChatViewController:メソッドの実装
+```java
+Button button = (Button) findViewById(R.id.button);
 
-上記の`createGroupWithGroupExid:groupName:handler:`メソッドで作成されたViewControllerを表示するために、
-`presentChatViewController:`メソッドを実装する必要があります。
-以下の例のように実装します。
+button.setOnClickListener(new OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        // グループを作成して開く
+        LobiChat.openChatWithGroupExternalId(LobiChat.GroupListType.Public);
+    }
+});
 
-```objectivec
-    [LobiChat createGroupWithGroupExid:@"lobichatsdksampleID"
-                             groupName:@"LobiChatSDKsampleName"
-                               handler:^(UIViewController *viewController) {
-                                   if (!viewController) {
-                                       // error
-                                       return;
-                                   }
-                                   // 返ってきたViewControllerでチャットを開く
-                                   [LobiChat presentChatViewController:viewController];
-                               }];
+button2.setOnClickListener(new OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        String externalId = "group_ex_id";
+        String groupName = "サンプルグループ";
 
+        // プライベートグループ一覧画面を呼び出す
+        LobiChat.presentGroupListWithGroupListType(externalId, groupName);
+    }
+});
 ```
-
-<a name="5.3"></a>
 
 ### 処理の確認
 次のことが正しく実行されることを確認してください。 
 
-- 任意に配置したチャットグループ作成用のボタンをタップするとチャットグループを作成すること。
+- チャットグループ作成用のボタンをタップするとチャットグループを作成すること。
 - 作成したチャットグループを表示すること。
 - 初回起動時にグループ一覧上に利用規約に同意する画面が表示されていること。　
 
