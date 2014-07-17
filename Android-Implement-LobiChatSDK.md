@@ -61,37 +61,32 @@ LobiCoreAPI.signupWithBaseName(<NAME>,
 > 既にアカウントが作成されている場合は新規アカウントが作成されません。
 
 
-### presentGroupListWithGroupListType:メソッドの実装
+### チャット一覧画面を表示する
 
-Lobiのチャットグループ一覧画面（公開グループ一覧・プライベートグループ一覧）を表示するために`presentGroupListWithGroupListType:`を実装する必要があります。`GroupListType`には公開グループ一覧（LobiChatGroupListTypePublic）とプライベートグループ一覧（LobiChatGroupListTypePrivate）の指定が可能です。
+`LobiChat.presentGroupList()`で、Lobiのチャットグループ一覧画面（公開グループ一覧・プライベートグループ一覧）を表示することができます。
+また、`LobiChat.presentGroupListWithGroupListType(LobiChat.GroupListType type)`を用いることで、デフォルトで開いているタブの種類を指定して、画面を開くこともできます。
 
-チャットグループ一覧を表示するための任意のボタンを設置し、例に示すように`presentGroupListWithGroupListType:`を実装してください。
+以下はそれぞれ、公開グループ一覧画面・プライベートグループ一覧画面を呼び出すボタンの実装例です。
 
-```objectivec
-UIButton *button = [UIButton buttonWithType:UIButtonTypeRoundedRect];;
-button.frame = CGRectMake(100,100,120,32);
-[button setTitle:@"Open Chat Groups" forState:UIControlStateNormal];
-[button addTarget:self
-           action:@selector(presentPublicGroupList)
- forControlEvents:UIControlEventTouchUpInside];
+```java
+Button button1 = (Button) findViewById(R.id.button1);
+Button button2 = (Button) findViewById(R.id.button2);
 
-[self.view addSubview:button];
+button1.setOnClickListener(new OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        // 公開グループ一覧画面を呼び出す
+        LobiChat.presentGroupListWithGroupListType(LobiChat.GroupListType.Public);
+    }
+});
 
-```
-
-
-```objectivec
-- (void)presentPublicGroupList
-{
-    // 公開グループ一覧を開く
-    [LobiChat presentGroupListWithGroupListType:LobiChatGroupListTypePublic];
-}
-
-- (void)presentPrivateGroupList
-{
-    // プライベートグループ一覧を開く
-    [LobiChat presentGroupListWithGroupListType:LobiChatGroupListTypePrivate];
-}
+button2.setOnClickListener(new OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        // プライベートグループ一覧画面を呼び出す
+        LobiChat.presentGroupListWithGroupListType(LobiChat.GroupListType.Private);
+    }
+});
 ```
 
 <a name="4.3"></a>
@@ -99,7 +94,7 @@ button.frame = CGRectMake(100,100,120,32);
 ### 処理の確認
 次のことが正しく実行されることを確認してください。 
 
-- 任意に配置したチャットグループ一覧表示用のボタンをタップするとチャットグループ一覧を表示すること。
+- チャットグループ一覧表示用のボタンをタップするとチャットグループ一覧を表示すること。
 - グループ一覧（公開グループ一覧・プライベートグループ一覧）が指定した通りに表示すること。
 - 初回起動時にグループ一覧上に利用規約に同意する画面が表示されていること。　
 
