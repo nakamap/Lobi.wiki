@@ -152,15 +152,20 @@ button.setOnClickListener(new OnClickListener() {
 通常、サインアップの処理はチャット画面を開いた段階で自動的に行われるため、必要はありませんが、ユーザーがゲーム側で使っている名前で明示的にサインアップしたい場合は、以下のメソッドを使います。
 
 ```
-[LobiAPI signupWithBaseName:@"massive" completion:^(LobiNetworkResponse *res) {
-       if(res.error) {
-       		return;
-       }
-       // サインアップに成功
-    }];
-```
+String userName = "sample user name";
 
-LobiAPIの詳細な利用方法は、こちらの[ドキュメント](http://kayac.github.io/Lobi/iOS/LobiSDK/LobiReference/Classes/LobiAPI.html)を参照してください。
+LobiCoreAPI.signupWithBaseName(userName, new LobiCoreAPI.APICallback() {
+    @Override
+    public void onResult(int code, JSONObject response) {
+        if(code != LobiCoreAPI.APICallback.SUCCESS){
+            /* アカウント作成に失敗した場合 */
+        }
+        else{
+            /* アカウント作成に成功した場合 */
+        }
+    }
+});
+```
 
 <a name="7"></a>
 
