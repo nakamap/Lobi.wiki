@@ -43,7 +43,7 @@ Lobi SDKのご利用はアカウント登録後、[ダッシュボード](https:
    - [Android Unity](./Android-Implement-Unity-SDK)
  - 各種機能の実装
    - Chat機能の実装                                                                        
-     - [Android ネイティブ](./Android-LobiChatSDK-Docs)
+     - [Android ネイティブ](./Android-Implement-LobiChatSDK)
      - [Android Unity](./Android-Implement-LobiChatSDK-Unity)
    - Ranking機能の実装
      - [Android ネイティブ](./Android-LobiRankingSDK-Docs)
