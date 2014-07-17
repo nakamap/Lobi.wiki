@@ -122,27 +122,17 @@ button2.setOnClickListener(new OnClickListener() {
 ExIDについて  
 [https://github.com/nakamap/docs/wiki/ExID](https://github.com/nakamap/docs/wiki/ExID)  
 
-以下はそれぞれ、公開グループ一覧画面・プライベートグループ一覧画面を呼び出すボタンの実装例です。
-
 ```java
 Button button = (Button) findViewById(R.id.button);
 
 button.setOnClickListener(new OnClickListener() {
     @Override
     public void onClick(View v) {
-        // グループを作成して開く
-        LobiChat.openChatWithGroupExternalId(LobiChat.GroupListType.Public);
-    }
-});
-
-button2.setOnClickListener(new OnClickListener() {
-    @Override
-    public void onClick(View v) {
         String externalId = "group_ex_id";
         String groupName = "サンプルグループ";
 
-        // プライベートグループ一覧画面を呼び出す
-        LobiChat.presentGroupListWithGroupListType(externalId, groupName);
+        // グループを作成して開く
+        LobiChat.openChatWithGroupExternalId(externalId, groupName);
     }
 });
 ```
