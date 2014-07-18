@@ -4,7 +4,8 @@
 
 - [Unity 導入準備](#1)
 - [インストール手順 - iOS Unity](#2)
-    - [Unityプロジェクトへの追加](#2.1)
+    - [Unityプロジェクトへの追加](#2.0)
+    - [Xcodeプロジェクトの自動設定](#2.1)
     - [LobiCoreフレームワークの追加](#2.2)
     - [Other Linker Flags の設定](#2.3)
     - [Info.plistの設定](#2.4)
@@ -18,10 +19,11 @@
     - [ランキング一覧の取得](#4.4)
     - [ランキング画面の表示](#4.5)
 - [LobiSDKの多言語化対応](#5)
+- [よくある質問](#6)
 
 ----
 
-- [他のフレームワークの実装・導入](#6)
+- [他のフレームワークの実装・導入](#7)
 
 
 ## 事前にお読みください
@@ -144,11 +146,17 @@ LobiSDKとUnityプログラムとの連携を行うためのファイルが格�
 ```
 
 
-<a name="2.1"></a>
+<a name="2.0"></a>
 
 ### Unityプロジェクトへの追加
 
 通常のUnityパッケージと同様に`Assets->Import Package->Custom Package...`から`Lobi.unitypackage`を選択し、インポートしてください。  
+
+<a name="2.1"></a>
+### Xcodeプロジェクトの自動設定
+LobiSDK v5.3.4 以降では、下記ページの「Xcodeプロジェクトの自動設定」の手順に従うことで、後述の「LobiCoreフレームワークの追加」〜「依存ライブラリの追加」の設定を自動で行うことができます。
+
+- [iOS Implement LobiRecSDK Unity](./iOS-Introduction-LobiSDK)
 
 <a name="2.2"></a>
 
@@ -656,6 +664,11 @@ Xcode右のユーティリティを開き、`InfoPlist.strings`のローカラ�
 ----
 
 <a name="6"></a>
+
+## よくある質問
+- [よくある質問](./LobiSDK-FAQ)  
+
+<a name="7"></a>
 
 ## 他のフレームワークの実装・導入
 

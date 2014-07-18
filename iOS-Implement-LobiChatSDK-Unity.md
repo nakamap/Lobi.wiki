@@ -12,7 +12,8 @@
 - [よくある質問 - Lobiのアカウントが既に存在しているかを取得する](#8)
 - [よくある質問 - LobiSDKの多言語化対応](#9)
 - [よくある質問 - LobAPIとの連携について](#10)
-- [他のフレームワークの実装・導入](#11)
+- [よくある質問 - その他](#11)
+- [他のフレームワークの実装・導入](#12)
 
 ## 事前にお読みください
 
@@ -102,11 +103,20 @@ LobiChatクラスによって表示するViewControllerの内部はLobiアプリ
 
 ## Xcodeプロジェクトへのフレームワーク追加・プロジェクト設定
 
+- [Xcodeプロジェクトの自動設定](#2.0)
 - [LobiCoreフレームワークの追加](#2.1)
 - [Other Linker Flags の設定](#2.2)
 - [Info.plistの設定](#2.3)
 - [LobiChatフレームワークの追加](#2.4)
 - [依存ライブラリの追加](#2.5)  
+
+<a name="2.0"></a>
+
+### Xcodeプロジェクトの自動設定
+LobiSDK v5.3.4 以降では、下記ページの「Xcodeプロジェクトの自動設定」の手順に従うことで、後述の「LobiCoreフレームワークの追加」〜「依存ライブラリの追加」の設定を自動で行うことができます。
+
+- [iOS Implement LobiRecSDK Unity](./iOS-Introduction-LobiSDK)
+
 
 <a name="2.1"></a>
 
@@ -555,6 +565,11 @@ LobiSDKにはLobiAPIの一部と連携する仕組みが用意されています
 LobiAPIの仕様は[LobiAPI Class Reference](http://kayac.github.io/Lobi/iOS/LobiSDK/LobiReference/Classes/LobiAPI.html)を参照してください。
 
 <a name="11"></a>
+
+## よくある質問
+- [よくある質問](./LobiSDK-FAQ)  
+
+<a name="12"></a>
 
 ## 他のフレームワークの実装・導入
 
