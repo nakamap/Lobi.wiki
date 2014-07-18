@@ -156,7 +156,7 @@ LobiSDKとUnityプログラムとの連携を行うためのファイルが格�
 ### Xcodeプロジェクトの自動設定
 LobiSDK v5.3.4 以降では、下記ページの「Xcodeプロジェクトの自動設定」の手順に従うことで、後述の「LobiCoreフレームワークの追加」〜「依存ライブラリの追加」の設定を自動で行うことができます。
 
-- [iOS Implement LobiRecSDK Unity](./iOS-Introduction-LobiSDK)
+- [iOS Implement LobiRecSDK Unity](./iOS-Implement-LobiRecSDK-Unity)
 
 <a name="2.2"></a>
 
