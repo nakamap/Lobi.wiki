@@ -170,9 +170,10 @@ Unityメニューの [Edit]-[Lobi Settings] を選択すると、Inspector に L
 ![](images/modularize/unity-inspector.png)
 
 「1) cliendID、accountBaseName」を入力し、「2) [iOS enabled]」
-のチェックをオンにしてXcodeプロジェクトを出力すると、後述の「Xcodeプロジェクトへの追加」〜「プログラムの実装 - Lobi SDK初期化処理」の設定が自動で実行されます。
+のチェックをオンにしてXcodeプロジェクトを出力すると、LobiSDK v5.3.3以前のバージョンで必要だった手順の「Xcodeプロジェクトへの追加」〜「プログラムの実装 - Lobi SDK初期化処理」の設定が自動で実行されます。
 
 ただし、「LobiRecフレームワークの追加」の自動実行には、事前にUnityプロジェクトの"Assets/Plugins/Lobi/iOS"へ必要なbundleファイルとframeworkファイル（REC SDKの場合は、LobiCore.framework、LobiCore.bundle、LobiRec.framework、LobiRec.bundle）をインポートする必要があります。
+※bundleファイルをインポートすると、bundleファイル内の画像のテクスチャが生成され、その分アプリサイズが増加します（約0.1MB）。bundleファイルに関してはXcodeプロジェクトに手動で追加することを奨励します。
 
 - `clientID` (必須)  
 開発者向けページ([http://developer.lobi.co](http://developer.lobi.co))から取得したIDを指定してください。
