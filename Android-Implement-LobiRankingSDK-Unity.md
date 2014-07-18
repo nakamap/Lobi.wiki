@@ -171,7 +171,7 @@ void GetRankingCallback(string message) {
 <レスポンス例:成功時>
 レスポンスは、以下のような形式のjsonテキストです。
 
-```
+```json
 {
     "cursor" : "1",
     "limit"  : "10",
@@ -269,7 +269,7 @@ void GetRankingCallback(string message){
 
 レスポンスは、以下のような形式のjsonテキストです。
 
-```
+```json
 {
     "app" : {
         "appstore_uri"  : "http://phobos.apple.com/...",
