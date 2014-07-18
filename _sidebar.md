@@ -2,17 +2,17 @@
    - [Android](./Android-Implement-Native-SDK)
    - [iOS](./iOS-Introduction-LobiSDK)
    - [Unity Android](./Android-Implement-Unity-SDK)
- - Chat SDK実装
+ - Chat機能の実装
    - [Android](./Android-Implement-LobiChatSDK)
    - [iOS](./iOS-Implement-LobiChatSDK)
    - [Unity Android](./Android-Implement-LobiChatSDK-Unity)
    - [Unity iOS](./iOS-Implement-LobiChatSDK-Unity)
- - Ranking SDK実装
+ - Ranking機能の実装
    - [Android](./Android-LobiRankingSDK-Docs)
    - [iOS](./iOS-Implement-LobiRankingSDK)
    - [Unity Android](./Android-Implement-LobiRankingSDK-Unity)
    - [Unity iOS](./iOS-Implement-LobiRankingSDK-Unity)
- - Rec SDK実装
+ - Rec機能の実装
    - [iOS (GLKit・Cocos2d・Cocos2d-x・Unity)](./iOS-Implement-LobiRecSDK)
    - [Unity Android](./Android-Implement-LobiRecSDK-Unity)
    - [Cocos2d-x Android](./Android-implement-LobiRecSDK-Cocos2d-x)
