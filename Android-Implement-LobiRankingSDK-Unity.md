@@ -169,49 +169,49 @@ void GetRankingCallback(string message) {
 > ORIGINにLobiRankingAPIBridge.RankingCursorOrigin.Selfを指定した場合は (Limit に指定した数値 * 2 + 1) 取得します。
 
 <レスポンス例:成功時>
-レスポンスはNSDictionary形式です
+レスポンスは、以下のような形式のjsonテキストです。
 
-```objectivec
-@{
-    @"cursor" : @"1",
-    @"limit"  : @"10",
-    @"orders" : @[
-        @{
-            @"display_score" : @"12345ほん",
-            @"icon"          : @"https://lobi.co/img/icon/none_user_72.png",
-            @"is_self"       : @"0",
-            @"name"          : @"こぬこ1",
-            @"rank"          : @"1",
-            @"score"         : @"12345",
-            @"uid"           : @"a1f952adefa56fdc2a83a0bc108e77384ff35a46",
+```
+{
+    "cursor" : "1",
+    "limit"  : "10",
+    "orders" : [
+        {
+            "display_score" : "12345ほん",
+            "icon"          : "https://lobi.co/img/icon/none_user_72.png",
+            "is_self"       : "0",
+            "name"          : "こぬこ1",
+            "rank"          : "1",
+            "score"         : "12345",
+            "uid"           : "a1f952adefa56fdc2a83a0bc108e77384ff35a46",
         },
-        @{
-            @"display_score" : @"1234ほん",
-            @"icon"          : @"https://lobi.co/img/icon/none_user_72.png",
-            @"is_self"       : @"1",
-            @"name"          : @"こぬこ2",
-            @"rank"          : @"2",
-            @"score"         : @"1234",
-            @"uid"           : @"3d442d023d04d8f4735171c614a2d945febd2f30",
+        {
+            "display_score" : "1234ほん",
+            "icon"          : "https://lobi.co/img/icon/none_user_72.png",
+            "is_self"       : "1",
+            "name"          : "こぬこ2",
+            "rank"          : "2",
+            "score"         : "1234",
+            "uid"           : "3d442d023d04d8f4735171c614a2d945febd2f30",
         },
         ...
     ],
-    @"ranking" : @{
-        @"icon"       : @"https://lobi.co/img/icon/none_appranking_120.png",
-        @"id"         : @"shippo",
-        @"join_count" : @"100",
-        @"name"       : @"しっぽすう",
+    "ranking" : {
+        "icon"       : "https://lobi.co/img/icon/none_appranking_120.png",
+        "id"         : "shippo",
+        "join_count" : "100",
+        "name"       : "しっぽすう",
     },
-    @"self_order" : @{
-        @"display_score" : @"12345ほん",
-        @"icon"          : @"https://lobi.co/img/icon/none_user_72.png",
-        @"is_self"       : @"0",
-        @"name"          : @"こぬこ1",
-        @"rank"          : @"1",
-        @"score"         : @"12345",
-        @"uid"           : @"a1f952adefa56fdc2a83a0bc108e77384ff35a46",
+    "self_order" : {
+        "display_score" : "12345ほん",
+        "icon"          : "https://lobi.co/img/icon/none_user_72.png",
+        "is_self"       : "0",
+        "name"          : "こぬこ1",
+        "rank"          : "1",
+        "score"         : "12345",
+        "uid"           : "a1f952adefa56fdc2a83a0bc108e77384ff35a46",
     },
-    @"total_results" : @"10"
+    "total_results" : "10"
 }
 ```
 
@@ -267,32 +267,33 @@ void GetRankingCallback(string message){
 }
 ```
 
+レスポンスは、以下のような形式のjsonテキストです。
 
-```objectivec
-@{
-    @"app" : @{
-        @"appstore_uri"  : @"http://phobos.apple.com/...",
-        @"playstore_uri" :"https://play.google.com/store/...",
-        @"icon"          : @"https://lobi.co/img/icon/none_app_120.png",
-        @"name"          : @"ぬこランキング",
-        @"uid"           : @"444323ed3ee431c93e2973af27de611c6571666d"
+```
+{
+    "app" : {
+        "appstore_uri"  : "http://phobos.apple.com/...",
+        "playstore_uri" :"https://play.google.com/store/...",
+        "icon"          : "https://lobi.co/img/icon/none_app_120.png",
+        "name"          : "ぬこランキング",
+        "uid"           : "444323ed3ee431c93e2973af27de611c6571666d"
     },
-    @"rankings" : @[
-        @{
-            @"order" : @{
-                @"display_score" : @"12345ほん",
-                @"icon"          : @"https://lobi.co/img/icon/none_user_72.png",
-                @"is_self"       : @"0",
-                @"name"          : @"こぬこ1",
-                @"rank"          : @"1",
-                @"score"         : @"12345",
-                @"uid"           : @"a1f952adefa56fdc2a83a0bc108e77384ff35a46",
+    "rankings" : [
+        {
+            "order" : {
+                "display_score" : "12345ほん",
+                "icon"          : "https://lobi.co/img/icon/none_user_72.png",
+                "is_self"       : "0",
+                "name"          : "こぬこ1",
+                "rank"          : "1",
+                "score"         : "12345",
+                "uid"           : "a1f952adefa56fdc2a83a0bc108e77384ff35a46",
             },
-            @"ranking" : @{
-                @"icon"       : @"https://lobi.co/img/icon/none_appranking_120.png",
-                @"id"         : @"shippo",
-                @"join_count" : @"100",
-                @"name"       : @"しっぽすう",
+            "ranking" : {
+                "icon"       : "https://lobi.co/img/icon/none_appranking_120.png",
+                "id"         : "shippo",
+                "join_count" : "100",
+                "name"       : "しっぽすう",
             }
         },
         ...
