@@ -32,6 +32,7 @@ RecSDK導入に関してお困りのことがありましたら、
   **対応しない場合はユーザが録画機能を有効にできないように**してください。
 - 端末が録画機能に対応しているかのフラグは**保存せず**、
   常に`bool LobiAndroidRec::isSupported()`を用いて取得してください。
+- [動作確認端末の一覧](./Android-Cocos2dx-Support-Devices)  
 
 <a name="1"></a>
 
