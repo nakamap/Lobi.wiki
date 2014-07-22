@@ -176,41 +176,6 @@ LobiAPIの詳細な利用方法は、こちらの[ドキュメント](http://kay
 
 <a name="7"></a>
 
-## チャットからアプリを開いてメッセージをアプリ側に受け渡す
-**※この機能を利用するためには[こちら](https://developer.lobi.co/myapps)からアプリの設定を変更する必要があります。**  
-SDKメニューバーより→[アプリ一覧]→[対象となるアプリ]→[基本情報を編集]→[リンク機能]
-リンク機能を有効にしてください。
-
-![](images/chat/activate_link.png)
-
-チャットに「#<文字列>」を含めることで、アプリ側にその文字列を受け渡すことができます。
-アプリ側は文字列を受け取るためにAppDelegateに以下のような実装が必要となります。
-
-```objectivec
-- (BOOL)application:(UIApplication *)application
-            openURL:(NSURL *)url
-  sourceApplication:(NSString *)sourceApplication
-         annotation:(id)annotation
-{
-    if ([LobiCore handleOpenURL:url])
-    {
-        if ([LobiChat appFromURL:url])
-        {
-            NSLog(@"%@",[LobiChat appFromURL:url]);
-            
-            //受け取ったメッセージを処理するコードをここに記述する
-            
-            return YES;
-        }
-    }
-    return NO;    
-}
-```
-
-![](images/chat/openApp.png)
-
-<a name="8"></a>
-
 ## Lobiのアカウントが既に存在しているかを取得する
 
 Lobiのアカウントが既に存在しているかどうかは`LobiCoreBridge.IsReady()`から取得することができます。

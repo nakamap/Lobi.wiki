@@ -12,6 +12,7 @@
 	- [動画一覧画面表示コードの実装](#2.5)
 - [Xcodeプロジェクトの自動設定](#3)
 - [LobiSDKの多言語化対応](#6)
+- [よくある質問](#7)
 
 ----
 
@@ -170,9 +171,16 @@ Unityメニューの [Edit]-[Lobi Settings] を選択すると、Inspector に L
 ![](images/modularize/unity-inspector.png)
 
 「1) cliendID、accountBaseName」を入力し、「2) [iOS enabled]」
-のチェックをオンにしてXcodeプロジェクトを出力すると、後述の「Xcodeプロジェクトへの追加」〜「プログラムの実装 - Lobi SDK初期化処理」の設定が自動で実行されます。
+のチェックをオンにしてXcodeプロジェクトを出力すると、LobiSDK v5.3.3以前のバージョンで必要だった手順の「Xcodeプロジェクトへの追加」〜「プログラムの実装 - Lobi SDK初期化処理」の設定が自動で実行されます。
 
-ただし、「LobiRecフレームワークの追加」の自動実行には、事前にUnityプロジェクトの"Assets/Plugins/Lobi/iOS"へ必要なbundleファイルとframeworkファイル（REC SDKの場合は、LobiCore.framework、LobiCore.bundle、LobiRec.framework、LobiRec.bundle）をインポートする必要があります。
+ただし、「LobiRecフレームワークの追加」の自動実行には、事前に Unity プロジェクトの"Assets/Plugins/Lobi/iOS"へ必要な bundle ファイルと framework ファイルをインポートする必要があります。
+
+| SDK | 必要なファイル |
+|:-----------|:------------|
+| 全て | LobiCore.framework、LobiCore.bundle |
+| チャット | LobiChat.framework、LobiChat.bundle |
+| REC | LobiRec.framework、LobiRec.bundle |
+| ランキング | LobiRanking.framework、LobiRanking.bundle |
 
 - `clientID` (必須)  
 開発者向けページ([http://developer.lobi.co](http://developer.lobi.co))から取得したIDを指定してください。
@@ -183,6 +191,15 @@ LobiSDKにサインアップする際のデフォルトのユーザー名とな�
 例えば、`accountBaseName`を"勇者"とした場合、ユーザー名は"勇者1", "勇者2", "勇者3" ...となります。  
 製作アプリにアカウントの概念が存在する場合、そのアカウント名を`accountBaseName`とすることを推奨します。  
 アカウントの概念が存在しない場合には固定値を入れることも可能です。 
+
+> **NOTE**  
+> Lobi.unitypackage ファイルをインポートするときに、使用しない SDK のファイルをインポートすると、Xcode プロジェクトのビルド時にエラーが発生する可能性があります。もしインポートした場合は Unity プロジェクトから削除してください。
+>
+| 使用しない SDK | 削除するファイル |
+|:-----------|:------------|
+| チャット | ファイル名に"LobiChat"が含まれるファイル |
+| REC | ファイル名に"LobiRec"が含まれるファイル |
+| ランキング | ファイル名に"LobiRanking"が含まれるファイル |
 
 <a name="3.1"></a>
 
@@ -213,9 +230,14 @@ Xcode右のユーティリティを開き、`InfoPlist.strings`のローカラ�
 
 ![](images/chat/infoplist_string03.png)
 
+<a name="7"></a>
+
+## よくある質問
+- [よくある質問](./LobiSDK-FAQ)  
+
 ----
 
-<a name="7"></a>
+<a name="8"></a>
 
 ## 他のフレームワークの実装・導入
 

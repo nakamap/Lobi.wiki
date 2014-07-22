@@ -4,7 +4,8 @@
 
 - [Unity 導入準備](#1)
 - [インストール手順 - iOS Unity](#2)
-    - [Unityプロジェクトへの追加](#2.1)
+    - [Unityプロジェクトへの追加](#2.0)
+    - [Xcodeプロジェクトの自動設定](#2.1)
     - [LobiCoreフレームワークの追加](#2.2)
     - [Other Linker Flags の設定](#2.3)
     - [Info.plistの設定](#2.4)
@@ -18,10 +19,11 @@
     - [ランキング一覧の取得](#4.4)
     - [ランキング画面の表示](#4.5)
 - [LobiSDKの多言語化対応](#5)
+- [よくある質問](#6)
 
 ----
 
-- [他のフレームワークの実装・導入](#6)
+- [他のフレームワークの実装・導入](#7)
 
 
 ## 事前にお読みください
@@ -144,11 +146,17 @@ LobiSDKとUnityプログラムとの連携を行うためのファイルが格�
 ```
 
 
-<a name="2.1"></a>
+<a name="2.0"></a>
 
 ### Unityプロジェクトへの追加
 
 通常のUnityパッケージと同様に`Assets->Import Package->Custom Package...`から`Lobi.unitypackage`を選択し、インポートしてください。  
+
+<a name="2.1"></a>
+### Xcodeプロジェクトの自動設定
+LobiSDK v5.3.4 以降では、下記ページの「Xcodeプロジェクトの自動設定」の手順に従うことで、後述の「LobiCoreフレームワークの追加」〜「依存ライブラリの追加」の設定を自動で行うことができます。
+
+- [iOS Implement LobiRecSDK Unity](./iOS-Implement-LobiRecSDK-Unity)
 
 <a name="2.2"></a>
 
@@ -488,51 +496,52 @@ void GetRankingCallback(string message) {
 > ORIGINにLobiRankingAPIBridge.RankingCursorOrigin.Selfを指定した場合は (Limit に指定した数値 * 2 + 1) 取得します。
 
 <レスポンス例:成功時>
-レスポンスはNSDictionary形式です
+レスポンスは、以下のような形式のjsonテキストです。
 
-```objectivec
-@{
-    @"cursor" : @"1",
-    @"limit"  : @"10",
-    @"orders" : @[
-        @{
-            @"display_score" : @"12345ほん",
-            @"icon"          : @"https://lobi.co/img/icon/none_user_72.png",
-            @"is_self"       : @"0",
-            @"name"          : @"こぬこ1",
-            @"rank"          : @"1",
-            @"score"         : @"12345",
-            @"uid"           : @"a1f952adefa56fdc2a83a0bc108e77384ff35a46",
+```json
+{
+    "cursor" : "1",
+    "limit"  : "10",
+    "orders" : [
+        {
+            "display_score" : "12345ほん",
+            "icon"          : "https://lobi.co/img/icon/none_user_72.png",
+            "is_self"       : "0",
+            "name"          : "こぬこ1",
+            "rank"          : "1",
+            "score"         : "12345",
+            "uid"           : "a1f952adefa56fdc2a83a0bc108e77384ff35a46",
         },
-        @{
-            @"display_score" : @"1234ほん",
-            @"icon"          : @"https://lobi.co/img/icon/none_user_72.png",
-            @"is_self"       : @"1",
-            @"name"          : @"こぬこ2",
-            @"rank"          : @"2",
-            @"score"         : @"1234",
-            @"uid"           : @"3d442d023d04d8f4735171c614a2d945febd2f30",
+        {
+            "display_score" : "1234ほん",
+            "icon"          : "https://lobi.co/img/icon/none_user_72.png",
+            "is_self"       : "1",
+            "name"          : "こぬこ2",
+            "rank"          : "2",
+            "score"         : "1234",
+            "uid"           : "3d442d023d04d8f4735171c614a2d945febd2f30",
         },
         ...
     ],
-    @"ranking" : @{
-        @"icon"       : @"https://lobi.co/img/icon/none_appranking_120.png",
-        @"id"         : @"shippo",
-        @"join_count" : @"100",
-        @"name"       : @"しっぽすう",
+    "ranking" : {
+        "icon"       : "https://lobi.co/img/icon/none_appranking_120.png",
+        "id"         : "shippo",
+        "join_count" : "100",
+        "name"       : "しっぽすう",
     },
-    @"self_order" : @{
-        @"display_score" : @"12345ほん",
-        @"icon"          : @"https://lobi.co/img/icon/none_user_72.png",
-        @"is_self"       : @"0",
-        @"name"          : @"こぬこ1",
-        @"rank"          : @"1",
-        @"score"         : @"12345",
-        @"uid"           : @"a1f952adefa56fdc2a83a0bc108e77384ff35a46",
+    "self_order" : {
+        "display_score" : "12345ほん",
+        "icon"          : "https://lobi.co/img/icon/none_user_72.png",
+        "is_self"       : "0",
+        "name"          : "こぬこ1",
+        "rank"          : "1",
+        "score"         : "12345",
+        "uid"           : "a1f952adefa56fdc2a83a0bc108e77384ff35a46",
     },
-    @"total_results" : @"10"
+    "total_results" : "10"
 }
 ```
+
 
 > **NOTE**  
 > `self_order`には自分のランキングデータが設定されます。もしユーザがランキングにスコアが投稿してない場合、`self_order`の値は空になります。
@@ -587,31 +596,31 @@ void GetRankingCallback(string message){
 ```
 
 
-```objectivec
-@{
-    @"app" : @{
-        @"appstore_uri"  : @"http://phobos.apple.com/...",
-        @"playstore_uri" :"https://play.google.com/store/...",
-        @"icon"          : @"https://lobi.co/img/icon/none_app_120.png",
-        @"name"          : @"ぬこランキング",
-        @"uid"           : @"444323ed3ee431c93e2973af27de611c6571666d"
+```json
+{
+    "app" : {
+        "appstore_uri"  : "http://phobos.apple.com/...",
+        "playstore_uri" :"https://play.google.com/store/...",
+        "icon"          : "https://lobi.co/img/icon/none_app_120.png",
+        "name"          : "ぬこランキング",
+        "uid"           : "444323ed3ee431c93e2973af27de611c6571666d"
     },
-    @"rankings" : @[
-        @{
-            @"order" : @{
-                @"display_score" : @"12345ほん",
-                @"icon"          : @"https://lobi.co/img/icon/none_user_72.png",
-                @"is_self"       : @"0",
-                @"name"          : @"こぬこ1",
-                @"rank"          : @"1",
-                @"score"         : @"12345",
-                @"uid"           : @"a1f952adefa56fdc2a83a0bc108e77384ff35a46",
+    "rankings" : [
+        {
+            "order" : {
+                "display_score" : "12345ほん",
+                "icon"          : "https://lobi.co/img/icon/none_user_72.png",
+                "is_self"       : "0",
+                "name"          : "こぬこ1",
+                "rank"          : "1",
+                "score"         : "12345",
+                "uid"           : "a1f952adefa56fdc2a83a0bc108e77384ff35a46",
             },
-            @"ranking" : @{
-                @"icon"       : @"https://lobi.co/img/icon/none_appranking_120.png",
-                @"id"         : @"shippo",
-                @"join_count" : @"100",
-                @"name"       : @"しっぽすう",
+            "ranking" : {
+                "icon"       : "https://lobi.co/img/icon/none_appranking_120.png",
+                "id"         : "shippo",
+                "join_count" : "100",
+                "name"       : "しっぽすう",
             }
         },
         ...
@@ -656,6 +665,11 @@ Xcode右のユーティリティを開き、`InfoPlist.strings`のローカラ�
 ----
 
 <a name="6"></a>
+
+## よくある質問
+- [よくある質問](./LobiSDK-FAQ)  
+
+<a name="7"></a>
 
 ## 他のフレームワークの実装・導入
 
