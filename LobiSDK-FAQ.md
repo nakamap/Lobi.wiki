@@ -1,12 +1,22 @@
 # よくある質問
 
-- [Unity の iOS アプリで、Xcode プロジェクトをビルドすると「'Lobi○○.h' file not found」エラーが発生する](#1)
-- [Unity の iOS アプリのファイルサイズを減らしたい](#2)
+
+
+- [ExID とはなんですか？](#1)
+- [iOS アプリで Xcode プロジェクトをビルドすると「'Lobi○○.h' file not found」エラーが発生します](#2)
+- [iOS アプリで Lobi SDK の機能を使おうとすると「Terminating app due to uncaught exception 'NSInvalidArgumentException', reason: '-[__NSPlaceholderDictionary initWithObjects:forKeys:count:]: attempt to insert nil object from objects[3]'」エラーが発生します](#3)
+- [Unity の iOS アプリのファイルサイズを減らしたい](#4)
 
 <a name="1"></a>
-#### Q. Unity の iOS アプリで、Xcode プロジェクトをビルドすると「'Lobi○○.h' file not found」エラーが発生する
+#### Q. ExID とはなんですか？
+#### A. 下記ページをご参照ください
+ExIDについて  
+[https://github.com/nakamap/docs/wiki/ExID](https://github.com/nakamap/docs/wiki/ExID)  
 
-#### A. Unity にインポートした Lobi SDK に対応する framework ファイルが Xcode プロジェクトに追加されていない可能性があります
+
+<a name="2"></a>
+#### Q. iOS アプリで Xcode プロジェクトをビルドすると「'Lobi○○.h' file not found」エラーが発生します
+#### A. 組み込んだ Lobi SDK に対応する framework ファイルが Xcode プロジェクトに追加されていない可能性があります
 
 Xcode プロジェクトに、各 SDK の動作に必要なファイルを追加してください。
 
@@ -17,7 +27,7 @@ Xcode プロジェクトに、各 SDK の動作に必要なファイルを追加
 | REC | LobiRec.framework、LobiRec.bundle |
 | ランキング | LobiRanking.framework、LobiRanking.bundle |
 
-Xcode プロジェクトの自動設定を利用する場合は、 Unity プロジェクトの"Assets/Plugins/Lobi/iOS"へ必要な bundle ファイルと framework ファイルをインポートする必要があります。
+Unity で Xcode プロジェクトの自動設定を利用する場合は、 Unity プロジェクトの"Assets/Plugins/Lobi/iOS"へ必要な bundle ファイルと framework ファイルをインポートする必要があります。
 もし使用しない SDK がある場合は、Unity プロジェクトから関連ファイルを削除してください。
 
 | 使用しない SDK | 削除するファイル |
@@ -25,8 +35,16 @@ Xcode プロジェクトの自動設定を利用する場合は、 Unity プロ�
 | チャット | ファイル名に"LobiChat"が含まれるファイル |
 | REC | ファイル名に"LobiRec"が含まれるファイル |
 | ランキング | ファイル名に"LobiRanking"が含まれるファイル |
+#### Q. iOS アプリで Lobi SDK の機能を使おうとすると「Terminating app due to uncaught exception 'NSInvalidArgumentException', reason: '-[__NSPlaceholderDictionary initWithObjects:forKeys:count:]: attempt to insert nil object from objects[3]'」エラーが発生します
 
-<a name="2"></a>
+#### A. Lobi SDK 初期化時のパラメーターが不正な可能性があります
+以下の Lobi SDK 初期化メソッドで accountBaseName に nil を指定するとエラーが発生します。accountBaseName には必ず文字列（空文字は不可）を指定してください
+
+```objectivec
+ (void)setupClientId:(NSString *)clientId accountBaseName:(NSString *)accountBaseName
+```
+
+<a name="4"></a>
 #### Q. Unity の iOS アプリのファイルサイズを減らしたい
 #### A. bundle ファイルを Unity プロジェクトにインポートしないことで、ファイルサイズを削減することが可能です
  Lobi SDK 5.3.4以降、導入ページの [Xcodeプロジェクトの自動設定] では、Unity プロジェクトに bundle ファイルをインポートすることで Xcode のプロジェクト設定を自動的に行う手順をご案内しています。
