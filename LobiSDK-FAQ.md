@@ -3,9 +3,13 @@
 
 
 - [ExID とはなんですか？](#1)
-- [iOS アプリで Xcode プロジェクトをビルドすると「'Lobi○○.h' file not found」エラーが発生します](#2)
-- [iOS アプリで Lobi SDK の機能を使おうとすると「Terminating app due to uncaught exception 'NSInvalidArgumentException', reason: '-[__NSPlaceholderDictionary initWithObjects:forKeys:count:]: attempt to insert nil object from objects[3]'」エラーが発生します](#3)
-- [Unity の iOS アプリのファイルサイズを減らしたい](#4)
+
+iOS
+
+- [Xcode プロジェクトをビルドすると「'Lobi○○.h' file not found」エラーが発生します](#2)
+- [Lobi SDK の API を呼び出すと「Terminating app due to uncaught exception 'NSInvalidArgumentException', reason: '-[__NSPlaceholderDictionary initWithObjects:forKeys:count:]: attempt to insert nil object from objects[3]'」エラーが発生します](#3)
+- [Lobi SDK の機能を使おうとすると「unrecognized selector sent to class XXX」エラーが発生します](#4)
+- [Unity の iOS アプリのファイルサイズを減らしたい](#5)
 
 <a name="1"></a>
 #### Q. ExID とはなんですか？
@@ -15,7 +19,7 @@ ExIDについて
 
 
 <a name="2"></a>
-#### Q. iOS アプリで Xcode プロジェクトをビルドすると「'Lobi○○.h' file not found」エラーが発生します
+#### Q. Xcode プロジェクトをビルドすると「'Lobi○○.h' file not found」エラーが発生します
 #### A. 組み込んだ Lobi SDK に対応する framework ファイルが Xcode プロジェクトに追加されていない可能性があります
 
 Xcode プロジェクトに、各 SDK の動作に必要なファイルを追加してください。
@@ -35,7 +39,8 @@ Unity で Xcode プロジェクトの自動設定を利用する場合は、 Uni
 | チャット | ファイル名に"LobiChat"が含まれるファイル |
 | REC | ファイル名に"LobiRec"が含まれるファイル |
 | ランキング | ファイル名に"LobiRanking"が含まれるファイル |
-#### Q. iOS アプリで Lobi SDK の機能を使おうとすると「Terminating app due to uncaught exception 'NSInvalidArgumentException', reason: '-[__NSPlaceholderDictionary initWithObjects:forKeys:count:]: attempt to insert nil object from objects[3]'」エラーが発生します
+
+#### Q. Lobi SDK の API を呼び出すと「Terminating app due to uncaught exception 'NSInvalidArgumentException', reason: '-[__NSPlaceholderDictionary initWithObjects:forKeys:count:]: attempt to insert nil object from objects[3]'」エラーが発生します
 
 #### A. Lobi SDK 初期化時のパラメーターが不正な可能性があります
 以下の Lobi SDK 初期化メソッドで accountBaseName に nil を指定するとエラーが発生します。accountBaseName には必ず文字列（空文字は不可）を指定してください
@@ -45,6 +50,11 @@ Unity で Xcode プロジェクトの自動設定を利用する場合は、 Uni
 ```
 
 <a name="4"></a>
+#### Q. Lobi SDK の機能を使おうとすると「unrecognized selector sent to class XXX」エラーが発生します
+#### A. Lobi SDK が正しく組み込まれていない、または Lobi SDK が壊れている可能性があります
+一度プロジェクトから Lobi SDK を削除し、[SDK の配布ページ](https://github.com/kayac/Lobi) から Lobi SDK を再度取得してプロジェクトに追加してください。
+
+<a name="5"></a>
 #### Q. Unity の iOS アプリのファイルサイズを減らしたい
 #### A. bundle ファイルを Unity プロジェクトにインポートしないことで、ファイルサイズを削減することが可能です
  Lobi SDK 5.3.4以降、導入ページの [Xcodeプロジェクトの自動設定] では、Unity プロジェクトに bundle ファイルをインポートすることで Xcode のプロジェクト設定を自動的に行う手順をご案内しています。
