@@ -220,6 +220,10 @@ LobiChat.create1on1GroupWithUserExternalId(userExid, new APICallback() {
 
 ## 未読グループ数・未読チャット数を取得する
 
+`LobiChatAPI.getUnreadGroupCount`を使うことで、参加しているグループ全体のなかで、未読のグループがいくつあるかを取得することができます。
+
+また、グループのexidを渡してよびだすことで、特定のグループの未読発言数を取得することもできます。
+
 ```java
 // 未読のあるグループの数を取得
 LobiChatAPI.getUnreadGroupCount(new LobiCoreAPI.APICallback() {
