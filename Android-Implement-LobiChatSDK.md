@@ -217,3 +217,65 @@ LobiChat.create1on1GroupWithUserExternalId(userExid, new APICallback() {
     }
 });
 ```
+
+## 未読グループ数・未読チャット数を取得する
+
+```java
+// 未読のあるグループの数を取得
+LobiChatAPI.getUnreadGroupCount(new LobiCoreAPI.APICallback() {
+    @Override
+    public void onResult(int code, final JSONObject response) {
+        // responseの形式は以下
+        // 成功時：{ count: 10 }
+        // 失敗時：{ error: "network error." }
+                
+        String error = null;
+        int count = 0;
+                
+        try {
+            count = response.getInt("count");
+        } catch(JSONException e) { /* なにもしない */ }
+        try {
+            error = response.getString("error");
+        } catch(JSONException e) { /* なにもしない */ }
+                
+        if (error != null) {
+            // error時の処理
+        } else {
+            // countを画面上に表示する、など
+        }
+    }
+});
+```
+
+```java
+// 特定のグループの未読チャット数を取得
+
+// グループのexid
+String sampleGroupExid = "sampleGroupExid";
+
+LobiChatAPI.getUnreadGroupCount(sampleGroupExid, new LobiCoreAPI.APICallback() {
+    @Override
+    public void onResult(int code, final JSONObject response) {
+        // responseの形式は以下
+        // 成功時：{ count: 10 }
+        // 失敗時：{ error: "network error." }
+                
+        String error = null;
+        int count = 0;
+                
+        try {
+            count = response.getInt("count");
+        } catch(JSONException e) { /* なにもしない */ }
+        try {
+            error = response.getString("error");
+        } catch(JSONException e) { /* なにもしない */ }
+                
+        if (error != null) {
+            // error時の処理
+        } else {
+            // countを画面上に表示する、など
+        }
+    }
+});
+```
