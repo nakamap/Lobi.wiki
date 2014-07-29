@@ -57,7 +57,7 @@ Unity で Xcode プロジェクトの自動設定を利用する場合は、 Uni
 
 <a name="5"></a>
 #### Q. Unity で Xcode プロジェクトの自動設定を利用してビルドすると、「error: couldn't parse contents of '/xxx/Info.plist': The data couldn’t be read because it isn’t in the correct format.」エラーが発生します
-#### A. 下記ページをご参照ください。
+#### A. Unity の「PlayerSettings」で Default Orientation が Auto Rotation に設定されている場合、現象が発生する可能性があります。下記ページをご参照ください。
 [http://forum.unity3d.com/threads/facebook-sdk-build-couldnt-parse-contents.212169/](http://forum.unity3d.com/threads/facebook-sdk-build-couldnt-parse-contents.212169/)
 
 
