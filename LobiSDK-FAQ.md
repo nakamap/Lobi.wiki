@@ -9,7 +9,8 @@ iOS
 - [Xcode プロジェクトをビルドすると「'Lobi○○.h' file not found」エラーが発生します](#2)
 - [Lobi SDK の API を呼び出すと「Terminating app due to uncaught exception 'NSInvalidArgumentException', reason: '-[__NSPlaceholderDictionary initWithObjects:forKeys:count:]: attempt to insert nil object from objects[3]'」エラーが発生します](#3)
 - [Lobi SDK の機能を使おうとすると「unrecognized selector sent to class XXX」エラーが発生します](#4)
-- [Unity の iOS アプリのファイルサイズを減らしたい](#5)
+- [Unity で Xcode プロジェクトの自動設定を利用してビルドすると、「error: couldn't parse contents of '/xxx/Info.plist': The data couldn’t be read because it isn’t in the correct format.」エラーが発生します](#5)
+- [Unity の iOS アプリのファイルサイズを減らしたい](#6)
 
 <a name="1"></a>
 #### Q. ExID とはなんですか？
@@ -55,6 +56,12 @@ Unity で Xcode プロジェクトの自動設定を利用する場合は、 Uni
 一度プロジェクトから Lobi SDK を削除し、[SDK の配布ページ](https://github.com/kayac/Lobi) から Lobi SDK を再度取得してプロジェクトに追加してください。
 
 <a name="5"></a>
+#### Q. Unity で Xcode プロジェクトの自動設定を利用してビルドすると、「error: couldn't parse contents of '/xxx/Info.plist': The data couldn’t be read because it isn’t in the correct format.」エラーが発生します
+#### A. 下記ページをご参照ください。
+[http://forum.unity3d.com/threads/facebook-sdk-build-couldnt-parse-contents.212169/](http://forum.unity3d.com/threads/facebook-sdk-build-couldnt-parse-contents.212169/)
+
+
+<a name="6"></a>
 #### Q. Unity の iOS アプリのファイルサイズを減らしたい
 #### A. bundle ファイルを Unity プロジェクトにインポートしないことで、ファイルサイズを削減することが可能です
  Lobi SDK 5.3.4以降、導入ページの [Xcodeプロジェクトの自動設定] では、Unity プロジェクトに bundle ファイルをインポートすることで Xcode のプロジェクト設定を自動的に行う手順をご案内しています。
