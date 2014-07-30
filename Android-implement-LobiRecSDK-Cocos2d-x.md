@@ -340,6 +340,8 @@ LobiRecSDKでは以下のイベント発生時に`Broadcast Intent`の送信を�
 
 ## FAQ
 
+<a name="h2-multiple-dex-files-define"></a>
+
 ### Multiple dex files define エラーが発生し、apkを作成できない
 
 apkを作成しようとした際に以下のエラーが発生する
@@ -350,5 +352,5 @@ apkを作成しようとした際に以下のエラーが発生する
 ```
 
 `android-support-v4.jar`が重複しています。  
-`Android/LobiCore/libs/android-support-v4.jar`を削除後再度apkを作成してください
+`Android/LobiCore/libs/android-support-v4.jar`を削除後、再度apkを作成してください
 

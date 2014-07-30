@@ -16,6 +16,7 @@
     - [5.3.0よりも前のLobi Rec SDKからバージョンアップしたい](#h2-transfer-530)
     - [録音された音の速度がおかしい](#h2-output-sampling-rate)
     - [一部のカメラしか録画されない](#h2-camera-script-problem)
+    - [ビルド時に UNEXPECTED TOP-LEVEL EXCEPTION が発生する](#h2-multiple-dex-files-define)
 
 
 ***************************************************************
@@ -199,3 +200,17 @@ Androidでは行わないでください。
 
 `Assets/LobiSDK/Scripts/LobiRecCamera.cs`
 を録画したい全てのカメラにアタッチしてください。
+
+<a name="h2-multiple-dex-files-define"></a>
+
+### ビルド時に UNEXPECTED TOP-LEVEL EXCEPTION が発生する
+
+ビルドを実行すると以下のエラーが `stderr` として出力される
+
+```
+UNEXPECTED TOP-LEVEL EXCEPTION:
+java.lang.IllegalArgumentException: already added: Landroid/support/v4/accessibilityservice/AccessibilityServiceInfoCompat$AccessibilityServiceInfoIcsImpl;
+```
+
+`android-support-v4.jar`が重複しています。  
+`Android/LobiCore/libs/android-support-v4.jar`を削除後、再度ビルドを実行してください。
