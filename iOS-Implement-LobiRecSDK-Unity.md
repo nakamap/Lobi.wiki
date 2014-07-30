@@ -212,6 +212,12 @@ LobiSDKにサインアップする際のデフォルトのユーザー名とな�
 | REC | ファイル名に"LobiRec"が含まれるファイル |
 | ランキング | ファイル名に"LobiRanking"が含まれるファイル |
 
+> **NOTE**  
+> アプリ内で `main.mm` の `AppControllerClassName` の値を書換えている場合、Lobi の初期化処理などが実行されないため、Lobi の機能を利用することができません。その場合は、Xcode プロジェクトの `Libraries/LobiUnityAppController.mm` 内の処理を適切な位置へ手動で追加してください。
+> 
+> `#ifdef LOBI_CHAT`〜`#endif` で囲まれている部分はチャット SDK のみで必要なコードで、`#ifdef LOBI_REC`〜`#endif`で囲まれている部分は REC SDK のみで必要なコードです。
+>
+
 <a name="3.1"></a>
 
 ### テストボタンの表示
