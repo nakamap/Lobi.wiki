@@ -7,6 +7,7 @@
 - [Unity 導入準備](#1)
 - [インストール手順 - iOS Unity](#2)
 	- [Unityプロジェクトへの追加](#2.1)
+    - [プレハブの設置](#2.2)
 	- [録画コードの実装](#2.3)
 	- [プレイ動画シェア画面表示コードの実装](#2.4)
 	- [動画一覧画面表示コードの実装](#2.5)
@@ -84,6 +85,16 @@ LobiSDKとUnityプログラムとの連携を行うためのファイルが格�
 ### Unityプロジェクトへの追加
 
 通常のUnityパッケージと同様に`Assets->Import Package->Custom Package...`から`Lobi.unitypackage`を選択し、インポートしてください。  
+
+<a name="2.2"></a>
+
+### プレハブの設置
+
+`Assets/LobiSDK/Scripts/LobiRec.prefab`をゲームの一番始めのシーンに配置してください。  
+
+録画機能を操作するサンプルのGUIも用意してあります。
+`LobiRecScene/LobiRecScene.cs`をメインカメラなどにアタッチしてください。
+
 <a name="2.3"></a>
 
 ### 録画コードの実装
