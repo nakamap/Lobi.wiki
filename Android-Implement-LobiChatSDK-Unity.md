@@ -188,3 +188,20 @@ if (LobiCoreBridge.IsReady()) {
     // Lobiのアカウントが存在していない場合の処理
 }
 ```
+
+## 特定のユーザーと、1対1のチャットを始める
+
+`LobiChatBridge.Create1on1GroupWithUserExternalId`を使うと、
+特定のユーザーと1対1のプライベートグループを作成し、すぐに開くことができます。
+
+ゲーム内で、「このユーザーに話しかける」というような機能を作成したいときに便利です。
+
+話しかけるユーザーの指定には[external ID](https://github.com/nakamap/docs/wiki/ExID)が必要です。
+
+```csharp
+LobiChatBridge.Create1on1GroupWithUserExternalId(
+    name,
+    "Create1on1GroupWithUserExternalIdCallback",
+    "sample_friend_exid"
+);
+```

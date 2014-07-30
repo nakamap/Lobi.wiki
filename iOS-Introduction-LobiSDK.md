@@ -20,8 +20,7 @@ Lobi SDKはCocoa Touch Frameworkを始め、Unity / Cocos2d / Cocos2d-x など�
 
 Lobi SDKは[https://github.com/kayac/Lobi](https://github.com/kayac/Lobi)にて管理されています。  
 Lobi SDKが組み込まれたサンプルプロジェクトは以下の環境で用意されています。  
-
-- [Unity](#2.1)  
+ 
 - [Cocos2d / Cocos2d-x](#2.2)  
 - [Cocoa Touch Framework GLKit](#2.3)  
 
@@ -32,16 +31,6 @@ Lobi SDKが組み込まれたサンプルプロジェクトは以下の環境で
 git clone git@github.com:kayac/Lobi.git
 ```  
 gitコマンドにてcloneしてご利用ください。  
-
-<a name="2.1"></a>
-
-### Unityサンプルプロジェクトの確認について
-
-gitのファイルサイズの制限のため分割ファイルで提供させて頂いています。  
-Unity_Xcodeディレクトリ内の cat_sample.sh を起動し、sample.zipを生成してください。  
-sample.zipを解凍し、sampleディレクトリ内のUnity-iPhone.xcodeprojよりご確認いただけます。  
-
-![](images/rec/unity_sample.png)  
 
 <a name="2.2"></a>
 
