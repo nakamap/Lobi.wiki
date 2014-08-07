@@ -11,16 +11,17 @@ iOS
 - [Lobi SDK の機能を使おうとすると「unrecognized selector sent to class XXX」エラーが発生します](#4)
 - [Unity で Xcode プロジェクトの自動設定を利用してビルドすると、「error: couldn't parse contents of '/xxx/Info.plist': The data couldn’t be read because it isn’t in the correct format.」エラーが発生します](#5)
 - [Unity の iOS アプリのファイルサイズを減らしたい](#6)
+- [Cocos2d 及び Cocos2d-x でバックグラウンドで音楽を再生中は、そちらを優先したい](#7)
 
 <a name="1"></a>
-#### Q. ExID とはなんですか？
+## Q. ExID とはなんですか？
 #### A. 下記ページをご参照ください
 ExIDについて  
 [https://github.com/nakamap/docs/wiki/ExID](https://github.com/nakamap/docs/wiki/ExID)  
 
 
 <a name="2"></a>
-#### Q. Xcode プロジェクトをビルドすると「'Lobi○○.h' file not found」エラーが発生します
+## Q. Xcode プロジェクトをビルドすると「'Lobi○○.h' file not found」エラーが発生します
 #### A. 組み込んだ Lobi SDK に対応する framework ファイルが Xcode プロジェクトに追加されていない可能性があります
 
 Xcode プロジェクトに、各 SDK の動作に必要なファイルを追加してください。
@@ -42,8 +43,7 @@ Unity で Xcode プロジェクトの自動設定を利用する場合は、 Uni
 | REC | ファイル名に"LobiRec"が含まれるファイル |
 | ランキング | ファイル名に"LobiRanking"が含まれるファイル |
 
-#### Q. Lobi SDK の API を呼び出すと「Terminating app due to uncaught exception 'NSInvalidArgumentException', reason: '-[__NSPlaceholderDictionary initWithObjects:forKeys:count:]: attempt to insert nil object from objects[3]'」エラーが発生します
-
+## Q. Lobi SDK の API を呼び出すと「Terminating app due to uncaught exception 'NSInvalidArgumentException', reason: '-[__NSPlaceholderDictionary initWithObjects:forKeys:count:]: attempt to insert nil object from objects[3]'」エラーが発生します
 #### A. Lobi SDK 初期化時のパラメーターが不正な可能性があります
 以下の Lobi SDK 初期化メソッドで accountBaseName に nil を指定するとエラーが発生します。accountBaseName には必ず文字列（空文字は不可）を指定してください
 
@@ -52,19 +52,43 @@ Unity で Xcode プロジェクトの自動設定を利用する場合は、 Uni
 ```
 
 <a name="4"></a>
-#### Q. Lobi SDK の機能を使おうとすると「unrecognized selector sent to class XXX」エラーが発生します
+## Q. Lobi SDK の機能を使おうとすると「unrecognized selector sent to class XXX」エラーが発生します
 #### A. Lobi SDK が正しく組み込まれていない、または Lobi SDK が壊れている可能性があります
 一度プロジェクトから Lobi SDK を削除し、[SDK の配布ページ](https://github.com/kayac/Lobi) から Lobi SDK を再度取得してプロジェクトに追加してください。
 
 <a name="5"></a>
-#### Q. Unity で Xcode プロジェクトの自動設定を利用してビルドすると、「error: couldn't parse contents of '/xxx/Info.plist': The data couldn’t be read because it isn’t in the correct format.」エラーが発生します
+## Q. Unity で Xcode プロジェクトの自動設定を利用してビルドすると、「error: couldn't parse contents of '/xxx/Info.plist': The data couldn’t be read because it isn’t in the correct format.」エラーが発生します
 #### A. Unity の「PlayerSettings」で Default Orientation が Auto Rotation に設定されている場合、現象が発生する可能性があります。下記ページをご参照ください。
 [http://forum.unity3d.com/threads/facebook-sdk-build-couldnt-parse-contents.212169/](http://forum.unity3d.com/threads/facebook-sdk-build-couldnt-parse-contents.212169/)
 
 
 <a name="6"></a>
-#### Q. Unity の iOS アプリのファイルサイズを減らしたい
+## Q. Unity の iOS アプリのファイルサイズを減らしたい
 #### A. bundle ファイルを Unity プロジェクトにインポートしないことで、ファイルサイズを削減することが可能です
  Lobi SDK 5.3.4以降、導入ページの [Xcodeプロジェクトの自動設定] では、Unity プロジェクトに bundle ファイルをインポートすることで Xcode のプロジェクト設定を自動的に行う手順をご案内しています。
 
 しかし、Unity プロジェクトに bundle ファイルをインポートすると、bundle ファイル内の画像のテクスチャが生成され、その分アプリサイズが増加してしまいます（約0.1MB）。bundle ファイルは Unity プロジェクトにインポートせず Xcode プロジェクトに手動で追加することで、この増加を防ぐことが可能です。
+
+<a name="7"></a>
+## Q. Cocos2d 及び Cocos2d-x でバックグラウンドで音楽を再生中は、そちらを優先したい
+#### A. 下記のコードを追加してください。
+
+```objective-c
+// Lobi の初期化の前に AudioSession のカテゴリを `AVAudioSessionCategoryAmbient` に変更する。
+NSError *error = nil;
+[[AVAudioSession sharedInstance] setCategory:AVAudioSessionCategoryAmbient error:&error];
+NSCAssert(error == nil, @"[[AVAudioSession sharedInstance] setCategory:AVAudioSessionCategoryAmbient error:&error] fail : %@", [error description]);
+
+[LobiCore setupClientId:@"f92bd261db0bf4a1cf277fcee37d26d07d1e06ec" accountBaseName:@"kayac"];
+```
+
+```objective-c
+// マイクが有効な場合は強制的に BGM が鳴動するようにモードを変更し、
+// 再度通常のモードへ更新する。
+if([LobiRec sharedInstance].micEnable){
+    [[CDAudioManager sharedManager] setMode:kAMM_FxPlusMusic];
+    [[CDAudioManager sharedManager] setMode:kAMM_FxPlusMusicIfNoOtherAudio];
+}
+[LobiRec startCapturing];
+
+```
