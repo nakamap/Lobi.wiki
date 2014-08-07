@@ -76,10 +76,14 @@ Unity で Xcode プロジェクトの自動設定を利用する場合は、 Uni
 ```objective-c
 // Lobi の初期化の前に AudioSession のカテゴリを `AVAudioSessionCategoryAmbient` に変更する。
 NSError *error = nil;
-[[AVAudioSession sharedInstance] setCategory:AVAudioSessionCategoryAmbient error:&error];
-NSCAssert(error == nil, @"[[AVAudioSession sharedInstance] setCategory:AVAudioSessionCategoryAmbient error:&error] fail : %@", [error description]);
+[[AVAudioSession sharedInstance] setCategory:AVAudioSessionCategoryAmbient
+                                       error:&error];
+NSCAssert(error == nil,
+          @"[[AVAudioSession sharedInstance] setCategory:AVAudioSessionCategoryAmbient error:&error] fail : %@",
+          [error description]);
 
-[LobiCore setupClientId:@"f92bd261db0bf4a1cf277fcee37d26d07d1e06ec" accountBaseName:@"kayac"];
+[LobiCore setupClientId:@"f92bd261db0bf4a1cf277fcee37d26d07d1e06ec"
+        accountBaseName:@"kayac"];
 ```
 
 ```objective-c
