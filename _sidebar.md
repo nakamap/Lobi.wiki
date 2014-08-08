@@ -17,3 +17,4 @@
    - [Unity Android](./Android-Implement-LobiRecSDK-Unity)
    - [Cocos2d-x Android](./Android-implement-LobiRecSDK-Cocos2d-x)
  - [よくある質問](./LobiSDK-FAQ)  
+   - [Exidとゲームユーザーについて](https://github.com/nakamap/docs/wiki/sdk-account-transfer)
