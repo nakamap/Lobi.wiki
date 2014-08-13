@@ -10,8 +10,9 @@ iOS
 - [Lobi SDK の API を呼び出すと「Terminating app due to uncaught exception 'NSInvalidArgumentException', reason: '-[__NSPlaceholderDictionary initWithObjects:forKeys:count:]: attempt to insert nil object from objects[3]'」エラーが発生します](#3)
 - [Lobi SDK の機能を使おうとすると「unrecognized selector sent to class XXX」エラーが発生します](#4)
 - [Unity で Xcode プロジェクトの自動設定を利用してビルドすると、「error: couldn't parse contents of '/xxx/Info.plist': The data couldn’t be read because it isn’t in the correct format.」エラーが発生します](#5)
-- [Unity の iOS アプリのファイルサイズを減らしたい](#6)
-- [Cocos2d 及び Cocos2d-x でバックグラウンドで音楽を再生中は、そちらを優先したい](#7)
+- [BuildPipeline.BuildPlayer() を使い、Unity で Xcode プロジェクトの自動設定を利用してビルドすると、「UriFormatException」エラーが発生します](#6)
+- [Unity の iOS アプリのファイルサイズを減らしたい](#7)
+- [Cocos2d 及び Cocos2d-x でバックグラウンドで音楽を再生中は、そちらを優先したい](#8)
 
 <a name="1"></a>
 ## Q. ExID とはなんですか？
@@ -43,6 +44,20 @@ Unity で Xcode プロジェクトの自動設定を利用する場合は、 Uni
 | REC | ファイル名に"LobiRec"が含まれるファイル |
 | ランキング | ファイル名に"LobiRanking"が含まれるファイル |
 
+BuildPipeline.BuildPlayer() を使って Unity プロジェクトをビルドする場合、第 2 引数には絶対パスを指定してください。
+
+良い例：
+
+```objectivec
+ BuildPipeline.BuildPlayer(scenes, "/Users/hoge/fuga/iOS", BuildTarget.iPhone, BuildOptions.None);
+```
+
+悪い例（Xcode プロジェクト設定に失敗します）：
+
+```objectivec
+ BuildPipeline.BuildPlayer(scenes, "iOS", BuildTarget.iPhone, BuildOptions.None);
+```
+
 ## Q. Lobi SDK の API を呼び出すと「Terminating app due to uncaught exception 'NSInvalidArgumentException', reason: '-[__NSPlaceholderDictionary initWithObjects:forKeys:count:]: attempt to insert nil object from objects[3]'」エラーが発生します
 #### A. Lobi SDK 初期化時のパラメーターが不正な可能性があります
 以下の Lobi SDK 初期化メソッドで accountBaseName に nil を指定するとエラーが発生します。accountBaseName には必ず文字列（空文字は不可）を指定してください
@@ -61,15 +76,31 @@ Unity で Xcode プロジェクトの自動設定を利用する場合は、 Uni
 #### A. Unity の「PlayerSettings」で Default Orientation が Auto Rotation に設定されている場合、現象が発生する可能性があります。下記ページをご参照ください。
 [http://forum.unity3d.com/threads/facebook-sdk-build-couldnt-parse-contents.212169/](http://forum.unity3d.com/threads/facebook-sdk-build-couldnt-parse-contents.212169/)
 
-
 <a name="6"></a>
+## Q. BuildPipeline.BuildPlayer() を使い、Unity で Xcode プロジェクトの自動設定を利用してビルドすると、「UriFormatException」エラーが発生します
+#### A. BuildPipeline.BuildPlayer() の第 2 引数には絶対パスを指定してください。
+
+良い例：
+
+```objectivec
+ BuildPipeline.BuildPlayer(scenes, "/Users/hoge/fuga/iOS", BuildTarget.iPhone, BuildOptions.None);
+```
+
+悪い例（Xcode プロジェクトの設定に失敗します）：
+
+```objectivec
+ BuildPipeline.BuildPlayer(scenes, "iOS", BuildTarget.iPhone, BuildOptions.None);
+```
+
+
+<a name="7"></a>
 ## Q. Unity の iOS アプリのファイルサイズを減らしたい
 #### A. bundle ファイルを Unity プロジェクトにインポートしないことで、ファイルサイズを削減することが可能です
  Lobi SDK 5.3.4以降、導入ページの [Xcodeプロジェクトの自動設定] では、Unity プロジェクトに bundle ファイルをインポートすることで Xcode のプロジェクト設定を自動的に行う手順をご案内しています。
 
 しかし、Unity プロジェクトに bundle ファイルをインポートすると、bundle ファイル内の画像のテクスチャが生成され、その分アプリサイズが増加してしまいます（約0.1MB）。bundle ファイルは Unity プロジェクトにインポートせず Xcode プロジェクトに手動で追加することで、この増加を防ぐことが可能です。
 
-<a name="7"></a>
+<a name="8"></a>
 ## Q. Cocos2d 及び Cocos2d-x でバックグラウンドで音楽を再生中は、そちらを優先したい
 #### A. 下記のコードを追加してください。
 
