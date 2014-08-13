@@ -154,7 +154,7 @@ public class RecWrapper : object {
 ```
 
 > **NOTE**  
-> カテゴリの詳細は開発者ページをご確認ください。
+> カテゴリの詳細は[開発者ページ](http://developer.lobi.co)をご確認ください。
 
 <a name="2.5"></a>
 
@@ -260,4 +260,3 @@ Xcode右のユーティリティを開き、`InfoPlist.strings`のローカラ�
 
 - [Lobi チャットの実装・導入(iOS)](./iOS-Implement-LobiChatSDK-Unity)  
 - [Lobi ランキングの実装・導入(iOS)](./iOS-Implement-LobiRankingSDK-Unity)  
-
