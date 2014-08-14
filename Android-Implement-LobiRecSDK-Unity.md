@@ -17,6 +17,7 @@
     - [録音された音の速度がおかしい](#h2-output-sampling-rate)
     - [一部のカメラしか録画されない](#h2-camera-script-problem)
     - [ビルド時に UNEXPECTED TOP-LEVEL EXCEPTION が発生する](#h2-multiple-dex-files-define)
+    - [Unityで解像度の設定をしているが、録画には反映されない](#h2-output-screen-resolution)
 
 
 ***************************************************************
@@ -213,4 +214,27 @@ java.lang.IllegalArgumentException: already added: Landroid/support/v4/accessibi
 ```
 
 `android-support-v4.jar`が重複しています。  
-`Android/LobiCore/libs/android-support-v4.jar`を削除後、再度ビルドを実行してください。
+`Android/LobiCore/libs/android-support-v4-r13.jar`を削除後、再度ビルドを実行してください。
+
+ビルド後にLobiRec関連のActivityへ遷移すると強制終了する場合は、重複していた`android-support-v4.jar`が古いことが考えられます。
+`android-support-v4.jar`を最新のものにアップデートしてください。
+
+http://developer.android.com/tools/support-library/setup.html
+
+
+<a name="h2-output-screen-resolution"></a>
+
+### Unityで解像度の設定をしているが、録画に反映されない
+
+```csharp
+Screen.SetResolution(width, height, true);
+```
+
+等によって、解像度を変更している場合、**LobiRecプレハブの生成前** に以下を呼ぶ必要があります。
+
+```csharp
+LobiRec.SetResolution(width, height);
+```
+
+いずれかのシーンでLobiRecプレハブがすでに生成されていた場合、LobiRecに対する解像度の設定は反映されません。
+

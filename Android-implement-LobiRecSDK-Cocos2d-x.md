@@ -352,5 +352,9 @@ apkを作成しようとした際に以下のエラーが発生する
 ```
 
 `android-support-v4.jar`が重複しています。  
-`Android/LobiCore/libs/android-support-v4.jar`を削除後、再度apkを作成してください
+`Android/LobiCore/libs/android-support-v4-r13.jar`を削除後、再度apkを作成してください
 
+ビルド後にLobiRec関連のActivityへ遷移すると強制終了する場合は、重複していた`android-support-v4.jar`が古いことが考えられます。
+`android-support-v4.jar`を最新のものにアップデートしてください。
+
+http://developer.android.com/tools/support-library/setup.html
