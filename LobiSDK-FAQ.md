@@ -10,17 +10,19 @@ iOS
 - [Lobi SDK の API を呼び出すと「Terminating app due to uncaught exception 'NSInvalidArgumentException', reason: '-[__NSPlaceholderDictionary initWithObjects:forKeys:count:]: attempt to insert nil object from objects[3]'」エラーが発生します](#3)
 - [Lobi SDK の機能を使おうとすると「unrecognized selector sent to class XXX」エラーが発生します](#4)
 - [Unity で Xcode プロジェクトの自動設定を利用してビルドすると、「error: couldn't parse contents of '/xxx/Info.plist': The data couldn’t be read because it isn’t in the correct format.」エラーが発生します](#5)
-- [Unity の iOS アプリのファイルサイズを減らしたい](#6)
+- [BuildPipeline.BuildPlayer() を使い、Unity で Xcode プロジェクトの自動設定を利用してビルドすると、「UriFormatException」エラーが発生します](#6)
+- [Unity の iOS アプリのファイルサイズを減らしたい](#7)
+- [Cocos2d 及び Cocos2d-x でバックグラウンドで音楽を再生中は、そちらを優先したい](#8)
 
 <a name="1"></a>
-#### Q. ExID とはなんですか？
+## Q. ExID とはなんですか？
 #### A. 下記ページをご参照ください
 ExIDについて  
 [https://github.com/nakamap/docs/wiki/ExID](https://github.com/nakamap/docs/wiki/ExID)  
 
 
 <a name="2"></a>
-#### Q. Xcode プロジェクトをビルドすると「'Lobi○○.h' file not found」エラーが発生します
+## Q. Xcode プロジェクトをビルドすると「'Lobi○○.h' file not found」エラーが発生します
 #### A. 組み込んだ Lobi SDK に対応する framework ファイルが Xcode プロジェクトに追加されていない可能性があります
 
 Xcode プロジェクトに、各 SDK の動作に必要なファイルを追加してください。
@@ -34,6 +36,7 @@ Xcode プロジェクトに、各 SDK の動作に必要なファイルを追加
 
 Unity で Xcode プロジェクトの自動設定を利用する場合は、 Unity プロジェクトの"Assets/Plugins/Lobi/iOS"へ必要な bundle ファイルと framework ファイルをインポートする必要があります。
 もし使用しない SDK がある場合は、Unity プロジェクトから関連ファイルを削除してください。
+インポート後にも出力した Xcode プロジェクトにファイルが追加されない場合は、Xcode プロジェクトに直接ファイルを追加してください。
 
 | 使用しない SDK | 削除するファイル |
 |:-----------|:------------|
@@ -41,8 +44,21 @@ Unity で Xcode プロジェクトの自動設定を利用する場合は、 Uni
 | REC | ファイル名に"LobiRec"が含まれるファイル |
 | ランキング | ファイル名に"LobiRanking"が含まれるファイル |
 
-#### Q. Lobi SDK の API を呼び出すと「Terminating app due to uncaught exception 'NSInvalidArgumentException', reason: '-[__NSPlaceholderDictionary initWithObjects:forKeys:count:]: attempt to insert nil object from objects[3]'」エラーが発生します
+BuildPipeline.BuildPlayer() を使って Unity プロジェクトをビルドする場合、第 2 引数には絶対パスを指定してください。
 
+良い例：
+
+```objectivec
+ BuildPipeline.BuildPlayer(scenes, "/Users/hoge/fuga/iOS", BuildTarget.iPhone, BuildOptions.None);
+```
+
+悪い例（Xcode プロジェクト設定に失敗します）：
+
+```objectivec
+ BuildPipeline.BuildPlayer(scenes, "iOS", BuildTarget.iPhone, BuildOptions.None);
+```
+
+## Q. Lobi SDK の API を呼び出すと「Terminating app due to uncaught exception 'NSInvalidArgumentException', reason: '-[__NSPlaceholderDictionary initWithObjects:forKeys:count:]: attempt to insert nil object from objects[3]'」エラーが発生します
 #### A. Lobi SDK 初期化時のパラメーターが不正な可能性があります
 以下の Lobi SDK 初期化メソッドで accountBaseName に nil を指定するとエラーが発生します。accountBaseName には必ず文字列（空文字は不可）を指定してください
 
@@ -51,19 +67,76 @@ Unity で Xcode プロジェクトの自動設定を利用する場合は、 Uni
 ```
 
 <a name="4"></a>
-#### Q. Lobi SDK の機能を使おうとすると「unrecognized selector sent to class XXX」エラーが発生します
+## Q. Lobi SDK の機能を使おうとすると「unrecognized selector sent to class XXX」エラーが発生します
 #### A. Lobi SDK が正しく組み込まれていない、または Lobi SDK が壊れている可能性があります
 一度プロジェクトから Lobi SDK を削除し、[SDK の配布ページ](https://github.com/kayac/Lobi) から Lobi SDK を再度取得してプロジェクトに追加してください。
 
 <a name="5"></a>
-#### Q. Unity で Xcode プロジェクトの自動設定を利用してビルドすると、「error: couldn't parse contents of '/xxx/Info.plist': The data couldn’t be read because it isn’t in the correct format.」エラーが発生します
+## Q. Unity で Xcode プロジェクトの自動設定を利用してビルドすると、「error: couldn't parse contents of '/xxx/Info.plist': The data couldn’t be read because it isn’t in the correct format.」エラーが発生します
 #### A. Unity の「PlayerSettings」で Default Orientation が Auto Rotation に設定されている場合、現象が発生する可能性があります。下記ページをご参照ください。
 [http://forum.unity3d.com/threads/facebook-sdk-build-couldnt-parse-contents.212169/](http://forum.unity3d.com/threads/facebook-sdk-build-couldnt-parse-contents.212169/)
 
-
 <a name="6"></a>
-#### Q. Unity の iOS アプリのファイルサイズを減らしたい
+## Q. BuildPipeline.BuildPlayer() を使い、Unity で Xcode プロジェクトの自動設定を利用してビルドすると、「UriFormatException」エラーが発生します
+#### A. BuildPipeline.BuildPlayer() の第 2 引数には絶対パスを指定してください。
+
+良い例：
+
+```objectivec
+ BuildPipeline.BuildPlayer(scenes, "/Users/hoge/fuga/iOS", BuildTarget.iPhone, BuildOptions.None);
+```
+
+悪い例（Xcode プロジェクトの設定に失敗します）：
+
+```objectivec
+ BuildPipeline.BuildPlayer(scenes, "iOS", BuildTarget.iPhone, BuildOptions.None);
+```
+
+
+<a name="7"></a>
+## Q. Unity の iOS アプリのファイルサイズを減らしたい
 #### A. bundle ファイルを Unity プロジェクトにインポートしないことで、ファイルサイズを削減することが可能です
  Lobi SDK 5.3.4以降、導入ページの [Xcodeプロジェクトの自動設定] では、Unity プロジェクトに bundle ファイルをインポートすることで Xcode のプロジェクト設定を自動的に行う手順をご案内しています。
 
 しかし、Unity プロジェクトに bundle ファイルをインポートすると、bundle ファイル内の画像のテクスチャが生成され、その分アプリサイズが増加してしまいます（約0.1MB）。bundle ファイルは Unity プロジェクトにインポートせず Xcode プロジェクトに手動で追加することで、この増加を防ぐことが可能です。
+
+<a name="8"></a>
+## Q. Cocos2d 及び Cocos2d-x でバックグラウンドで音楽を再生中は、そちらを優先したい
+#### A. 下記のコードを追加してください。
+
+```objective-c
+// Lobi の初期化の前に AudioSession のカテゴリを `AVAudioSessionCategoryAmbient` に変更する。
+NSError *error = nil;
+[[AVAudioSession sharedInstance] setCategory:AVAudioSessionCategoryAmbient
+                                       error:&error];
+NSCAssert(error == nil,
+          @"[[AVAudioSession sharedInstance] setCategory:AVAudioSessionCategoryAmbient error:&error] fail : %@",
+          [error description]);
+
+[LobiCore setupClientId:@"f92bd261db0bf4a1cf277fcee37d26d07d1e06ec"
+        accountBaseName:@"kayac"];
+```
+
+```objective-c
+// マイクが有効な場合は強制的にゲームBGMが鳴動するようにモードを変更し、
+// 再度通常のモードへ更新する。
+if([LobiRec sharedInstance].micEnable){
+    [[CDAudioManager sharedManager] setMode:kAMM_FxPlusMusic];
+    [[CDAudioManager sharedManager] setMode:kAMM_FxPlusMusicIfNoOtherAudio];
+}
+[LobiRec startCapturing];
+
+```
+
+オーディオの状態と端末から再生される音及び録画される音
+
+| バックグラウンドオーディオ | マイク | 端末から再生される音                  | 録画される音                  |
+| -------------------------: | -----: | ------------------------------------- | ----------------------------- |
+|                       無効 |   無効 | ゲームBGM + ゲームSE                  | ゲームBGM + ゲームSE          |
+|                       無効 |   有効 | ゲームBGM + ゲームSE                  | ゲームBGM + ゲームSE + マイク |
+|                       有効 |   無効 | バックグラウンドオーディオ + ゲームSE | ゲームSE                      |
+|                       有効 |   有効 | ゲームBGM + ゲームSE                  | ゲームBGM + ゲームSE + マイク |
+
+> **NOTE**  
+> バックグラウンドオーディオ有効かつマイク有効の場合は、上記に書かれているようにゲームBGMが鳴動するように
+> モードを変更してください。その後、ゲームBGM再生させる必要があります。

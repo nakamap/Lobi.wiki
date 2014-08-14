@@ -7,6 +7,7 @@
 - [Unity 導入準備](#1)
 - [インストール手順 - iOS Unity](#2)
 	- [Unityプロジェクトへの追加](#2.1)
+    - [プレハブの設置](#2.2)
 	- [録画コードの実装](#2.3)
 	- [プレイ動画シェア画面表示コードの実装](#2.4)
 	- [動画一覧画面表示コードの実装](#2.5)
@@ -84,6 +85,16 @@ LobiSDKとUnityプログラムとの連携を行うためのファイルが格�
 ### Unityプロジェクトへの追加
 
 通常のUnityパッケージと同様に`Assets->Import Package->Custom Package...`から`Lobi.unitypackage`を選択し、インポートしてください。  
+
+<a name="2.2"></a>
+
+### プレハブの設置
+
+`Assets/LobiSDK/Scripts/LobiRec.prefab`をゲームの一番始めのシーンに配置してください。  
+
+録画機能を操作するサンプルのGUIも用意してあります。
+`LobiRecScene/LobiRecScene.cs`をメインカメラなどにアタッチしてください。
+
 <a name="2.3"></a>
 
 ### 録画コードの実装
@@ -143,7 +154,7 @@ public class RecWrapper : object {
 ```
 
 > **NOTE**  
-> カテゴリの詳細は開発者ページをご確認ください。
+> カテゴリの詳細は[開発者ページ](http://developer.lobi.co)をご確認ください。
 
 <a name="2.5"></a>
 
@@ -201,6 +212,12 @@ LobiSDKにサインアップする際のデフォルトのユーザー名とな�
 | REC | ファイル名に"LobiRec"が含まれるファイル |
 | ランキング | ファイル名に"LobiRanking"が含まれるファイル |
 
+> **NOTE**  
+> アプリ内で `main.mm` の `AppControllerClassName` の値を書換えている場合、Lobi の初期化処理などが実行されないため、Lobi の機能を利用することができません。その場合は、Xcode プロジェクトの `Libraries/LobiUnityAppController.mm` 内の処理を適切な位置へ手動で追加してください。
+> 
+> `#ifdef LOBI_CHAT`〜`#endif` で囲まれている部分はチャット SDK のみで必要なコードで、`#ifdef LOBI_REC`〜`#endif`で囲まれている部分は REC SDK のみで必要なコードです。
+>
+
 <a name="3.1"></a>
 
 ### テストボタンの表示
@@ -243,4 +260,3 @@ Xcode右のユーティリティを開き、`InfoPlist.strings`のローカラ�
 
 - [Lobi チャットの実装・導入(iOS)](./iOS-Implement-LobiChatSDK-Unity)  
 - [Lobi ランキングの実装・導入(iOS)](./iOS-Implement-LobiRankingSDK-Unity)  
-
