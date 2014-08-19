@@ -4,6 +4,8 @@
 
 - [ExID とはなんですか？](#1)
 
+- [ランキングの正確な集計期間を教えてください](#1.1)
+
 iOS
 
 - [Xcode プロジェクトをビルドすると「'Lobi○○.h' file not found」エラーが発生します](#2)
@@ -20,6 +22,12 @@ iOS
 ExIDについて  
 [https://github.com/nakamap/docs/wiki/ExID](https://github.com/nakamap/docs/wiki/ExID)  
 
+<a name="1.1"></a>
+## Q. ランキングの正確な集計期間を教えてください
+#### A. それぞれ、以下のとおりです。
+ - 今日（0:00 ～ 23:59）
+ - 今週（日曜日 0:00 ～ 土曜日 23:59）
+ - 先週（先週の日曜日 0:00 ～ 先週の土曜日 23:59）
 
 <a name="2"></a>
 ## Q. Xcode プロジェクトをビルドすると「'Lobi○○.h' file not found」エラーが発生します
