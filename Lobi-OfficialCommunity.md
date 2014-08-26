@@ -48,12 +48,7 @@ public static void openOfficialCommunity(Context context) {
     final String uri;
     if (launchIntent == null) {
         // Lobi is not installed
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.ICE_CREAM_SANDWICH) {
-            // Lobi Web supports Android 4.0 and newer
-            uri = "https://web.lobi.co/category/%s";
-        } else {
-            uri = "https://lobi.co/sp/official/%s";
-        }
+        uri = "https://web.lobi.co/category/%s";
     } else {
         // Lobi is installed
         uri = "lobi://public_groups_tree?category=%s";
