@@ -280,7 +280,7 @@ LobiRanking.presentRanking();
 ## Cocos2d-x
 
 Cocos2d-xを使ったアプリに組み込む際は、以下の手順が必要です。
-この手順を行わないと、以下のエラーメッセージが起動時に表示されます。
+この手順を行わないと、以下のエラーログが起動時に表示されます。
 
 > java.lang.UnsatisfiedLinkError: Couldn't load cocos2dcpp: findLibrary returned null
 
