@@ -21,6 +21,8 @@ SDKの組み込みはSDKをプロジェクトに追加しランキング送信 A
 基本的なSDK組み込み手順については、
 [AndroidネイティブアプリへのLobi SDK組み込み手順](./Android-Implement-Native-SDK)を確認して下さい。
 
+Cocos2d-xプロジェクトへ組み込む際は[こちら](#cocos2dx)の手順が追加で必要となります。
+
 ライブラリプロジェクトとして、`LobiCore`・`LobiRanking`をインポートして、
 組み込み先のアプリでdependenciesに追加すれば、Ranking SDKの機能にアクセスできます。
 
@@ -272,3 +274,45 @@ else {
 ```java
 LobiRanking.presentRanking();
 ```
+
+<a name="cocos2dx"></a>
+
+## Cocos2d-x
+
+Cocos2d-xを使ったアプリに組み込む際は、以下の手順が必要です。
+この手順を行わないと、以下のエラーメッセージが起動時に表示されます。
+
+> java.lang.UnsatisfiedLinkError: Couldn't load cocos2dcpp: findLibrary returned null
+
+これはRanking SDKがNativeライブラリを用いているためです。
+
+### 追加手順
+
+`proj.android/jni/Application.mk` に以下を追記してください。
+
+```make
+# ARMv7-A向けにもビルドする
+APP_ABI := armeabi armeabi-v7a
+```
+
+> **NOTE**  
+> 他のNativeライブラリの関係でARMv7-A向けにビルドしない場合は、
+> `LobiRanking/libs/armeabi-v7a` を削除してください。
+
+### 詳細
+
+Ranking SDK ではNativeライブラリを用いています。  
+`LobiRanking/libs/armeabi`と`LobiRanking/libs/armeabi-v7a`に格納されており、
+それぞれがCPUアーキテクチャのARMv5とARMv7-Aに対応しています。
+
+一方で、Cocos2d-xはデフォルトでARMv7-A向けにビルドしないため、
+`proj.android/libs/armeabi`のみが生成されます。
+
+ARMv7-Aの端末では、
+
+- プロジェクト内にARMv7-Aのライブラリがない場合：ARMv5用のライブラリを使う
+- プロジェクト内にARMv7-Aのライブラリがある場合：ARMv7-A用のライブラリを使う
+
+という仕様のため、Ranking SDKを導入すると、
+ARMv7-Aの端末で、ARMv7-ARanking SDKのライブラリだけが参照でき、
+Cocos2d-xのアプリのライブラリ`cocos2dcpp`が参照できない状態になります。
