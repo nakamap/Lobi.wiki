@@ -313,6 +313,6 @@ ARMv7-Aの端末では、
 - プロジェクト内にARMv7-Aのライブラリがない場合：ARMv5用のライブラリを使う
 - プロジェクト内にARMv7-Aのライブラリがある場合：ARMv7-A用のライブラリを使う
 
-という仕様のため、Ranking SDKを導入すると、
-ARMv7-Aの端末で、ARMv7-ARanking SDKのライブラリだけが参照でき、
+という仕様のため、Ranking SDKをインポートし、上記の追加手順を行わないと、
+ARMv7-Aの端末ではARMv7-ARanking SDKのライブラリだけが参照でき、
 Cocos2d-xのアプリのライブラリ`cocos2dcpp`が参照できない状態になります。
