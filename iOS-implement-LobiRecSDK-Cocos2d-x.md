@@ -149,7 +149,7 @@ LobiSDKにサインアップする際のデフォルトのユーザー名とな�
 #### ※LobiSDKの初期化設定は必ず以下のイベントが発生する前までに完了させてください。  
 
 - LobiAPIクラスを利用してAPIを利用する
-- LobiCore / LobiChat / LobiRec / LobiRankingが提供するviewを表示する、機能を利用する
+- LobiCore / LobiRec / LobiRankingが提供するviewを表示する、機能を利用する
 
 <a name="3.2"></a>
 
@@ -514,6 +514,5 @@ Xcode右のユーティリティを開き、`InfoPlist.strings`のローカラ�
 
 ## 他のフレームワークの実装・導入
 
-- [Lobi チャットの実装・導入(iOS)](./iOS-Implement-LobiChatSDK)  
 - [Lobi ランキングの実装・導入(iOS)](./iOS-Implement-LobiRankingSDK)  
 
