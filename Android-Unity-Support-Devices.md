@@ -33,8 +33,6 @@ docomo
 | パナソニック | ELUGA X | P-02E |
 | パナソニック | ELUGA P | P-03E |
 | パナソニック | Pantech VEGA | PTL21 |
-| サムスン | GALAXY S4 | SC-04E |
-| サムスン | GALAXY Note3 | SCL22 |
 | シャープ | docomo with series AQUOS PHONE si | SH-01E |
 | シャープ | docomo with series Vivienne Westwood | SH-01E |
 | シャープ | AQUOS PHONE ZETA | SH-01F |
