@@ -162,6 +162,38 @@ public class RecWrapper : object {
 
 またステージが大量にあるゲームの場合は、このカテゴリ追加を1つずつ行うのも難しいと思いますので、カテゴリのデータをCSVにしてまとめて流し込む機能も用意しています。(デベロッパーサイトの「REC機能」→「REC カテゴリ CSV取り込み」)
 
+#### 動画投稿時のコールバックを取る
+
+以下のような実装を行うことで、動画の投稿時のコールバックを取得することができます。
+
+正確に言うと、「動画投稿画面を閉じた時」にコールバックを受け取ることができ、
+動画投稿を完了して閉じたのか、キャンセルして閉じたのかは、messageとして渡されたjsonの
+`try_post`というパラメータから判断できます。
+
+また、Twitter・Facebook・Youtubeのそれぞれで、シェアを行ったかどうかもパラメータから判断できます。
+
+
+```java
+public class SampleScene : MonoBehaviour {
+    // Use this for initialization
+    void Start () {
+        // Lobiの動画投稿画面が閉じた時(投稿完了 or キャンセル)のコールバック
+        LobiRecBridge.RegisterDismissingPostVideoViewNotification(
+            name,
+            "DismissingPostVideoViewCallback"
+        );
+    }
+
+    void DismissingPostVideoViewCallback(string message)
+    {
+        // messageは以下のようなjson形式です
+        // {"try_post": 1, "twitter_share": 1, "facebook_share": 0, "youtube_share": 0}
+        // try_postが1ならば、投稿成功
+        // twitter_share・facebook_share・youtube_shareが1ならば、それぞれのSNSへのシェアが実行される、ということです
+        Debug.Log(message);
+    }
+}
+```
 <a name="h2-how-to-list"></a>
 
 ### 動画一覧画面を表示する
