@@ -83,13 +83,10 @@ LobiSDKとUnityプログラムとの連携を行うためのファイルが格�
 - Plugins/iOS/LobiCoreBridge.h
 - Plugins/iOS/LobiCoreBridge.m
 - Plugins/iOS/LobiCoreAPIBridge.m
-- Plugins/iOS/LobiChatBridge.m
 - Plugins/iOS/LobiRecBridge.m
 - Plugins/iOS/LobiRankingBridge.m
 - Scripts/LobiCoreBridge.cs
 - Scripts/LobiCoreAPIBridge.cs
-- Scripts/LobiChatBridge.cs
-- Scripts/LobiChatAPIBridge.cs
 - Scripts/LobiRankingBridge.cs
 - Scripts/LobiRankingAPIBridge.cs
 - Scripts/LobiRecBridge.cs
@@ -138,11 +135,8 @@ LobiSDKとUnityプログラムとの連携を行うためのファイルが格�
 - Plugins/iOS/LobiCoreBridge.h
 - Plugins/iOS/LobiCoreBridge.m
 - Plugins/iOS/LobiCoreAPIBridge.m
-- Plugins/iOS/LobiChatBridge.m
 - Scripts/LobiCoreBridge.cs
 - Scripts/LobiCoreAPIBridge.cs
-- Scripts/LobiChatBridge.cs
-- Scripts/LobiChatAPIBridge.cs
 ```
 
 
@@ -207,6 +201,8 @@ LobiRanking.framework、LobiRanking.bundleをファイルシステムからド�
 - libsqlite3.0.dylib
 - OpenGLES.framework
 - QuartzCore.framework
+- MediaPlayer.framework
+- MessageUI.framework
 - CoreImage.framework (optional)
 - StoreKit.framework (optional)
 - AVFoundation.framework (optional)
@@ -282,7 +278,7 @@ LobiSDKにサインアップする際のデフォルトのユーザー名とな�
 #### ※LobiSDKの初期化設定は必ず以下のイベントが発生する前までに完了させてください。  
 
 - LobiAPIクラスを利用してAPIを利用する
-- LobiCore / LobiChat / LobiRec / LobiRankingが提供するviewを表示する、機能を利用する
+- LobiCore / LobiRec / LobiRankingが提供するviewを表示する、機能を利用する
 
 
 <a name="4"></a>
@@ -673,6 +669,5 @@ Xcode右のユーティリティを開き、`InfoPlist.strings`のローカラ�
 
 ## 他のフレームワークの実装・導入
 
-- [Lobi チャットの実装・導入(iOS)](./iOS-Implement-LobiChatSDK-Unity)  
 - [Lobi RECの実装・導入(iOS)](./iOS-Implement-LobiRecSDK-Unity)  
 

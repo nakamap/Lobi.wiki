@@ -38,7 +38,6 @@ Xcode プロジェクトに、各 SDK の動作に必要なファイルを追加
 | SDK | 必要なファイル |
 |:-----------|:------------|
 | 全て | LobiCore.framework、LobiCore.bundle |
-| チャット | LobiChat.framework、LobiChat.bundle |
 | REC | LobiRec.framework、LobiRec.bundle |
 | ランキング | LobiRanking.framework、LobiRanking.bundle |
 
@@ -48,7 +47,6 @@ Unity で Xcode プロジェクトの自動設定を利用する場合は、 Uni
 
 | 使用しない SDK | 削除するファイル |
 |:-----------|:------------|
-| チャット | ファイル名に"LobiChat"が含まれるファイル |
 | REC | ファイル名に"LobiRec"が含まれるファイル |
 | ランキング | ファイル名に"LobiRanking"が含まれるファイル |
 

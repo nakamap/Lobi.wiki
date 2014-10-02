@@ -74,7 +74,7 @@ LobiSDKのアカウント登録は
 
 での登録を受け付けています。  
 
-Lobi SDKのご利用はアカウント登録後、[ダッシュボード](https://developer.lobi.co/myapps)ページ内にて利用する機能（チャット・REC・ランキング）を登録してください。
+Lobi SDKのご利用はアカウント登録後、[ダッシュボード](https://developer.lobi.co/myapps)ページ内にて利用する機能（REC・ランキング）を登録してください。
 
 <a name="3.2"></a>
 
@@ -93,8 +93,6 @@ Lobi SDKのご利用はアカウント登録後、[ダッシュボード](https:
 - サンプルアプリケーション同梱のフレームワークの確認
 	- LobiCore.framework
 	- LobiCore.bundle
-	- LobiChat.framework
-	- LobiChat.bundle
 	- LobiRec.framework
 	- LobiRec.bundle
 	- LobiRanking.framework
@@ -105,7 +103,6 @@ Lobi SDKのご利用はアカウント登録後、[ダッシュボード](https:
 
 の完了後、導入アプリへのプログラム実装詳細の説明を行います。  
 
-- [Lobi チャットの実装・導入方法(iOS)](./iOS-Implement-LobiChatSDK)  
 - [Lobi RECの実装・導入方法(iOS)](./iOS-Implement-LobiRecSDK)  
 - [Lobi ランキングの実装・導入方法(iOS)](./iOS-Implement-LobiRankingSDK)  
 

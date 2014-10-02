@@ -189,7 +189,6 @@ Unityメニューの [Edit]-[Lobi Settings] を選択すると、Inspector に L
 | SDK | 必要なファイル |
 |:-----------|:------------|
 | 全て | LobiCore.framework、LobiCore.bundle |
-| チャット | LobiChat.framework、LobiChat.bundle |
 | REC | LobiRec.framework、LobiRec.bundle |
 | ランキング | LobiRanking.framework、LobiRanking.bundle |
 
@@ -208,14 +207,12 @@ LobiSDKにサインアップする際のデフォルトのユーザー名とな�
 >
 | 使用しない SDK | 削除するファイル |
 |:-----------|:------------|
-| チャット | ファイル名に"LobiChat"が含まれるファイル |
 | REC | ファイル名に"LobiRec"が含まれるファイル |
 | ランキング | ファイル名に"LobiRanking"が含まれるファイル |
 
 > **NOTE**  
 > アプリ内で `main.mm` の `AppControllerClassName` の値を書換えている場合、Lobi の初期化処理などが実行されないため、Lobi の機能を利用することができません。その場合は、Xcode プロジェクトの `Libraries/LobiUnityAppController.mm` 内の処理を適切な位置へ手動で追加してください。
 > 
-> `#ifdef LOBI_CHAT`〜`#endif` で囲まれている部分はチャット SDK のみで必要なコードで、`#ifdef LOBI_REC`〜`#endif`で囲まれている部分は REC SDK のみで必要なコードです。
 >
 
 <a name="3.1"></a>
@@ -258,5 +255,4 @@ Xcode右のユーティリティを開き、`InfoPlist.strings`のローカラ�
 
 ## 他のフレームワークの実装・導入
 
-- [Lobi チャットの実装・導入(iOS)](./iOS-Implement-LobiChatSDK-Unity)  
 - [Lobi ランキングの実装・導入(iOS)](./iOS-Implement-LobiRankingSDK-Unity)  

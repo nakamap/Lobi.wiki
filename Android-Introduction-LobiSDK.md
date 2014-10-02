@@ -23,7 +23,7 @@ LobiSDKのアカウント登録は
 
 での登録を受け付けています。  
 
-Lobi SDKのご利用はアカウント登録後、[ダッシュボード](https://developer.lobi.co/myapps)ページ内にて利用する機能（チャット・REC・ランキング）を登録してください。
+Lobi SDKのご利用はアカウント登録後、[ダッシュボード](https://developer.lobi.co/myapps)ページ内にて利用する機能（REC・ランキング）を登録してください。
 
 <a name="3.2"></a>
 
@@ -42,9 +42,6 @@ Lobi SDKのご利用はアカウント登録後、[ダッシュボード](https:
    - [Android ネイティブ](./Android-Implement-Native-SDK)
    - [Android Unity](./Android-Implement-Unity-SDK)
  - 各種機能の実装
-   - Chat機能の実装                                                                        
-     - [Android ネイティブ](./Android-Implement-LobiChatSDK)
-     - [Android Unity](./Android-Implement-LobiChatSDK-Unity)
    - Ranking機能の実装
      - [Android ネイティブ](./Android-LobiRankingSDK-Docs)
      - [Android Unity](./Android-Implement-LobiRankingSDK-Unity)

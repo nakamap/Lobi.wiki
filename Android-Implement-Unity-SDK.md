@@ -15,23 +15,13 @@ Android Unityの組み込み時に必要なのは、基本的に`/Unity/Lobi.uni
 `Assets/LobiSDK/`と、LobiのAndroidプロジェクトファイル(`Assets/Plugins/Android/`以下)が作成されるはずです。
 
 なおimportの際、必要でないファイルはチェックを外しても問題ありません。
-LobiChat・LobiRanking・LobiRecのうち、組み込みたいSDKに合わせて、ファイルを選択して下さい。
+LobiRanking・LobiRecのうち、組み込みたいSDKに合わせて、ファイルを選択して下さい。
 
  - 必ず必要なファイル
     - `Assets/LobiSDK/Scripts/LobiAPIStatusCode.cs`
     - `Assets/LobiSDK/Scripts/LobiCoreAPIBridge.cs`
     - `Assets/LobiSDK/Scripts/LobiCoreBridge.cs`
     - `Assets/Plugins/Android/LobiCore/`
-
- - LobiChatで必要なファイル
-    - `Assets/LobiSDK/Scripts/LobiChatAPIBridge.cs`
-    - `Assets/LobiSDK/Scripts/LobiChatBridge.cs`
-    - `Assets/Plugins/Android/LobiChat/`
-
- - LobiChatで必要なファイル
-    - `Assets/LobiSDK/Scripts/LobiRankingAPIBridge.cs`
-    - `Assets/LobiSDK/Scripts/LobiRankingBridge.cs`
-    - `Assets/Plugins/Android/LobiRanking/`
 
  - LobiRecで必要なファイル
     - `Assets/LobiSDK/Scripts/LobiRec.cs`
@@ -85,6 +75,5 @@ Android版SDKでは、[developer登録の際に作成した](Android-Introductio
 ```
 
 ## 各種機能の実装
- - [Chat機能の実装 (Android Unity)](./Android-Implement-LobiChatSDK-Unity)
  - [Ranking機能の実装 (Android Unity)](./Android-Implement-LobiRankingSDK-Unity)
  - [Rec機能の実装 (Anroid Unity)](./Android-Implement-LobiRecSDK-Unity)
