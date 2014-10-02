@@ -111,6 +111,8 @@ LobiRanking.framework、LobiRanking.bundleをファイルシステムからド�
 - libsqlite3.0.dylib
 - OpenGLES.framework
 - QuartzCore.framework
+- MediaPlayer.framework
+- MessageUI.framework
 - CoreImage.framework (optional)
 - StoreKit.framework (optional)
 - AVFoundation.framework (optional)

@@ -95,6 +95,8 @@ Lobi本体アプリへのアカウントの接続やアプリ間連携のため�
 - libsqlite3.0.dylib
 - OpenGLES.framework
 - QuartzCore.framework
+- MediaPlayer.framework
+- MessageUI.framework
 - CoreImage.framework (optional)
 - StoreKit.framework (optional)
 - AVFoundation.framework (optional)
