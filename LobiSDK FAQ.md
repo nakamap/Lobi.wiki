@@ -9,6 +9,7 @@
 iOS
 
 - [Xcode プロジェクトをビルドすると「'Lobi○○.h' file not found」エラーが発生します](#2)
+- [アプリを起動すると「uncaught exception 'NSInvalidArgumentException', reason: '-[NSURL initFileURLWithPath:]: nil string parameter'」エラーが発生します](#2.1)
 - [Lobi SDK の API を呼び出すと「Terminating app due to uncaught exception 'NSInvalidArgumentException', reason: '-[__NSPlaceholderDictionary initWithObjects:forKeys:count:]: attempt to insert nil object from objects[3]'」エラーが発生します](#3)
 - [Lobi SDK の機能を使おうとすると「unrecognized selector sent to class XXX」エラーが発生します](#4)
 - [Unity で Xcode プロジェクトの自動設定を利用してビルドすると、「error: couldn't parse contents of '/xxx/Info.plist': The data couldn’t be read because it isn’t in the correct format.」エラーが発生します](#5)
@@ -64,6 +65,12 @@ BuildPipeline.BuildPlayer() を使って Unity プロジェクトをビルドす
  BuildPipeline.BuildPlayer(scenes, "iOS", BuildTarget.iPhone, BuildOptions.None);
 ```
 
+<a name="2.1"></a>
+## Q. アプリを起動すると「uncaught exception 'NSInvalidArgumentException', reason: '-[NSURL initFileURLWithPath:]: nil string parameter'」エラーが発生します
+#### A. 必要なbundleファイルがXcodeプロジェクトに設定されていない可能性があります
+Xcode プロジェクトに各 Lobi SDK の bundle ファイルを追加してください。また、Copy Bundle Resources に bundle ファイルを追加してください。
+
+<a name="3"></a>
 ## Q. Lobi SDK の API を呼び出すと「Terminating app due to uncaught exception 'NSInvalidArgumentException', reason: '-[__NSPlaceholderDictionary initWithObjects:forKeys:count:]: attempt to insert nil object from objects[3]'」エラーが発生します
 #### A. Lobi SDK 初期化時のパラメーターが不正な可能性があります
 以下の Lobi SDK 初期化メソッドで accountBaseName に nil を指定するとエラーが発生します。accountBaseName には必ず文字列（空文字は不可）を指定してください
