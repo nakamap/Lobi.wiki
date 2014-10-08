@@ -18,6 +18,7 @@
     - [一部のカメラしか録画されない](#h2-camera-script-problem)
     - [ビルド時に UNEXPECTED TOP-LEVEL EXCEPTION が発生する](#h2-multiple-dex-files-define)
     - [Unityで解像度の設定をしているが、録画には反映されない](#h2-output-screen-resolution)
+    - [ニコニコ動画へのシェアを有効にしたい](#h2-share-with-niconico)
 
 
 ***************************************************************
@@ -280,3 +281,9 @@ LobiRec.SetResolution(width, height);
 ```
 
 いずれかのシーンでLobiRecプレハブがすでに生成されていた場合、LobiRecに対する解像度の設定は反映されません。
+
+<a name="h2-share-with-niconico"></a>
+
+### ニコニコ動画へのシェアを有効にしたい
+
+[よくある質問](./LobiSDK-FAQ#1.2)をご覧ください。

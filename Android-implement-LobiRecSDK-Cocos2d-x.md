@@ -375,3 +375,9 @@ apkを作成しようとした際に以下のエラーが発生する
 `android-support-v4.jar`を最新のものにアップデートしてください。
 
 http://developer.android.com/tools/support-library/setup.html
+
+<a name="h2-share-with-niconico"></a>
+
+### ニコニコ動画へのシェアを有効にしたい
+
+[よくある質問](./LobiSDK-FAQ#1.2)をご覧ください。
