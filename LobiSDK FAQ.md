@@ -35,8 +35,8 @@ ExIDについて
 <a name="1.2"></a>
 ## Q. 撮影した動画の、ニコニコ動画へのシェアを有効にしたい
 #### A. 別途、ご契約が必要となります。
-ニコニコ動画への投稿については別途、運営元であるドワンゴのご担当者様との契約が必要となりますので、
-詳しくは Lobi 担当のディレクター、もしくは [info@lobi.co](mailto:info@lobi.co?subject=LobiRecSDK%20niconico) までお問い合わせください。
+ニコニコ動画への投稿については、ニコニコ動画の運営元である株式会社ドワンゴ様との契約が別途必要となります。
+詳しくは [info@lobi.co](mailto:info@lobi.co?subject=LobiRecSDK%20niconico) までお問い合わせください。
 
 <a name="2"></a>
 ## Q. Xcode プロジェクトをビルドすると「'Lobi○○.h' file not found」エラーが発生します
