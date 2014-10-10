@@ -301,6 +301,7 @@ LobiRec.framework、LobiRec.bundleをファイルシステムからドラッグ�
 - QuartzCore.framework
 - MediaPlayer.framework
 - MessageUI.framework
+- CoreData.framework
 - CoreImage.framework (optional)
 - StoreKit.framework (optional)
 - AVFoundation.framework (optional)

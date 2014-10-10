@@ -97,6 +97,7 @@ Lobi本体アプリへのアカウントの接続やアプリ間連携のため�
 - QuartzCore.framework
 - MediaPlayer.framework
 - MessageUI.framework
+- CoreData.framework
 - CoreImage.framework (optional)
 - StoreKit.framework (optional)
 - AVFoundation.framework (optional)
