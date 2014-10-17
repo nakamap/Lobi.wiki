@@ -2,6 +2,9 @@
 
 ## iOS
 
+
+![](images/modularize/iOSDesignCustomize.png)  
+
 ### ナビゲーションバーの画像を適用する
 
 `LobiCore.bundle`に以下のファイルを追加してください。
