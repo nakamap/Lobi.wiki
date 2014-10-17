@@ -79,6 +79,8 @@
  - `LobiCore/res/drawable-hdpi/lobi_bg_actionbar.png`
  - `LobiCore/res/drawable-xhdpi/lobi_bg_actionbar.png`
 
+----
+
 ### ナビゲーションバーの文字色を変更する
  - 動画投稿画面・SNSログイン画面・ヘルプ画面
    - `lobi_action_bar_content_backable.xml`の`TextView`に、`android:textColor`を指定してください。
@@ -112,6 +114,8 @@
     android:textColor="#0f0" />
 ```
 
+----
+
 ### 背景画像を適用する
 
 ライブラリプロジェクトLobiRecに含まれている、`lobi_rec_activity_post_video`というlayoutリソースを編集します。縦画面用・横画面用のそれぞれがあるので、ファイルで言うと以下2つです。
@@ -132,6 +136,8 @@ android:background="#ff0000"
 ```
 android:background="@drawable/lobi_bg_screen"
 ```
+
+----
 
 ### 動画投稿画面ボタン
 
