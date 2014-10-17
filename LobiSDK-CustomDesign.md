@@ -70,3 +70,84 @@
 - `btn_s_sub@2x.png`
 
 
+## Android
+
+### ナビゲーションバーの画像を適用する
+
+ライブラリプロジェクトLobiCoreに含まれている、`lobi_bg_actionbar`というdrawableリソースを差し替えてください。デフォルトでは、以下の2ファイルです。
+
+ - `LobiCore/res/drawable-hdpi/lobi_bg_actionbar.png`
+ - `LobiCore/res/drawable-xhdpi/lobi_bg_actionbar.png`
+
+### ナビゲーションバーの文字色を変更する
+ - 動画投稿画面・SNSログイン画面・ヘルプ画面
+   - `lobi_action_bar_content_backable.xml`の`TextView`に、`android:textColor`を指定してください。
+
+```
+<TextView
+    android:id="@+id/lobi_action_bar_title"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1.0"
+    android:layout_gravity="center_vertical"
+    android:layout_marginRight="@dimen/lobi_margin_high"
+    android:singleLine="true"
+    style="@style/lobi_textview_white_very_large_twoline"
+    android:textColor="#00f" />
+```
+
+ - 動画一覧画面・動画詳細画面
+    - `lobi_action_bar_content_menu.xml`の`TextView`に、`android:textColor`を指定してください。
+
+```
+<TextView
+    android:id="@+id/lobi_action_bar_title"
+    style="@style/lobi_textview_white_very_large_twoline"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center_vertical"
+    android:layout_marginRight="@dimen/lobi_margin_high"
+    android:layout_weight="1.0"
+    android:singleLine="true"
+    android:textColor="#0f0" />
+```
+
+### 背景画像を適用する
+
+ライブラリプロジェクトLobiRecに含まれている、`lobi_rec_activity_post_video`というlayoutリソースを編集します。縦画面用・横画面用のそれぞれがあるので、ファイルで言うと以下2つです。
+
+ - `LobiRec/res/layout/lobi_rec_activity_post_video.xml`
+ - `LobiRec/res/layout-land/lobi_rec_activity_post_video.xml`
+
+編集する箇所は、いちばん外側の`RelativeLayout`要素の、`android:background`プロパティです。
+
+任意の背景色を適用したい場合は、こちらにカラーコードを指定してください。
+
+```
+android:background="#ff0000"
+```
+
+背景画像を適用したい場合は、別途drawableリソースを追加した上で、同じく`android:backgrouond`で指定してください。
+
+```
+android:background="@drawable/lobi_bg_screen"
+```
+
+### 動画投稿画面ボタン
+
+ライブラリプロジェクトLobiCoreに含まれているdrawableリソースを差し替えます。
+以下のファイルが対応しています。`_on`と付いている画像ファイルは、ボタンを押し込んだ時の見た目に使われます。
+
+#### 「プレイ動画を投稿」ボタン
+
+ - `LobiCore/res/drawable-hdpi/lobi_btn_s_green.9.png`
+ - `LobiCore/res/drawable-hdpi/lobi_btn_s_green_on.9.png`
+ - `LobiCore/res/drawable-xhdpi/lobi_btn_s_green.9.png`
+ - `LobiCore/res/drawable-xhdpi/lobi_btn_s_green_on.9.png`
+
+#### 「みんなのプレイ動画をみる」「ヘルプ」ボタン
+
+ - `LobiCore/res/drawable-hdpi/lobi_btn_s_white.9.png`
+ - `LobiCore/res/drawable-hdpi/lobi_btn_s_white_on.9.png`
+ - `LobiCore/res/drawable-xhdpi/lobi_btn_s_white.9.png`
+ - `LobiCore/res/drawable-xhdpi/lobi_btn_s_white_on.9.png`
