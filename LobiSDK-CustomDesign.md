@@ -6,11 +6,11 @@
 
 `LobiCore.bundle`に以下のファイルを追加してください。
 
-- lobi_bg_actionbar.png
-- lobi_bg_actionbar@2x.png
-- lobi_bg_actionbar-568h@2x.png
-- lobi_bg_actionbar-ipad.png
-- lobi_bg_actionbar-ipad@2x.png
+- `lobi_bg_actionbar.png`
+- `lobi_bg_actionbar@2x.png`
+- `lobi_bg_actionbar-568h@2x.png`
+- `lobi_bg_actionbar-ipad.png`
+- `lobi_bg_actionbar-ipad@2x.png`
 
 ゲームの画面に従って以下のサイズで作成してください。
 
@@ -27,11 +27,11 @@
 
 `LobiCore.bundle`に以下のファイルを追加してください。
 
-- lobi_bg_screen.png
-- lobi_bg_screen@2x.png
-- lobi_bg_screen-568h@2x.png
-- lobi_bg_screen-ipad.png
-- lobi_bg_screen-ipad@2x.png
+- `lobi_bg_screen.png`
+- `lobi_bg_screen@2x.png`
+- `lobi_bg_screen-568h@2x.png`
+- `lobi_bg_screen-ipad.png`
+- `lobi_bg_screen-ipad@2x.png`
 
 ゲームの画面に従ってサイズを作成してください。
 
@@ -47,8 +47,8 @@
 
 ストレッチしても問題ないデザインの場合、以下２点の画像のみ追加してください。（引き延ばして表示されます）
 
-- lobi_bg_actionbar.png
-- lobi_bg_screen.png
+- `lobi_bg_actionbar.png`
+- `lobi_bg_screen.png`
 
 ----
 
@@ -58,12 +58,12 @@
 
 「プレイ動画を投稿」ボタン
 
-- btn_green_sub_off.png
-- btn_green_sub_off@2x.png
+- `btn_green_sub_off.png`
+- `btn_green_sub_off@2x.png`
 
 「みんなのプレイ動画をみる」「ヘルプ」ボタン
 
-- btn_s_sub.png
-- btn_s_sub@2x.png
+- `btn_s_sub.png`
+- `btn_s_sub@2x.png`
 
 
