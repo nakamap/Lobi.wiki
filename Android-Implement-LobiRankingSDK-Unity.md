@@ -93,7 +93,7 @@ void SendRankingCallback(string message) {
 ランキング詳細を取得する場合は以下のコードを記述してください。
 
 ```csharp
-LobiRankingAPIBridge.GetRanking(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, ID, RANKING_ID, TYPE, RIGIN, CURSOR, LIMIT);
+LobiRankingAPIBridge.GetRanking(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, RANKING_ID, TYPE, RIGIN, CURSOR, LIMIT);
 ```
 
 - GAME_OBJECT_NAME  
@@ -101,9 +101,6 @@ LobiRankingAPIBridge.GetRanking(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, ID, RANK
 
 - CALLBACK_METHOD_NAME  
 	コールバック関数の名前です。  
-
-- ID  
-	コールバック関数のパラメータに含まれる ID です。複数の呼び出しを同時に行う際など、呼び出し元の判別が必要な場合に使用してください。  
 
 - RANKING_ID  
 	開発者向けページ(http://developer.lobi.co)で作成したアプリのランキングIDを指定してください。  
@@ -140,7 +137,6 @@ if (LobiCoreBridge.IsReady()) {
     LobiRankingAPIBridge.GetRanking (
 		name,
 		"GetRankingCallback",
-		"id",
 		"sippo",
 		LobiRankingAPIBridge.RankingRange.All,
 		LobiRankingAPIBridge.RankingCursorOrigin.Top,
@@ -224,9 +220,9 @@ void GetRankingCallback(string message) {
 
 ```csharp
 /* 自分のランキング一覧を取得する場合 */
-LobiRankingAPIBridge.GetRankingList(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, ID, TYPE)
+LobiRankingAPIBridge.GetRankingList(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, TYPE)
 /* 指定したユーザのランキング一覧を取得する場合 */
-LobiRankingAPIBridge.GetRankingList(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, ID, TYPE, UID)
+LobiRankingAPIBridge.GetRankingList(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, TYPE, UID)
 ```
 
 - TYPE	
@@ -246,7 +242,6 @@ if (LobiCoreBridge.IsReady()) {
     LobiRankingAPIBridge.GetRankingList(
 		name,
 		"GetRankingListCallback",
-		"id",
 		LobiRankingAPIBridge.RankingRange.All
 	);
 }
