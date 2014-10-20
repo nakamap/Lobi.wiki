@@ -17,7 +17,7 @@
 得点を送信する際は以下のコードを記述してください。
 
 ```csharp
-LobiRankingAPIBridge.SendRanking(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, ID, RANKING_ID, SCORE);
+LobiRankingAPIBridge.SendRanking(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, RANKING_ID, SCORE);
 ```
 
 - GAME_OBJECT_NAME  
@@ -25,9 +25,6 @@ LobiRankingAPIBridge.SendRanking(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, ID, RAN
 
 - CALLBACK_METHOD_NAME  
 	コールバック関数の名前です。  
-
-- ID  
-	コールバック関数のパラメータに含まれる ID です。複数の呼び出しを同時に行う際など、呼び出し元の判別が必要な場合に使用してください。  
 
 - RANKING_ID  
 	管理画面で作成したリーダーボードの ID です。  
