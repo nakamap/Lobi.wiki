@@ -38,7 +38,7 @@ LobiRankingAPIBridge.SendRanking(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, ID, RAN
 ```csharp
 if (LobiCoreBridge.IsReady()) {
     /* アカウントが作成済みかチェック */
-    LobiRankingAPIBridge.SendRanking(name, "SendRankingCallback", "id", "shippo", 1234);
+    LobiRankingAPIBridge.SendRanking(name, "SendRankingCallback", "shippo", 1234);
 }
 
 // SendRanking 処理終了後呼び出されるコールバック関数です
