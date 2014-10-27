@@ -424,7 +424,7 @@ LobiRankingAPIBridge.GetRanking(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, RANKING_
 	コールバック関数の名前です。    
 
 - RANKING_ID  
-	開発者向けページ(http://developer.lobi.co)で作成したアプリのランキングIDを指定してください。  
+	開発者向けページ([http://developer.lobi.co](http://developer.lobi.co))で作成したアプリのランキングIDを指定してください。  
 
 - TYPE  
 	- LobiRankingAPIBridge.RankingRange.Today（本日）
