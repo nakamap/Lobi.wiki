@@ -9,6 +9,7 @@
 - [プログラムの実装 - Lobi Rec初期化処理](#3)
 - [プログラムの実装 - 録画開始/終了](#5)
 - [プログラムの実装 - プレイ動画シェア画面](#6)
+- [プログラムの実装 - タグ機能](#6.1)
 - [プログラムの実装 - リプレイ動画一覧画面](#7)
 - [プログラムの実装 - 通知のハンドリング](#8)
 - [LobiSDKの多言語化対応](#9)
@@ -413,6 +414,13 @@ prepareHandlerハンドラにてアニメーションの停止処理を実装し
   
 afterHandlerハンドラにてアニメーションの開始処理を実装してください。  
 `[[CCDirector sharedDirector] startAnimation];`
+
+
+<a name="6.1"></a>
+
+## プログラムの実装 - タグ機能
+
+詳しくは、[Lobi Rec 動画メタ情報機能について](https://github.com/kayac/Lobi/wiki/Lobi-VideoMetaData)をご覧ください。
 
 
 <a name="7"></a>
