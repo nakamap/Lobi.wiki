@@ -171,7 +171,7 @@ public class RecWrapper : object {
 動画投稿を完了して閉じたのか、キャンセルして閉じたのかは、messageとして渡されたjsonの
 `try_post`というパラメータから判断できます。
 
-また、Twitter・Facebook・Youtubeのそれぞれで、シェアを行ったかどうかもパラメータから判断できます。
+また、Twitter・Facebook・Youtube・ニコニコ動画のそれぞれで、シェアを行ったかどうかもパラメータから判断できます。
 
 
 ```java
@@ -188,9 +188,9 @@ public class SampleScene : MonoBehaviour {
     void DismissingPostVideoViewCallback(string message)
     {
         // messageは以下のようなjson形式です
-        // {"try_post": 1, "twitter_share": 1, "facebook_share": 0, "youtube_share": 0}
+        // {"try_post": 1, "twitter_share": 1, "facebook_share": 0, "youtube_share": 0, "nicovideo": 0}
         // try_postが1ならば、投稿成功
-        // twitter_share・facebook_share・youtube_shareが1ならば、それぞれのSNSへのシェアが実行される、ということです
+        // twitter_share・facebook_share・youtube_share・nicovideo_shareが1ならば、それぞれのSNSへのシェアが実行される、ということです
         Debug.Log(message);
     }
 }
