@@ -27,10 +27,10 @@ LobiRankingAPIBridge.SendRanking(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, RANKING
 	コールバック関数の名前です。  
 
 - RANKING_ID  
-	管理画面で作成したリーダーボードの ID です。  
+	管理画面で作成したランキングの、「ランキングID」です。  
 
 - SCORE  
-	投稿するスコアです。整数 (System.Int64) で入力してください。フォーマット等はリーダーボード毎に管理画面で設定できます。  
+	投稿するスコアです。整数 (System.Int64) で入力してください。フォーマット等はランキング毎に管理画面で設定できます。  
 
 ```csharp
 if (LobiCoreBridge.IsReady()) {
@@ -51,13 +51,7 @@ void SendRankingCallback(string message) {
 }
 ```
 
-- ランキングID  
-	開発者向けページ([http://developer.lobi.co](http://developer.lobi.co))で作成したアプリのランキングIDを指定してください。  
-
-- Score  
-	整数形式で得点を送ります。  
-
-- 表示形式
+- SCOREは、管理画面での「表示形式」の設定によって、画面上での表示のされ方・送るべき数値が変わります。以下を参考にしてみてください。
 	- 整数値: 
 		- 123 (表示したい値)
 		- 123 (送信する値)
