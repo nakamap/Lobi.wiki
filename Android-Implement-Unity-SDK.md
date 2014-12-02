@@ -56,8 +56,16 @@ Android版SDKでは、[developer登録の際に作成した](Android-Introductio
         </meta-data>
 ```
 
-またClient IDについてはもう1箇所、以下の部分にも記述する必要があります。
+またClient IDについてはあと2箇所、以下の部分にも記述する必要があります。
 こちらも合わせて修正してください。
+
+```
+<service android:name="com.kayac.nakamap.sdk.auth.NakamapAuthCallbackService" android:exported="true">
+    <intent-filter>
+        <action android:name="com.kayac.nakamap.NAKAMAP_APP_AUTH_CALLBACK_${クライアントID}" />
+    </intent-filter>
+</service>
+```
 
 ```
 <activity

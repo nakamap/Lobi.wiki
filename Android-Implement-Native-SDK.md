@@ -53,8 +53,16 @@ Lobi SDK側で使用するpermission・activity・receiver・serviceを、組み
 </meta-data>
 ```
 
-またClient IDは、`com.kayac.lobi.sdk.activity.RootActivity`のintent-filter内にも記述する必要があります。
+またClient IDは、`com.kayac.nakamap.sdk.auth.NakamapAuchCallbackService`・`com.kayac.lobi.sdk.activity.RootActivity`のintent-filter内にも記述する必要があります。
 こちらも合わせて修正してください。
+
+```
+<service android:name="com.kayac.nakamap.sdk.auth.NakamapAuthCallbackService" android:exported="true">
+    <intent-filter>
+        <action android:name="com.kayac.nakamap.NAKAMAP_APP_AUTH_CALLBACK_${クライアントID}" />
+    </intent-filter>
+</service>
+```
 
 ```
 <activity
