@@ -164,7 +164,7 @@ RPG史上、最も速く動ける主人公!
 ### iOS
 
 - 対応OS iOS 5.1以上（iPhone 4s以上 / iPad 3以上推奨）
-- 対応開発環境 unity / cocos2d v2.x以上 / cocos2d-x v2.x以上 / iOS GLKit
+- 対応開発環境 unity 4.2以上 / cocos2d v2.x以上 / cocos2d-x v2.x以上 / iOS GLKit
 - 録画時のCPU / メモリ使用量（参考値）
 	- CPU 8% - 18%増加
 	- メモリ使用量 1.7MB - 2.2MB増加
@@ -193,7 +193,7 @@ RPG史上、最も速く動ける主人公!
 ### Android
 
 - 対応OS Android 4.1以上
-- 対応開発環境 unity / cocos2d-x v2.2.x以上
+- 対応開発環境 unity 4.2以上 / cocos2d-x v2.2.x（v3.xは非対応）
 - Lobi Rec SDKにてサーバに送信する情報
 	- token : アプリとユーザを紐付けるID
 	- タイトル : 動画のタイトル
