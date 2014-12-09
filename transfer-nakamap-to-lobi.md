@@ -1,8 +1,18 @@
 ナカマップSDKからLobiSDKへの移行例（起動）
 
-#Lobiの起動に関係する部分の変更点
+#移行方法
+
+* プロジェクトからNakamap.bundle, Nakamap.frameworkの削除
+* 各LobiSDKのドキュメントに従い、プロジェクト設定を行う
+* ソースコードの変更（※）
+
+※ソースコードの変更例
 
 * クラス名の変更（NKAPI→LobiAPIなど）
+* インポートするヘッダファイルの変更（#import <Nakamap/Nakamap.h>→#import <LobiCore/LobiCore.h>など）
+
+#Lobiの起動に関係する部分の変更点
+
 * SDK初期化方法の変更
 * サインアップAPI（signupWithBaseName:handler:等）の引数で指定するhandlerの型の変更
 * Lobiの画面を呼び出すコードの簡素化
