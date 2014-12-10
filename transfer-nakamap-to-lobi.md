@@ -3,8 +3,7 @@
 #移行方法
 
 * プロジェクトからNakamap.bundle, Nakamap.frameworkの削除
-* 各LobiSDKのドキュメントに従い、プロジェクト設定を行う
-* ソースコードの変更（※）
+* [Lobi SDK導入までのフロー](https://github.com/kayac/Lobi/wiki/About-LobiChatSDK#lobi-sdk%E5%B0%8E%E5%85%A5%E3%81%BE%E3%81%A7%E3%81%AE%E3%83%95%E3%83%AD%E3%83%BC)に従い、プロジェクト設定、ソースコードの変更（※）を行う
 
 ※ソースコードの変更例
 
