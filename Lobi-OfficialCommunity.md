@@ -8,7 +8,7 @@
 
 ### 実装サンプル
 
-実装サンプル内で使用する<カテゴリId>はLobiチームよりご案内差し上げます。  
+実装サンプル内で使用する<カテゴリId>、<ゲームトップID>はLobiチームよりご案内差し上げます。  
 
 ### ゲームを起動するためのスキーム(ゲームにもどるボタンの有効化)
 
@@ -27,8 +27,8 @@ backScheme=<ゲームを起動するためのスキーム>
 - (void)openOfficialCommunity
 {
 
-	// Lobiチームよりご案内した<カテゴリId>と<ゲームを起動するためのスキーム>を設定してください。
-	NSString *const officialCommunityUrlString       = @"https://web.lobi.co/category/<カテゴリId>?backScheme=<ゲームを起動するためのスキーム>";
+	// Lobiチームよりご案内した<カテゴリId>と<ゲームトップID>と<ゲームを起動するためのスキーム>を設定してください。
+	NSString *const officialCommunityUrlString       = @"https://web.lobi.co/game/<ゲームトップID>?backScheme=<ゲームを起動するためのスキーム>";
 	NSString *const officialCommunityUrlSchemeString = @"lobi://public_groups_tree?category=<カテゴリId>&backScheme=<ゲームを起動するためのスキーム>";
 
 	NSURL *officialCommunityUrl       = [NSURL URLWithString:officialCommunityUrlString];
@@ -48,8 +48,9 @@ backScheme=<ゲームを起動するためのスキーム>
 #### Androidの実装サンプル
 
 ```java
-// Lobiチームよりご案内した<カテゴリId>と<ゲームを起動するためのスキーム>を設定してください。
+// Lobiチームよりご案内した<カテゴリId>と<ゲームトップID>と<ゲームを起動するためのスキーム>を設定してください。
 private static final String LOBI_CATEGORY_ID = "<カテゴリId>";
+private static final String LOBI_GAMETOP_ID = "<ゲームトップID>";
 
 public static void openOfficialCommunity(Context context) {
     PackageManager packageManager = context.getPackageManager();
@@ -58,14 +59,14 @@ public static void openOfficialCommunity(Context context) {
     final String uri;
     if (launchIntent == null) {
         // Lobi is not installed
-        uri = "https://web.lobi.co/category/%s?backScheme=<ゲームを起動するためのスキーム>";
+        uri = String.format("https://web.lobi.co/game/%s?backScheme=<ゲームを起動するためのスキーム>", LOBI_GAMETOP_ID);
     } else {
         // Lobi is installed
-        uri = "lobi://public_groups_tree?category=%s&backScheme=<ゲームを起動するためのスキーム>";
+        uri = String.format("lobi://public_groups_tree?category=%s&backScheme=<ゲームを起動するためのスキーム>", LOBI_CATEGORY_ID);
     }
     context.startActivity(new Intent(
             Intent.ACTION_VIEW, 
-            Uri.parse(String.format(uri, LOBI_CATEGORY_ID))));
+            Uri.parse(uri)));
 }
 ```
 
@@ -88,7 +89,7 @@ public class CommunityBridge : object {
             
 			if (launchIntent == null) {
 				// Lobi is not installed
-				Application.OpenURL("https://web.lobi.co/category/<カテゴリId>?backScheme=<ゲームを起動するためのスキーム>");
+				Application.OpenURL("https://web.lobi.co/game/<ゲームトップID>?backScheme=<ゲームを起動するためのスキーム>");
 			} else {
 				// Lobi is installed
 				launchIntent.Dispose();
@@ -123,8 +124,8 @@ public class CommunityBridge : object {
 ```objectivec
 void OpenOfficialCommunity_ios()
 {
-	// Lobiチームよりご案内した<カテゴリId>と<ゲームを起動するためのスキーム>を設定してください。
-	NSString *const officialCommunityUrlString       = @"https://web.lobi.co/category/<カテゴリId>?backScheme=<ゲームを起動するためのスキーム>";
+	// Lobiチームよりご案内した<カテゴリId>と<ゲームトップID>と<ゲームを起動するためのスキーム>を設定してください。
+	NSString *const officialCommunityUrlString       = @"https://web.lobi.co/game/<ゲームトップID>?backScheme=<ゲームを起動するためのスキーム>";
 	NSString *const officialCommunityUrlSchemeString = @"lobi://public_groups_tree?category=<カテゴリId>&backScheme=<ゲームを起動するためのスキーム>";
 
 	NSURL *officialCommunityUrl       = [NSURL URLWithString:officialCommunityUrlString];
