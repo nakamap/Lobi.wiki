@@ -169,6 +169,9 @@ LobiChat.framework、LobiChat.bundleをファイルシステムからドラッ�
 - libsqlite3.0.dylib
 - OpenGLES.framework
 - QuartzCore.framework
+- Security.framework
+- MessageUI.framework
+- MobileCoreServices.framework
 - CoreImage.framework (optional)
 - StoreKit.framework (optional)
 - AVFoundation.framework (optional)

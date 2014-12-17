@@ -118,6 +118,7 @@ LobiRec.framework、LobiRec.bundleをファイルシステムからドラッグ�
 - MessageUI.framework
 - CoreData.framework
 - CoreMedia.framework
+- Security.framework
 - CoreImage.framework (optional)
 - StoreKit.framework (optional)
 - AVFoundation.framework (optional)

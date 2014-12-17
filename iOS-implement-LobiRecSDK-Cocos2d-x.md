@@ -99,6 +99,7 @@ Lobi本体アプリへのアカウントの接続やアプリ間連携のため�
 - MessageUI.framework
 - CoreData.framework
 - CoreMedia.framework
+- Security.framework
 - CoreImage.framework (optional)
 - StoreKit.framework (optional)
 - AVFoundation.framework (optional)
