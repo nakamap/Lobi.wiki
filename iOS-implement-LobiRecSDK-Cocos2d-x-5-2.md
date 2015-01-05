@@ -118,6 +118,7 @@ LobiRec.framework、LobiRec.bundleをファイルシステムからドラッグ�
 - MessageUI.framework
 - CoreData.framework
 - CoreMedia.framework
+- Security.framework
 - CoreImage.framework (optional)
 - StoreKit.framework (optional)
 - AVFoundation.framework (optional)
@@ -635,7 +636,7 @@ Lobi Recでは以下のイベントで通知を行います。
 適宜通知を受け取った際に処理してください。  
 
 - `NSString *const KLVDryingUpInStorageNotification;`  
-ゲーム録画ファイルの保存領域が100MB以下になった際に録画処理が停止され、userInfoにnilを格納して通知する通知名称です。  
+ゲーム録画ファイルの保存領域が200MB以下になった際に録画処理が停止され、userInfoにnilを格納して通知する通知名称です。  
 
 - `NSString *const KLVMovieCreatedNotification;`  
 ゲーム録画情報をサーバにPOSTした際に、userInfoに"url"をキーとした[http://play.lobi.co](http://play.lobi.co)のプレビューURLを格納して通知する通知名称です。  

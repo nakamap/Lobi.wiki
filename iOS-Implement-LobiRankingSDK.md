@@ -114,6 +114,7 @@ LobiRanking.framework、LobiRanking.bundleをファイルシステムからド�
 - MediaPlayer.framework
 - MessageUI.framework
 - CoreData.framework
+- Security.framework
 - CoreImage.framework (optional)
 - StoreKit.framework (optional)
 - AVFoundation.framework (optional)
