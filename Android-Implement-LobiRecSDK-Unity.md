@@ -216,6 +216,19 @@ public class RecWrapper : object {
 
 ```
 
+動画を絞り込んで表示する場合は、同名のメソッドに引数を渡してください。
+
+```
+LobiRecBridge.PresentLobiPlay(string userExid, string category, bool letsplay, string metaJson)
+```
+以下、サンプルです。
+
+ - exidが「hoge」のユーザーの動画一覧： `LobiRecBridge.PresentLobiPlay("hoge", "", false, "")`
+ - カテゴリーが「moge」の動画一覧： `LobiRecBridge.PresentLobiPlay("", "moge", false, "")`
+ - 実況付きの動画一覧： `LobiRecBridge.PresetnLobiPlay("", "", true, "")`
+ - [動画メタデータ](https://github.com/kayac/Lobi/wiki/Lobi-VideoMetaData)を使って絞り込んだ動画一覧：`LobiRecBridge.PresetnLobiPlay("", "", false, "{\"stage\":\"a\",\"boss\":\"dragon\"}")`
+
+
 <a name="h1-faq"></a>
 
 ## FAQ
