@@ -19,6 +19,7 @@
     - [ビルド時に UNEXPECTED TOP-LEVEL EXCEPTION が発生する](#h2-multiple-dex-files-define)
     - [Unityで解像度の設定をしているが、録画には反映されない](#h2-output-screen-resolution)
     - [ニコニコ動画へのシェアを有効にしたい](#h2-share-with-niconico)
+    - [マルチスレッドレンダリングを有効にして録画したい](#h2-multithreaded-rendering)
 
 
 ***************************************************************
@@ -305,3 +306,10 @@ LobiRec.SetResolution(width, height);
 ### ニコニコ動画へのシェアを有効にしたい
 
 [よくある質問](./LobiSDK-FAQ#1.2)をご覧ください。
+
+<a name="h2-multithreaded-rendering"></a>
+
+### マルチスレッドレンダリングを有効にして録画したい
+
+Lobi Rec はUnity4.5.3以上のMultiThreaded Renderingに対応しています。
+LobiRecプレハブにアタッチされているスクリプト`LobiRec.cs` の、先頭にあるコメントアウトを解除してください。
