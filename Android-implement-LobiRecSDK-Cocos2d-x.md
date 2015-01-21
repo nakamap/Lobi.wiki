@@ -345,7 +345,7 @@ LobiRecSDKでは以下のイベント発生時に`Broadcast Intent`の送信を�
 - `com.kayac.lobi.libnakamap.rec.LobiRec.ACTION_FINISH_POST_VIDEO_ACTIVITY`  
 プレイ動画シェア画面(`com.kayac.lobi.sdk.rec.activity.RecPostVideoActivity`)を閉じた際に,`EXTRA_FINISH_POST_VIDEO_ACTIVITY_TRY_POST`に投稿画面の状態・投稿を試みたかの情報を格納して通知する通知名称です。以下のようなjson形式で格納されます。
 
-```json
+```
 {
     // 動画投稿を試みたかどうか (1:true / 0:false)
     "try_post": 1,
