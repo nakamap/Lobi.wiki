@@ -190,7 +190,7 @@ public class SampleScene : MonoBehaviour {
     void DismissingPostVideoViewCallback(string message)
     {
         // messageは以下のようなjson形式です
-        // {"try_post": 1, "twitter_share": 1, "facebook_share": 0, "youtube_share": 0, "nicovideo": 0}
+        // {"try_post": 1, "twitter_share": 1, "facebook_share": 0, "youtube_share": 0, "nicovideo_share": 0}
         // try_postが1ならば、投稿成功
         // twitter_share・facebook_share・youtube_share・nicovideo_shareが1ならば、それぞれのSNSへのシェアが実行される、ということです
         Debug.Log(message);

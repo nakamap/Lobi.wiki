@@ -324,7 +324,14 @@ LobiRecSDKでは以下のイベント発生時に`Broadcast Intent`の送信を�
 適宜通知を受け取った際に処理してください。  
 
 - `com.kayac.lobi.libnakamap.rec.LobiRec.ACTION_MOVIE_CREATED`  
-プレイ動画情報をサーバにPOSTした際に、Extraに`com.kayac.lobi.libnakamap.rec.LobiRec.EXTRA_MOVIE_CREATED_URL`をキーとした[http://play.lobi.co](http://play.lobi.co)のプレビューURLを文字列で格納して通知する通知名称です。  
+プレイ動画情報をサーバにPOSTした際に、Extraに`com.kayac.lobi.libnakamap.rec.LobiRec.EXTRA_MOVIE_CREATED_URL`をキーとした、投稿動画情報を格納して通知する通知名称です。動画情報は以下のようなjson形式です。
+
+```json
+{
+    "url": "https://play.lobi.co/video/hogehoge",
+    "videoId": "hogehoge"
+}
+```
 
 - `com.kayac.lobi.libnakamap.rec.LobiRec.ACTION_MOVIE_CREATED_ERROR`  
 プレイ動画情報をサーバにPOST中にエラーが発生した際に通知する通知名称です。  
@@ -336,7 +343,20 @@ LobiRecSDKでは以下のイベント発生時に`Broadcast Intent`の送信を�
 プレイ動画ファイルをサーバにPOST中にエラーが発生した際に通知する通知名称です。  
 
 - `com.kayac.lobi.libnakamap.rec.LobiRec.ACTION_FINISH_POST_VIDEO_ACTIVITY`  
-プレイ動画シェア画面(`com.kayac.lobi.sdk.rec.activity.RecPostVideoActivity`)を閉じた際に,`EXTRA_FINISH_POST_VIDEO_ACTIVITY_TRY_POST`に動画投稿を試みたかどうかをboolean型で格納して通知する通知名称です。  
+プレイ動画シェア画面(`com.kayac.lobi.sdk.rec.activity.RecPostVideoActivity`)を閉じた際に,`EXTRA_FINISH_POST_VIDEO_ACTIVITY_TRY_POST`に投稿画面の状態・投稿を試みたかの情報を格納して通知する通知名称です。以下のようなjson形式で格納されます。
+
+```json
+{
+    // 動画投稿を試みたかどうか (1:true / 0:false)
+    "try_post": 1,
+
+    // 各SNSシェアがONになっていたかどうか (1:true / 0:false)
+    "twitter_share": 1,
+    "facebook_share": 0,
+    "youtube_share": 0,
+    "nicovideo_share": 0
+}
+```
 
 <a name="8"></a>
 
