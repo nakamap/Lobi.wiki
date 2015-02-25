@@ -10,8 +10,8 @@
 * クラス名の変更（NKAPI→LobiAPIなど）
 * インポートするヘッダファイルの変更（`#import <Nakamap/Nakamap.h>`→`#import <LobiCore/LobiCore.h>`など）
 * 未読の表示
-* * 未読バッジ（NKBadgeButton）の代わりに未読を表示するView（文字列を表示可能な任意のView）を作成
-* * 未読数を下記APIで取得し、上記Viewの表示を更新
+   * 未読バッジ（NKBadgeButton）の代わりに未読を表示するView（文字列を表示可能な任意のView）を作成
+   * 未読数を下記APIで取得し、上記Viewの表示を更新
 
 ```未読数取得のAPI
 //チャットの未読があるグループの数を取得する
