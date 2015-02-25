@@ -8,7 +8,29 @@
 ※ソースコードの変更例
 
 * クラス名の変更（NKAPI→LobiAPIなど）
-* インポートするヘッダファイルの変更（#import <Nakamap/Nakamap.h>→#import <LobiCore/LobiCore.h>など）
+* インポートするヘッダファイルの変更（`#import <Nakamap/Nakamap.h>`→`#import <LobiCore/LobiCore.h>`など）
+* 未読の表示
+* * 未読バッジ（NKBadgeButton）の代わりに未読を表示するView（文字列を表示可能な任意のView）を作成
+* * 未読数を下記APIで取得し、上記Viewの表示を更新
+
+```未読数取得のAPI
+//チャットの未読があるグループの数を取得する
+/**
+ * チャットの未読があるグループの数を取得します。
+ * 成功時のresponseは@{@"count":(NSString *)value}のNSDictionaryとなります。
+ * 10件以上の未読グループが存在する場合のレスポンスは@{@"count":@"9+"}となります。
+ */
++ (void)getUnreadGroupCountWithHandler:(LobiNetworkHandler)handler;
+
+/**
+ * グループを指定して未読のチャット数を取得します。
+ * 成功時のresponseは@{@"count": (NSNumber *)value}のNSDictionaryとなります。
+ *
+ * @param groupExternalID 未読チャット数を取得するグループのIDを指定します。
+ */
++ (void)getUnreadCountGroupWithExternalID:(NSString *)externalID
+                               completion:(LobiNetworkHandler)handler;
+```
 
 #Lobiの起動に関係する部分の変更点
 
@@ -76,7 +98,7 @@ if (encryptedExternalID) {
 	// ExId があるとき
 	[LobiAPI signupWithBaseName:@"<デフォルトのユーザー名>"
 			encryptedExternalId:@"{ENCRYPTED_EXTERNAL_ID}"
-		    		  encryptIv:@"{IV}"
+					  encryptIv:@"{IV}"
 						handler:resBlock];
 }
 else {
