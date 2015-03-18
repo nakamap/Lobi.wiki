@@ -454,11 +454,11 @@ SDKメニューバーより→[アプリ一覧]→[対象となるアプリ]→[
 
 ## Lobiのアカウントが既に存在しているかを取得する
 
-Lobiのアカウントが既に存在しているかどうかは`[LobiCore isReady]`から取得することができます。
+Lobiのアカウントが既に存在しているかどうかは`[LobiCore isSignedIn]`から取得することができます。
 状態に応じた処理を行うには以下のように分岐させます。
 
 ```objectivec
-if ([LobiCore isReady]) {    
+if ([LobiCore isSignedIn]) {    
 	// Lobiのアカウントが既に存在している場合の処理
 } else {
     // Lobiのアカウントが存在していない場合の処理
