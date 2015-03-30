@@ -1,4 +1,4 @@
-LobiSDKをUnity5での実装方法
+LobiSDKをUnity5で組み込む方法
 
 #iOS
 
