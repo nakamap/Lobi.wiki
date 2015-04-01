@@ -6,6 +6,7 @@
 
 - [Unity 導入準備](#1)
 - [インストール手順 - iOS Unity](#2)
+        - [Unity 5 での導入](#2.0.1)
 	- [Unityプロジェクトへの追加](#2.1)
     - [プレハブの設置](#2.2)
 	- [録画コードの実装](#2.3)
@@ -54,6 +55,7 @@ Lobi SDKを利用するには、クライアントIDを用意する必要があ�
 
 ## インストール手順 - iOS Unity
 
+<a name="2.0.1"></a>
 ### Unity 5 での導入
 Unity 5での導入に関しては、[LobiSDK Unity5](https://github.com/kayac/Lobi/wiki/LobiSDK-Unity5)も合わせてご参照下さい。
 
