@@ -195,4 +195,5 @@ if([LobiRec sharedInstance].micEnable){
 
 <a name="9"></a>
 ## Q. Unity4.6.2p2以降でiOSの録画ができません
-#### A. 現状ではMetalに非対応となります。Unityプロジェクトの`[PlayerSettings]-[Other Settings]-[Configuration]-[Graphics API]`でOpenGLを選択して下さい。
+#### A. 現状ではMetalに非対応となります。
+Unityプロジェクトの`[PlayerSettings]-[Other Settings]-[Configuration]-[Graphics API]`でOpenGLを選択して下さい。
