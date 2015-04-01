@@ -54,6 +54,9 @@ Lobi SDKを利用するには、クライアントIDを用意する必要があ�
 
 ## インストール手順 - iOS Unity
 
+### Unity 5 での導入
+Unity 5での導入に関しては、[LobiSDK Unity5](https://github.com/kayac/Lobi/wiki/LobiSDK-Unity5)も合わせてご参照下さい。
+
 ### Unitypackageの構成
 
 - Lobi.unitypackage  
