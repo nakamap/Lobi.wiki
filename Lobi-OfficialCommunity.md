@@ -8,7 +8,7 @@
 
 ### 実装サンプル
 
-実装サンプル内で使用する<カテゴリId>、<ゲームトップID>はLobiチームよりご案内差し上げます。  
+実装サンプル内で使用する<ゲームページID>はLobiチームよりご案内差し上げます。  
 
 ### ゲームを起動するためのスキーム(ゲームにもどるボタンの有効化)
 
@@ -27,9 +27,9 @@ backScheme=<ゲームを起動するためのスキーム>
 - (void)openOfficialCommunity
 {
 
-	// Lobiチームよりご案内した<カテゴリId>と<ゲームトップID>と<ゲームを起動するためのスキーム>を設定してください。
-	NSString *const officialCommunityUrlString       = @"https://web.lobi.co/game/<ゲームトップID>?backScheme=<ゲームを起動するためのスキーム>";
-	NSString *const officialCommunityUrlSchemeString = @"lobi://public_groups_tree?category=<カテゴリId>&backScheme=<ゲームを起動するためのスキーム>";
+	// Lobiチームよりご案内した<ゲームページID>を設定してください。
+	NSString *const officialCommunityUrlString       = @"https://web.lobi.co/game/<ゲームページID>?backScheme=<ゲームを起動するためのスキーム>";
+	NSString *const officialCommunityUrlSchemeString = @"lobi://game_community?gameId=<ゲームページID>&backScheme=<ゲームを起動するためのスキーム>";
 
 	NSURL *officialCommunityUrl       = [NSURL URLWithString:officialCommunityUrlString];
 	NSURL *officialCommunityUrlScheme = [NSURL URLWithString:officialCommunityUrlSchemeString];
@@ -48,9 +48,8 @@ backScheme=<ゲームを起動するためのスキーム>
 #### Androidの実装サンプル
 
 ```java
-// Lobiチームよりご案内した<カテゴリId>と<ゲームトップID>と<ゲームを起動するためのスキーム>を設定してください。
-private static final String LOBI_CATEGORY_ID = "<カテゴリId>";
-private static final String LOBI_GAMETOP_ID = "<ゲームトップID>";
+// Lobiチームよりご案内した<ゲームページID>と<ゲームを起動するためのスキーム>を設定してください。
+private static final String LOBI_GAMEPAGE_ID = "<ゲームページID>";
 
 public static void openOfficialCommunity(Context context) {
     PackageManager packageManager = context.getPackageManager();
@@ -59,10 +58,10 @@ public static void openOfficialCommunity(Context context) {
     final String uri;
     if (launchIntent == null) {
         // Lobi is not installed
-        uri = String.format("https://web.lobi.co/game/%s?backScheme=<ゲームを起動するためのスキーム>", LOBI_GAMETOP_ID);
+        uri = String.format("https://web.lobi.co/game/%s?backScheme=<ゲームを起動するためのスキーム>", LOBI_GAMEPAGE_ID);
     } else {
         // Lobi is installed
-        uri = String.format("lobi://public_groups_tree?category=%s&backScheme=<ゲームを起動するためのスキーム>", LOBI_CATEGORY_ID);
+        uri = String.format("lobi://game_community?gameId=%s&backScheme=<ゲームを起動するためのスキーム>", LOBI_GAMEPAGE_ID);
     }
     context.startActivity(new Intent(
             Intent.ACTION_VIEW, 
@@ -89,15 +88,15 @@ public class CommunityBridge : object {
             
 			if (launchIntent == null) {
 				// Lobi is not installed
-				Application.OpenURL("https://web.lobi.co/game/<ゲームトップID>?backScheme=<ゲームを起動するためのスキーム>");
+				Application.OpenURL("https://web.lobi.co/game/<ゲームページID>?backScheme=<ゲームを起動するためのスキーム>");
 			} else {
 				// Lobi is installed
 				launchIntent.Dispose();
-				using (AndroidJavaObject categoryIntent = new AndroidJavaObject("android.content.Intent"))
+				using (AndroidJavaObject gamePageIntent = new AndroidJavaObject("android.content.Intent"))
 				using (AndroidJavaClass uri = new AndroidJavaClass("android.net.Uri")) {
-					categoryIntent.Call<AndroidJavaObject>("setAction", "android.intent.action.VIEW");
-					categoryIntent.Call<AndroidJavaObject>("setData", uri.CallStatic<AndroidJavaObject>("parse", "lobi://public_groups_tree?category=<カテゴリId>&backScheme=<ゲームを起動するためのスキーム>"));
-					currentActivity.Call ("startActivity", categoryIntent);
+					gamePageIntent.Call<AndroidJavaObject>("setAction", "android.intent.action.VIEW");
+					gamePageIntent.Call<AndroidJavaObject>("setData", uri.CallStatic<AndroidJavaObject>("parse", "lobi://game_community?gameId=<ゲームページID>&backScheme=<ゲームを起動するためのスキーム>"));
+					currentActivity.Call ("startActivity", gamePageIntent);
 				}
 			}
 		}
@@ -124,9 +123,9 @@ public class CommunityBridge : object {
 ```objectivec
 void OpenOfficialCommunity_ios()
 {
-	// Lobiチームよりご案内した<カテゴリId>と<ゲームトップID>と<ゲームを起動するためのスキーム>を設定してください。
-	NSString *const officialCommunityUrlString       = @"https://web.lobi.co/game/<ゲームトップID>?backScheme=<ゲームを起動するためのスキーム>";
-	NSString *const officialCommunityUrlSchemeString = @"lobi://public_groups_tree?category=<カテゴリId>&backScheme=<ゲームを起動するためのスキーム>";
+	// Lobiチームよりご案内した<ゲームページID>と<ゲームを起動するためのスキーム>を設定してください。
+	NSString *const officialCommunityUrlString       = @"https://web.lobi.co/game/<ゲームページID>?backScheme=<ゲームを起動するためのスキーム>";
+	NSString *const officialCommunityUrlSchemeString = @"lobi://game_community?gameId=<ゲームページID>&backScheme=<ゲームを起動するためのスキーム>";
 
 	NSURL *officialCommunityUrl       = [NSURL URLWithString:officialCommunityUrlString];
 	NSURL *officialCommunityUrlScheme = [NSURL URLWithString:officialCommunityUrlSchemeString];
