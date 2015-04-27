@@ -44,7 +44,7 @@ LobiRecSDKではAndroidアプリにゲーム実況録画機能を提供します
 
 - 対応OS: Android 4.1 またはそれ以降のバージョン  
 - 最小動作OS: Android 2.2（録画はできません）
-- 対応Cocos2dx : 2.2.x
+- 対応Cocos2dx : 2.2.x, 3.x
 - 動作確認端末 : [一覧](./Android-Cocos2dx-Support-Devices)  
 - 事前に用意いただくファイル・情報  
     - LobiRecSDK  
@@ -63,7 +63,7 @@ LobiRecSDKは[LobiSDK](https://github.com/kayac/Lobi)に含まれています。
 
 #### Cocos2dx カスタマイズファイル
 
-Android/LobiRec/cocos2dx/java
+Android/LobiRec/cocos2dx/java/各バージョン番号
 
 - `Cocos2dxMusic.java`
 - `Cocos2dxSound.java`
@@ -94,9 +94,11 @@ Lobi SDKを利用するには、クライアントIDを用意する必要があ�
 
 ### Cocos2d-xライブラリプロジェクトのファイルを上書き
 
-[http://www.cocos2d-x.org/download](http://www.cocos2d-x.org/download)から取得したCocos2d-x v2.2.xに対して、
+[http://www.cocos2d-x.org/download](http://www.cocos2d-x.org/download)から取得したCocos2d-xに対して、
 
-`<COCOS2DX_LIBRARY_ROOT>/platform/android/java/src/org/cocos2dx/lib`
+- v2.2.xの場合 `<COCOS2DX_LIBRARY_ROOT>/cocos2dx/platform/android/java/src/org/cocos2dx/lib`
+- v3.0の場合 `<COCOS2DX_LIBRARY_ROOT>/cocos/2d/platform/android/java/src/org/cocos2dx/lib`
+- v3.1以降の場合 `<COCOS2DX_LIBRARY_ROOT>/cocos/platform/android/java/src/org/cocos2dx/lib`
 
 内の以下の4ファイル
 
@@ -107,13 +109,12 @@ Lobi SDKを利用するには、クライアントIDを用意する必要があ�
 
 を
 
-`Android/LobiRec/cocos2dx/java`
+`Android/LobiRec/cocos2dx/java/Cocos2d-xのバージョン`
 
 内の同名4ファイルで上書きしてください。
 
-なお、上記の上書き作業を行ったCocos2d-xのライブラリプロジェクトは、以下に同梱されています。
+なお、上記の上書き作業を行ったCocos2d-x v2.2のライブラリプロジェクトは、以下に同梱されています。
 `Android/cocos2d-x/platform/android/java`
-
 
 <a name="2.2"></a>
 
@@ -410,3 +411,7 @@ http://developer.android.com/tools/support-library/setup.html
 ### ニコニコ動画へのシェアを有効にしたい
 
 [よくある質問](./LobiSDK-FAQ#1.2)をご覧ください。
+
+### v3でのAndroid SimpleAudioEngineのサポートはしているか
+
+はい。ただし、SEのPitch、Pan、Gainには未対応です。
