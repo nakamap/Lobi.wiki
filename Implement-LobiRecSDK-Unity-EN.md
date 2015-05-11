@@ -70,6 +70,7 @@ Android
  - Import `LobiCore` and `LobiRec` into your project, which are packed in `Lobi.unitypackage`.
 
 iOS
+
 If you don’t use LobiRec and LobiRanking, please remove unused LobiRanking/LobiRec files from imported files list.
 
 ex) LobiRec and common files
@@ -110,6 +111,7 @@ Attach `LobiRecScene/LobiRecScene.cs` to an object (eg. Main Camera).
 ### Building and Testing
 
 iOS
+
 Please select [Edit]-[Lobi Settings] and you’ll see Lobi Settings panel in Inspector.
 
 ![](images/modularize/unity-inspector.png)
