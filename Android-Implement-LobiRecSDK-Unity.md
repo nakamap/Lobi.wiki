@@ -164,6 +164,12 @@ public class RecWrapper : object {
 
 またステージが大量にあるゲームの場合は、このカテゴリ追加を1つずつ行うのも難しいと思いますので、カテゴリのデータをCSVにしてまとめて流し込む機能も用意しています。(デベロッパーサイトの「REC機能」→「REC カテゴリ CSV取り込み」)
 
+## プログラムの実装 - メタ情報について
+
+プレイ動画投稿の際、プレイ時のさまざまな情報を付与して、検索に使うことができます。
+
+詳しくは、[Lobi Rec 動画メタ情報機能について](https://github.com/kayac/Lobi/wiki/Lobi-VideoMetaData)をご覧ください。
+
 <a name="h4-video-post-callback"></a>
 #### 動画投稿時のコールバックを取る
 
