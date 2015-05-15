@@ -495,7 +495,7 @@ Lobi Recでは以下のイベントで通知を行います。
 ゲーム録画ファイルをサーバにPOSTした際に、userInfoにnilを格納して通知する通知名称です。  
 
 - `NSString *const KLVMovieUploadedErrorNotification;`  
-ゲーム録画ファイルをサーバにPOSTエラーが発生した際に、userInfoにnilを格納して通知する通知名称です。  
+ゲーム録画ファイルをサーバにPOST中エラーが発生した際に、userInfoにnilを格納して通知する通知名称です。  
 
 - `NSString *const KLVDismissingPostVideoViewControllerNotification;`  
 動画ポストviewControllerを閉じた時に、userInfoに動画のポスト処理の有無を格納して通知する通知名称です。  
@@ -504,7 +504,7 @@ Lobi Recでは以下のイベントで通知を行います。
 
 ## LobiSDKの多言語化対応
 
-LobiSDKは現在、日本語と英語の表記に対応しています。
+LobiSDKは現在、日本語/英語/台湾語/韓国語の表記に対応しています。
 日本語のみを対象としているゲーム内のLobiSDKにおいて英語しか表示されないといった場合には、導入されるプロジェクト自体のデフォルト言語を変更する必要があります。
 
 下図のようにTARGETのInfoタブより、`Localization native development region`の値を`Japan`に設定し、`Localizations`の値を`Japanese`に変更することで対応可能です。
