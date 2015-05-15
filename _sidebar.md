@@ -14,6 +14,6 @@
  - [Rec Unity(English)](./Implement-LobiRecSDK-Unity-EN)
    - [About Exid](https://github.com/nakamap/docs/wiki/sdk-account-transfer_EN)
  - Rec Cocos2d-x
-   - [iOS(English)](./iOS-Implement-cocos2d-x-SDK-EN)
+   - [iOS(English)](./iOS-implement-LobiRecSDK-Cocos2d-x-EN)
  - [よくある質問](./LobiSDK-FAQ)  
    - [Exidとゲームユーザーについて](https://github.com/nakamap/docs/wiki/sdk-account-transfer)
