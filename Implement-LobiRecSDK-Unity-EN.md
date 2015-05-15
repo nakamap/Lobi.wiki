@@ -53,7 +53,7 @@ When you have any question, feel free to contact us!
 LobiRecSDK provides the recording feature for your iOS/Android app.
 
 iOS
-- Supported OS: iOS 4.1 or later
+- Supported OS: iOS 5.1 or later
 - Supported Architecture: armv7, armv7s, arm64
 
 Android
