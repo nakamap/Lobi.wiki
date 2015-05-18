@@ -41,7 +41,7 @@ Client ID is needed in the next "implementing" step.
 ## Implementing
 
  - Common steps by the game engine
-   - [Android Native or Cocos2d-x App](./Android-Implement-Native-SDK) *Japanese*
+   - [Android Native or Cocos2d-x App](./Android-Implement-Native-SDK-EN)
    - [Android Unity App](./Android-Implement-Unity-SDK-EN)
  - Steps for a feature
    - Ranking
