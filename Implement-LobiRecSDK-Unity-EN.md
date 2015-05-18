@@ -93,7 +93,7 @@ ex) LobiRec and common files
 
 Android
  -  Set client id in `AndroidManifest.xml`.
- - See: [Lobi SDK Guide for Unity Android Apps](https://github.com/kayac/Lobi/wiki/Android-Implement-Unity-SDK)
+ - See: [Lobi SDK Guide for Unity Android Apps](./Android-Implement-Unity-SDK-EN)
  
 
 
