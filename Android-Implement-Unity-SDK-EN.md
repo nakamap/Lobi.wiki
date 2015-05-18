@@ -89,5 +89,5 @@ Client id must be defined by 2 other tags as well:
 
 ## Implementing Features
  - [Ranking (Android Unity)](./Android-Implement-LobiRankingSDK-Unity) *Japanese*
- - [Rec (Anroid/iOS Unity)](./Implement-LobiRecSDK-Unity-EN)
+ - [Rec (Android/iOS Unity)](./Implement-LobiRecSDK-Unity-EN)
 
