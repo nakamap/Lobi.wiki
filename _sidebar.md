@@ -14,6 +14,7 @@
  - Rec (English)
    - [Unity](./Implement-LobiRecSDK-Unity-EN)
    - [Cocos2d-x iOS](./iOS-implement-LobiRecSDK-Cocos2d-x-EN)
+   - [Cocos2d-x Android](./Android-implement-LobiRecSDK-Cocos2d-x-EN)
    - [About Exid](https://github.com/nakamap/docs/wiki/sdk-account-transfer_EN)
  - [よくある質問](./LobiSDK-FAQ)  
    - [Exidとゲームユーザーについて](https://github.com/nakamap/docs/wiki/sdk-account-transfer)

@@ -49,4 +49,4 @@ Client ID is needed in the next "implementing" step.
      - [Android Unity App](./Android-Implement-LobiRankingSDK-Unity) *Japanese*
    - Rec
      - [iOS/Android Unity App](./Implement-LobiRecSDK-Unity-EN)
-     - [Android Cocos2d-x App](./Android-implement-LobiRecSDK-Cocos2d-x) *Japanese*
+     - [Android Cocos2d-x App](./Android-implement-LobiRecSDK-Cocos2d-x-EN)

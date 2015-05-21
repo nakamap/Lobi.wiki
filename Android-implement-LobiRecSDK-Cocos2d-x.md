@@ -244,11 +244,11 @@ bool LobiAndroidRec::isSupported();
 - `LobiAndroidRec::setMicEnable(bool enabled)`  
 録画中のマイク入力可否を設定します。  
 - `LobiAndroidRec::setMicVolume(double volume)`  
-録画中のマイク入力ボリュームの大きさを設定します。(0.0 - 1.0)  
+録画中のマイク入力ボリュームの大きさを設定します。(0.0以上。推奨2.0程度)  
 - `LobiAndroidRec::setGameSoundVolume(double volume)`  
 録画中のゲームボリュームの大きさを設定します。(0.0 - 1.0)  
 - `LobiAndroidRec::setCapturePerFrame(int frames)`  
-レンダリングループのフレームに対してゲーム録画ファイルに出力する回数を設定します。  
+何フレームに1回キャプチャするかを設定します。より大きな値にすることで録画処理の負荷が小さくなります。  
 
 なお、上記以外のiOS版に実装されている機能は、現在Android版ではサポートされません。  
 
@@ -415,3 +415,4 @@ http://developer.android.com/tools/support-library/setup.html
 ### v3でのAndroid SimpleAudioEngineのサポートはしているか
 
 はい。ただし、SEのPitch、Pan、Gainには未対応です。
+
