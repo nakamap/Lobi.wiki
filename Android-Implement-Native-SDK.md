@@ -34,9 +34,9 @@ Lobi SDK側で使用するpermission・activity・receiver・serviceを、組み
 (※LobiCoreのサンプルにある記述は、どのモジュールを使う場合でも必須です。)
 
  - [LobiCore AndroidManifestサンプル (permission・activity・receiver・service)](https://github.com/kayac/Lobi/blob/master/Android/LobiCore/AndroidManifest.xml)
- - [LobiChat AndroidManifestサンプル (activity)](https://github.com/kayac/Lobi/blob/master/Android/LobiChat/AndroidManifest.xml)
  - [LobiRanking AndroidManifestサンプル (activity)](https://github.com/kayac/Lobi/blob/master/Android/LobiRanking/AndroidManifest.xml)
  - [LobiRec AndroidManifestサンプル (permission・activity・service)](https://github.com/kayac/Lobi/blob/master/Android/LobiRec/AndroidManifest.xml)
+ - LobiChat AndroidManifestサンプル (activity) `Android/LobiChat/AndroidManifest.xml`
 
 また、AndroidManifestには、[developer登録の際に作成した](Android-Introduction-LobiSDK#lobi-developer-%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E7%99%BB%E9%8C%B2)Client ID、SDKで作成するデフォルトのユーザー名を指定する必要があります。
 
