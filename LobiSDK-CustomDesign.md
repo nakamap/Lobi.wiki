@@ -42,8 +42,8 @@
 	- portrait  : 320x480, 640x960, 640x1136
 	- landscape : 480x320, 960x640, 1136x640
 - iPad 
-	- portrait  : 768x44, 1536x88
-	- landscape : 1024x44, 2048x88
+	- portrait  : 768x1024, 1536x2048
+	- landscape : 1024x768, 2048x1536
 
 
 ### オペークデザインの適用
