@@ -188,8 +188,8 @@ Add the following code
 `<COCOS2DX_PROJECT_ROOT>/proj.android/jni/Application.mk`
 
 ```make
-# Build for ARMv7-A
-APP_ABI := armeabi armeabi-v7a
+# Build for ARMv7-A and x86
+APP_ABI := armeabi armeabi-v7a x86
 ```
 
 <a name="3.2"></a>

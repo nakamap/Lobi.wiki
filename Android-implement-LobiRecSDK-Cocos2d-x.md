@@ -189,8 +189,8 @@ $(call import-module,cocos2dx)
 `<COCOS2DX_PROJECT_ROOT>/proj.android/jni/Application.mk` に以下を追記してください。
 
 ```make
-# ARMv7-A向けにもビルドする
-APP_ABI := armeabi armeabi-v7a
+# ARMv7-A, x86向けにもビルドする
+APP_ABI := armeabi armeabi-v7a x86
 ```
 
 

@@ -148,6 +148,8 @@ iOS-Unity5
 
 Andoird
 
+- Please set `[Player Settings]-[Device Filter]` to `FAT`
+
 That's all for importing LobiRec.
 Build and test the recording feature in your game.
 (On Unity 4.2, your project needs to be exported to Eclipse)

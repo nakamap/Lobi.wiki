@@ -55,7 +55,7 @@ LobiRecSDKではAndroidアプリにゲーム実況録画機能を提供します
 
 - 対応OS: Android 4.1 またはそれ以降のバージョン  
 - 最小動作OS: Android 2.2（録画はできません）
-- 推奨Unity : 4.3
+- 推奨Unity : 4.3, 4.5, 5.0
 - 動作確認端末 : [一覧](./Android-Unity-Support-Devices)  
 - 事前に用意いただくファイル・情報  
     - Lobi.unitypackage
@@ -78,6 +78,8 @@ LobiRecSDKではAndroidアプリにゲーム実況録画機能を提供します
 <a name="h2-how-to-build"></a>
 
 ### 動作確認
+
+`Player Settings`の`Device Filter`は`FAT`に設定してください。
 
 本SDKの組み込みは以上で完了です。
 ビルドして動作を確認してみてください。
