@@ -12,14 +12,16 @@
 - `lobi_bg_actionbar.png`
 - `lobi_bg_actionbar@2x.png`
 - `lobi_bg_actionbar-568h@2x.png`
+- `lobi_bg_actionbar-667h@2x.png`
+- `lobi_bg_actionbar@3x.png`
 - `lobi_bg_actionbar-ipad.png`
 - `lobi_bg_actionbar-ipad@2x.png`
 
 ゲームの画面に従って以下のサイズで作成してください。
 
 - iPhone
-	- portrait  : 320x44, 640x88
-	- landscape : 480x34, 960x68, 1136x68
+	- portrait  : 320x44, 640x88, 750x88, 1242x132
+	- landscape : 480x34, 960x68, 1136x68, 1334x68, 2208x132
 - iPad 
 	- portrait  : 768x44, 1536x88
 	- landscape : 1024x44, 2048x88
@@ -33,14 +35,16 @@
 - `lobi_bg_screen.png`
 - `lobi_bg_screen@2x.png`
 - `lobi_bg_screen-568h@2x.png`
+- `lobi_bg_screen-667h@2x.png`
+- `lobi_bg_screen@3x.png`
 - `lobi_bg_screen-ipad.png`
 - `lobi_bg_screen-ipad@2x.png`
 
 ゲームの画面に従ってサイズを作成してください。
 
 - iPhone
-	- portrait  : 320x480, 640x960, 640x1136
-	- landscape : 480x320, 960x640, 1136x640
+	- portrait  : 320x480, 640x960, 640x1136, 750x1334, 1242x2208
+	- landscape : 480x320, 960x640, 1136x640, 1334x750, 2208x1242
 - iPad 
 	- portrait  : 768x1024, 1536x2048
 	- landscape : 1024x768, 2048x1536
