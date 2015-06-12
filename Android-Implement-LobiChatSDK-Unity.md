@@ -83,16 +83,6 @@ LobiChatBridge.PresentGroupListWithGroupListType(GroupListType.Private);
 
 ```csharp
 LobiChatBridge.CreateGroupWithGroupExId(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, GROUPEXID, GROUPNAME);
-
-// LobiChatBridge.CreateGroupWithGroupExId 処理終了後呼び出されるコールバック関数です
-// 成功時
-// message = {"status_code” : “0", "result" : {"success" : "1"}};
-// 失敗時
-// message = {"status_code" : “102", "error" : "1"};
-void CreateGroupWithGroupExIdCallback(string message) {
-    Debug.Log(message);
-    // ...
-}
 ```
 
 - GAME_OBJECT_NAME  
@@ -111,6 +101,22 @@ void CreateGroupWithGroupExIdCallback(string message) {
 > **NOTE**  
 > 既にアカウントが作成されている場合は新規アカウントが作成されません。  
 
+```csharp
+if (GUI.Button(new Rect(0, 0, 200, 50), "CreateGroupWithGroupExId"))
+{
+    LobiChatBridge.CreateGroupWithGroupExId(name, "CreateGroupWithGroupExIdCallback", "lobichatsdksampleID", "LobiChatSDKsampleName");
+}
+
+// LobiChatBridge.CreateGroupWithGroupExId 処理終了後呼び出されるコールバック関数です
+// 成功時
+// message = {"status_code” : “0", "result" : {"success" : "1"}};
+// 失敗時
+// message = {"status_code" : “102", "error" : "1"};
+void CreateGroupWithGroupExIdCallback(string message) {
+    Debug.Log(message);
+    // ...
+}
+```
 
 <a name="5.3"></a>
 
@@ -136,6 +142,18 @@ external idの詳細につきましては、下記ドキュメントをご参照
 
 ```
 LobiCoreAPIBridge.SignupWithBaseName(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, "UserName", ENCRYPTED_EXTERNAL_ID, ENCRYPT_IV);
+
+// LobiCoreAPIBridge.SignupWithBaseName 処理終了後呼び出されるコールバック関数です
+// 成功時
+// message = {"id" : "id_hogehoge", status_code : "0", "result" : {"success" : "1"}}
+// 失敗時
+// message = {"id" : "id_hogehoge", status_code : "0" 以外, error : "error message"}
+// もしくは
+// message = {"id" : "id_hogehoge", "error" : "1"}
+void SignupWithBaseNameCallback(string message){
+    Debug.Log(message);
+    // ...
+}
 ```
 
 - GAME_OBJECT_NAME  
@@ -154,25 +172,6 @@ LobiCoreAPIBridge.SignupWithBaseName(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, "Us
 
 > **NOTE**  
 > 既にアカウントが作成されている場合は新規アカウントが作成されません。  
-
-```csharp
-if (GUI.Button(new Rect(0, 0, 200, 50), "Signup"))
-{
-    LobiCoreAPIBridge.SignupWithBaseName(name, "SignupWithBaseNameCallback", "id", "Nya-");
-}
-
-// LobiCoreAPIBridge.SignupWithBaseName 処理終了後呼び出されるコールバック関数です
-// 成功時
-// message = {"id" : "id_hogehoge", status_code : "0", "result" : {"success" : "1"}}
-// 失敗時
-// message = {"id" : "id_hogehoge", status_code : "0" 以外, error : "error message"}
-// もしくは
-// message = {"id" : "id_hogehoge", "error" : "1"}
-void SignupWithBaseNameCallback(string message){
-    Debug.Log(message);
-    // ...
-}
-```
 
 LobiAPIの詳細な利用方法は、こちらの[ドキュメント](http://kayac.github.io/Lobi/iOS/LobiSDK/LobiReference/Classes/LobiAPI.html)を参照してください。
 
