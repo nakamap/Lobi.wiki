@@ -353,6 +353,18 @@ external idの詳細につきましては、下記ドキュメントをご参照
 
 ```
 LobiCoreAPIBridge.SignupWithBaseName(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, "UserName", ENCRYPTED_EXTERNAL_ID, ENCRYPTED_IV);
+
+// LobiCoreAPIBridge.SignupWithBaseName 処理終了後呼び出されるコールバック関数です
+// 成功時
+// message = {"id" : "id_hogehoge", status_code : "0", "result" : {"success" : "1"}}
+// 失敗時
+// message = {"id" : "id_hogehoge", status_code : "0" 以外, error : "error message"}
+// もしくは
+// message = {"id" : "id_hogehoge", "error" : "1"}
+void SignupWithBaseNameCallback(string message){
+    Debug.Log(message);
+    // ...
+}
 ```
 
 - GAME_OBJECT_NAME  
