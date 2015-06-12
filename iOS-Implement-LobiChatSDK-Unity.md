@@ -361,10 +361,10 @@ LobiCoreAPIBridge.SignupWithBaseName(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, "Us
 - CALLBACK_METHOD_NAME  
   コールバック関数の名前です。
   
-- ENCRYPTED_EXTERNAL_ID
+- ENCRYPTED_EXTERNAL_ID  
   暗号化されたexternal idです。
 　
-- ENCRYPTED_IV
+- ENCRYPTED_IV  
   暗号化されたivです。
 
 <a name="5"></a>
