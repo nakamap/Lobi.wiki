@@ -352,7 +352,7 @@ external idの詳細につきましては、下記ドキュメントをご参照
 [Exidとゲームユーザーについて](https://github.com/nakamap/docs/wiki/sdk-account-transfer)
 
 ```
-LobiCoreAPIBridge.SignupWithBaseName(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, "UserName", ENCRYPTED_EXTERNAL_ID, ENCRYPTED_IV);
+LobiCoreAPIBridge.SignupWithBaseName(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, "UserName", ENCRYPTED_EXTERNAL_ID, ENCRYPT_IV);
 
 // LobiCoreAPIBridge.SignupWithBaseName 処理終了後呼び出されるコールバック関数です
 // 成功時
@@ -376,8 +376,8 @@ void SignupWithBaseNameCallback(string message){
 - ENCRYPTED_EXTERNAL_ID  
   暗号化されたexternal idです。
 　
-- ENCRYPTED_IV  
-  暗号化されたivです。
+- ENCRYPT_IV  
+  暗号化時に生成されたivです。
 
 <a name="5"></a>
 
