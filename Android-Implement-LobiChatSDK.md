@@ -35,12 +35,16 @@ SDKの組み込みは、SDKのライブラリプロジェクトを開発環境�
 ライブラリプロジェクトとして、`LobiCore`・`LobiChat`をインポートして、
 組み込み先のアプリでdependenciesに追加すれば、Chat SDKの機能にアクセスできます。
 
-#### 2.2.2 アカウントの作成
+#### 2.1 アカウントの作成
 
-アカウントを API を用いて作成する場合は以下のコードを使用してください。
+LobiSDKの画面を開く前に、まずはアカウントを作成してください。
+
 
 ```java
-LobiCoreAPI.signupWithBaseName(<NAME>,
+LobiCoreAPI.signupWithBaseName(
+                       "newAccountBaseName",
+                       "encryptedExternalId",
+                       "iv",
                        new LobiCoreAPI.APICallback() {
     @Override
     public void onResult(int code, JSONObject response) {
@@ -54,11 +58,67 @@ LobiCoreAPI.signupWithBaseName(<NAME>,
 });
 ```
 
-- `NAME`  
+- `newAccountBaseName`  
 作成するアカウントの元になる名前です。既に同一の名前で取得されている場合には与えられた名前を元にシステムが自動的に接尾辞を割り振りユニークな名前にします。
+
+以下はアカウントに割り当てるExternal Idに対応する値です。
+詳細につきましては、[Exidとゲームユーザーについて](https://github.com/nakamap/docs/wiki/sdk-account-transfe) をご参照下さい。
+
+- `encryptedExternalId`  
+暗号化されたExternal IDです。
+
+- `iv`  
+暗号化に用いたivです。
+
 
 > **NOTE**  
 > 既にアカウントが作成されている場合は新規アカウントが作成されません。
+
+#### 2.2 プロフィールの設定
+
+アカウント名とアイコン画像を更新する方法です。
+以下の関数でそれぞれ、アカウント名とアイコン画像を変更できます。
+
+```java
+LobiCoreAPI.updateUserName(String name, APICallback callback);
+LobiCoreAPI.updateUserIcon(File icon, APICallback callback);
+```
+
+#### 2.3 フレンドの設定
+
+SDK内のフレンドを設定する方法です。
+
+```java
+LobiChat.setFriendsList(new String[] {
+                       "userExternalId1",
+                       "userExternalId2",
+                       "userExternalId3"
+                       });
+```
+
+#### 2.4 SDK内プロフィールからゲーム内プロフィールを開く
+
+SDK内のユーザープロフィールで、「ゲームプロフィール」ボタンを押下した時の処理を登録します。
+`LobiCore.setup(Context context);`の直後に呼び出してください。
+
+
+```java
+LobiChat.setGameProfileListener(new LobiChat.GameProfileCallback() {
+    @Override
+    void onClickGameProfile(String userExternalId) {
+        // メソッド内に、アプリのプロフィールへ遷移する処理を記述して下さい。
+        // SDK内の「ゲームプロフィール」ボタン押下時に、SDKの画面が閉じてこの関数が呼ばれます。
+    }
+});
+```
+
+#### 2.5 公開グループ機能を無効にする
+
+公開グループ機能を使用しない場合は、以下を実行します。
+
+```java
+LobiChat.setPublicChatEnable(false);
+```
 
 
 ### チャット一覧画面を表示する
