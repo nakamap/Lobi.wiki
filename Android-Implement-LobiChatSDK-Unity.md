@@ -3,6 +3,7 @@
 ## 事前にお読みください
 - [Android Lobi SDK導入までのフロー](./Android-Introduction-LobiSDK)
 - [Unityを使ったAndroidアプリへのLobi SDK組み込み手順](./Android-Implement-Unity-SDK)
+- [Lobi SDK v6.2.0以降の導入方法](./Implement-LobiChatSDK-ExID-Edition)
 
 <a name="1"></a>
 
@@ -130,25 +131,32 @@ void CreateGroupWithGroupExIdCallback(string message) {
 
 <a name="4.1"></a>
 
-### アカウントの作成
+## プログラムの実装 - external idをつかったサインアップ
 
-アカウントを API を用いて作成する場合は以下のコードを使用してください。
+external idをつかってLobiのチャットにサインアップする方法です。
+v6.2.0以降のSDKでは、external idをつかったサインアップが必須となります。
 
-```csharp
-LobiCoreAPIBridge.SignupWithBaseName(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, ID, ACCOUNT_BASE_NAME);
+external idの詳細につきましては、下記ドキュメントをご参照下さい。
+
+[Exidとゲームユーザーについて](https://github.com/nakamap/docs/wiki/sdk-account-transfer)
+
+```
+LobiCoreAPIBridge.SignupWithBaseName(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, "UserName", ENCRYPTED_EXTERNAL_ID, ENCRYPT_IV);
 ```
 
 - GAME_OBJECT_NAME  
   コールバック関数が定義されているゲームオブジェクトの名前です。  
 
 - CALLBACK_METHOD_NAME  
-  コールバック関数の名前です。  
+  コールバック関数の名前です。
+  
+- ENCRYPTED_EXTERNAL_ID
+  暗号化されたexternal idです。
+　
+- ENCRYPT_IV
+  暗号化に用いたivです。
 
-- ID  
-  コールバック関数のパラメータに含まれる ID です。複数の呼び出しを同時に行う際など、呼び出し元の判別が必要な場合に使用してください。  
 
-- ACCOUNT_BASE_NAME  
-  作成されるユーザ名です。  
 
 > **NOTE**  
 > 既にアカウントが作成されている場合は新規アカウントが作成されません。  
@@ -174,6 +182,7 @@ void SignupWithBaseNameCallback(string message){
 
 LobiAPIの詳細な利用方法は、こちらの[ドキュメント](http://kayac.github.io/Lobi/iOS/LobiSDK/LobiReference/Classes/LobiAPI.html)を参照してください。
 
+
 <a name="7"></a>
 
 ## Lobiのアカウントが既に存在しているかを取得する
@@ -188,6 +197,51 @@ if (LobiCoreBridge.IsReady()) {
     // Lobiのアカウントが存在していない場合の処理
 }
 ```
+
+
+## ユーザー名/アイコン画像の更新
+
+ログインしているユーザーのユーザー名/アイコン画像を更新する方法です。
+
+```
+LobiCoreAPIBridge.UpdateUserName(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, "newName");
+LobiCoreAPIBridge.UpdateUserIcon(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, "imagePath");
+```
+
+- GAME_OBJECT_NAME  
+  コールバック関数が定義されているゲームオブジェクトの名前です。  
+
+- CALLBACK_METHOD_NAME  
+  コールバック関数の名前です。
+
+
+## アプリプロフィールへ遷移する処理の登録
+
+SDK内のユーザープロフィールで、「ゲームプロフィール」ボタンを押下した時に呼び出される処理を登録する方法です。
+
+```
+LobiChatBridge.SetGameProfileListener(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME);
+```
+
+- GAME_OBJECT_NAME  
+  コールバック関数が定義されているゲームオブジェクトの名前です。  
+
+- CALLBACK_METHOD_NAME  
+  コールバック関数の名前です。
+
+「ゲームプロフィール」ボタン押下時に、SDKの画面が閉じ、ゲームオブジェクト`GAME_OBJECT_NAME`の`CALLBACK_METHOD_NAME`メソッドが呼ばれます。メソッド内に、アプリのプロフィールへ遷移する処理を記述して下さい。
+
+
+
+## 公開グループのオン/オフを切り替える
+
+公開グループの表示/非表示を設定する方法です。
+公開グループを非表示にする場合は、以下を実行します。
+
+```
+LobiChatBridge.SetPublicChatEnable(false);
+```
+
 
 ## 特定のユーザーと、1対1のチャットを始める
 
