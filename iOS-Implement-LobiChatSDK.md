@@ -3,14 +3,19 @@
 - [LobiChatの概要](#1)
 - [Xcodeプロジェクトへのライブラリ追加・プロジェクト設定](#2)
 - [プログラムの実装 - Lobi SDKの初期化を行う](#3)
-- [プログラムの実装 - チャットグループ一覧を表示する](#4)
-- [プログラムの実装 - チャットグループ作成して表示する](#5)
-- [よくある質問 - ゲームで使われている名前でサインアップする](#6)
-- [よくある質問 - チャットからアプリを開いてメッセージをアプリ側に受け渡す](#7)
-- [よくある質問 - Lobiのアカウントが既に存在しているかを取得する](#8)
-- [よくある質問 - LobiSDKの多言語化対応](#9)
-- [よくある質問 - LobAPIとの連携について](#10)
-- [他のフレームワークの実装・導入](#11)
+- [プログラムの実装 - external idをつかったサインアップ](#4)
+- [プログラムの実装 - ユーザー名/アイコン画像の更新](#5)
+- [プログラムの実装 - フレンドの設定](#6)
+- [プログラムの実装 - チャットグループ一覧を表示する](#7)
+- [プログラムの実装 - チャットグループ作成して表示する](#8)
+- [プログラムの実装 - アプリプロフィールへ遷移する処理の登録](#9)
+- [よくある質問 - ゲームで使われている名前でサインアップする](#10)
+- [よくある質問 - チャットからアプリを開いてメッセージをアプリ側に受け渡す](#11)
+- [よくある質問 - Lobiのアカウントが既に存在しているかを取得する](#12)
+- [よくある質問 - 公開グループのオン/オフを切り替える](#13)
+- [よくある質問 - LobiSDKの多言語化対応](#14)
+- [よくある質問 - LobAPIとの連携について](#15)
+- [他のフレームワークの実装・導入](#16)
 
 **※[Unity向けLobiチャットの実装・導入方法はこちら](iOS-Implement-LobiChatSDK-Unity)**
 
@@ -18,6 +23,7 @@
 
 - [LobiChatSDKでできる事](./About-LobiChatSDK)
 - [Lobi SDK導入までのフロー](./iOS-Introduction-LobiSDK)  
+- [Lobi SDK v6.2.0以降の導入方法](./Implement-LobiChatSDK-ExID-Edition)  
 <a name="1"></a>
 
 
@@ -282,13 +288,70 @@ LobiSDKの組み込むための最小限の実装は以上です。次のこと�
 
 <a name="4"></a>
 
+## プログラムの実装 - external idをつかったサインアップ
+
+external idをつかってLobiのチャットにサインアップする方法です。
+v6.2.0以降のSDKでは、external idをつかったサインアップが必須となります。
+
+external idの詳細につきましては、下記ドキュメントをご参照下さい。
+
+[Exidとゲームユーザーについて](https://github.com/nakamap/docs/wiki/sdk-account-transfer)
+
+```
+[LobiAPI signupWithBaseName:@"massive"
+                        encryptedExternalId:@"xxxxxxxxxxxxxxxxxxxxx=="
+                                  encryptIv:@"yyyyyyyyyyyyyyyyyyyyy=="
+                                    handler:^(LobiNetworkResponse *res) {
+       if(res.error) {
+       		return;
+       }
+       // サインアップに成功
+     }];
+```
+
+<a name="5"></a>
+
+## プログラムの実装 - ユーザー名/アイコン画像の更新
+
+ログインしているユーザーのユーザー名/アイコン画像を更新する方法です。
+
+```
+[LobiAPI updateUserName:@"newName" completion:^(LobiNetworkResponse *res) {
+       if(res.error) {
+       		return;
+       }
+       // ユーザー名の更新に成功
+     }];
+     
+[LobiAPI updateUserIcon:image completion:^(LobiNetworkResponse *res) {
+       if(res.error) {
+       		return;
+       }
+       // アイコン画像の更新に成功
+     }];
+
+```
+
+<a name="6"></a>
+
+## プログラムの実装 - フレンドの設定
+
+SDK内のフレンドを設定する方法です。
+
+```
+[LobiChat setFriendsList:@[@"exid-1", @"exid-2", @"exid-3"]];
+
+```
+
+<a name="7"></a>
+
 ## プログラムの実装 - チャットグループ一覧を表示する。
 
-- [LobiChatのimport](#4.1)
-- [presentGroupListWithGroupListTypeメソッドの実装](#4.2)
-- [処理の確認](#4.3)
+- [LobiChatのimport](#7.1)
+- [presentGroupListWithGroupListTypeメソッドの実装](#7.2)
+- [処理の確認](#7.3)
 
-<a name="4.1"></a>
+<a name="7.1"></a>
 
 ### LobiChatのimport
 
@@ -298,7 +361,7 @@ LobiSDKの組み込むための最小限の実装は以上です。次のこと�
 #import <LobiChat/LobiChat.h>
 ```  
 
-<a name="4.2"></a>
+<a name="7.2"></a>
 
 ### presentGroupListWithGroupListType:メソッドの実装
 
@@ -333,7 +396,7 @@ button.frame = CGRectMake(100,100,120,32);
 }
 ```
 
-<a name="4.3"></a>
+<a name="7.3"></a>
 
 ### 処理の確認
 次のことが正しく実行されることを確認してください。 
@@ -344,16 +407,16 @@ button.frame = CGRectMake(100,100,120,32);
 
 
 
-<a name="5"></a>
+<a name="8"></a>
 
 ## プログラムの実装 - チャットグループ作成して表示する。
 
-- [createGroupWithGroupExid:groupName:handler:メソッドの実装](#5.1)
-- [presentChatViewController:メソッドの実装](#5.2)
-- [処理の確認](#5.3)
+- [createGroupWithGroupExid:groupName:handler:メソッドの実装](#8.1)
+- [presentChatViewController:メソッドの実装](#8.2)
+- [処理の確認](#8.3)
 
 
-<a name="5.1"></a>
+<a name="8.1"></a>
 
 ### createGroupWithGroupExid:groupName:handler:メソッドの実装
 
@@ -366,7 +429,7 @@ button.frame = CGRectMake(100,100,120,32);
 ExIDについて  
 [https://github.com/nakamap/docs/wiki/ExID](https://github.com/nakamap/docs/wiki/ExID)  
 
-<a name="5.2"></a>
+<a name="8.2"></a>
 
 ### presentChatViewController:メソッドの実装
 
@@ -388,7 +451,7 @@ ExIDについて
 
 ```
 
-<a name="5.3"></a>
+<a name="8.3"></a>
 
 ### 処理の確認
 次のことが正しく実行されることを確認してください。 
@@ -397,7 +460,17 @@ ExIDについて
 - 作成したチャットグループを表示すること。
 - 初回起動時にグループ一覧上に利用規約に同意する画面が表示されていること。　
 
-<a name="6"></a>
+<a name="9"></a>
+
+## プログラムの実装 - アプリプロフィールへ遷移する処理の登録
+
+SDK内のユーザープロフィールで、「ゲームプロフィール」ボタンを押下した時に呼び出される処理を登録する方法です。
+
+`LobiChatGameProfileDelegate`を実装したクラス内で、`[LobiChat setGameProfileDelegate:self];`を実行してください。
+「ゲームプロフィール」ボタン押下時に、SDKの画面が閉じ、`- (void)onGameProfile:(NSString *)value`が呼ばれます。
+`- (void)onGameProfile:(NSString *)value`内にアプリのプロフィールへ遷移する処理を記述して下さい。
+
+<a name="10"></a>
 
 ## ゲームで使われている名前でサインアップする
 
@@ -415,7 +488,7 @@ ExIDについて
 
 LobiAPIの詳細な利用方法は、こちらの[ドキュメント](http://kayac.github.io/Lobi/iOS/LobiSDK/LobiReference/Classes/LobiAPI.html)を参照してください。
 
-<a name="7"></a>
+<a name="11"></a>
 
 ## チャットからアプリを開いてメッセージをアプリ側に受け渡す
 **※この機能を利用するためには[こちら](https://developer.lobi.co/myapps)からアプリの設定を変更する必要があります。**  
@@ -450,12 +523,13 @@ SDKメニューバーより→[アプリ一覧]→[対象となるアプリ]→[
 
 ![](images/chat/openApp.png)
 
-<a name="8"></a>
+<a name="12"></a>
 
 ## Lobiのアカウントが既に存在しているかを取得する
 
 Lobiのアカウントが既に存在しているかどうかは`[LobiCore isSignedIn]`から取得することができます。
 状態に応じた処理を行うには以下のように分岐させます。
+同様にしてexternal id付きのLobiアカウントが既に存在しているかどうかは、`[LobiCore hasExidUser]`から取得することができます。
 
 ```objectivec
 if ([LobiCore isSignedIn]) {    
@@ -465,7 +539,18 @@ if ([LobiCore isSignedIn]) {
 }
 ```
 
-<a name="9"></a>
+<a name="13"></a>
+
+## 公開グループのオン/オフを切り替える
+
+公開グループの表示/非表示を設定する方法です。
+公開グループを非表示にする場合は、以下を実行します。
+
+```objectivec
+[LobiChat setPublicChatEnable:false];
+```
+
+<a name="14"></a>
 
 ## LobiSDKの多言語化対応
 
@@ -488,7 +573,7 @@ Xcode右のユーティリティを開き、`InfoPlist.strings`のローカラ�
 
 ![](images/chat/infoplist_string03.png)
 
-<a name="10"></a>
+<a name="15"></a>
 
 ## LobAPIとの連携について
 
@@ -496,12 +581,11 @@ LobiSDKにはLobiAPIの一部と連携する仕組みが用意されています
 現在提供されている機能は以下のものです。
 
 - スタンプアチーブメント機能
-- フレンド管理機能
 - グループ管理機能
 
 LobiAPIの仕様は[LobiAPI Class Reference](http://kayac.github.io/Lobi/iOS/LobiSDK/LobiReference/Classes/LobiAPI.html)を参照してください。
 
-<a name="11"></a>
+<a name="16"></a>
 
 ## 他のフレームワークの実装・導入
 

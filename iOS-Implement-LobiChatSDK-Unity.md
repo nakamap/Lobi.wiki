@@ -5,20 +5,26 @@
 - [LobiChatの概要](#1)
 - [Xcodeプロジェクトへのライブラリ追加・プロジェクト設定](#2)
 - [プログラムの実装 - Lobi SDKの初期化を行う](#3)
-- [プログラムの実装 - チャットグループ一覧を表示する](#4)
-- [プログラムの実装 - チャットグループ作成して表示する](#5)
-- [よくある質問 - ゲームで使われている名前でサインアップする](#6)
-- [よくある質問 - チャットからアプリを開いてメッセージをアプリ側に受け渡す](#7)
-- [よくある質問 - Lobiのアカウントが既に存在しているかを取得する](#8)
-- [よくある質問 - LobiSDKの多言語化対応](#9)
-- [よくある質問 - LobAPIとの連携について](#10)
-- [よくある質問 - その他](#11)
-- [他のフレームワークの実装・導入](#12)
+- [プログラムの実装 - external idをつかったサインアップ](#4)
+- [プログラムの実装 - ユーザー名/アイコン画像の更新](#5)
+- [プログラムの実装 - フレンドの設定](#6)
+- [プログラムの実装 - チャットグループ一覧を表示する](#7)
+- [プログラムの実装 - チャットグループ作成して表示する](#8)
+- [プログラムの実装 - アプリプロフィールへ遷移する処理の登録](#9)
+- [よくある質問 - ゲームで使われている名前でサインアップする](#10)
+- [よくある質問 - チャットからアプリを開いてメッセージをアプリ側に受け渡す](#11)
+- [よくある質問 - Lobiのアカウントが既に存在しているかを取得する](#12)
+- [よくある質問 - 公開グループのオン/オフを切り替える](#13)
+- [よくある質問 - LobiSDKの多言語化対応](#14)
+- [よくある質問 - LobAPIとの連携について](#15)
+- [よくある質問 - その他](#16)
+- [他のフレームワークの実装・導入](#17)
 
 ## 事前にお読みください
 
 - [LobiChatSDKでできる事](./About-LobiChatSDK)
 - [Lobi SDK導入までのフロー](./iOS-Introduction-LobiSDK)  
+- [Lobi SDK v6.2.0以降の導入方法](./Implement-LobiChatSDK-ExID-Edition)  
 
 <a name="1"></a>
 
@@ -334,15 +340,69 @@ LobiSDKにサインアップする際のデフォルトのユーザー名とな�
 - LobiAPIクラスを利用してAPIを利用する
 - LobiCore / LobiChat / LobiRec / LobiRankingが提供するviewを表示する、機能を利用する
 
-
 <a name="4"></a>
+
+## プログラムの実装 - external idをつかったサインアップ
+
+external idをつかってLobiのチャットにサインアップする方法です。
+v6.2.0以降のSDKでは、external idをつかったサインアップが必須となります。
+
+external idの詳細につきましては、下記ドキュメントをご参照下さい。
+
+[Exidとゲームユーザーについて](https://github.com/nakamap/docs/wiki/sdk-account-transfer)
+
+```
+LobiCoreAPIBridge.SignupWithBaseName(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, "UserName", ENCRYPTED_EXTERNAL_ID, ENCRYPTED_IV);
+```
+
+- GAME_OBJECT_NAME  
+  コールバック関数が定義されているゲームオブジェクトの名前です。  
+
+- CALLBACK_METHOD_NAME  
+  コールバック関数の名前です。
+  
+- ENCRYPTED_EXTERNAL_ID
+  暗号化されたexternal idです。
+　
+- ENCRYPTED_IV
+  暗号化されたivです。
+
+<a name="5"></a>
+
+## プログラムの実装 - ユーザー名/アイコン画像の更新
+
+ログインしているユーザーのユーザー名/アイコン画像を更新する方法です。
+
+```
+LobiCoreAPIBridge.UpdateUserName(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, "newName");
+LobiCoreAPIBridge.UpdateUserIcon(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, "imagePath");
+```
+
+- GAME_OBJECT_NAME  
+  コールバック関数が定義されているゲームオブジェクトの名前です。  
+
+- CALLBACK_METHOD_NAME  
+  コールバック関数の名前です。
+
+<a name="6"></a>
+
+## プログラムの実装 - フレンドの設定
+
+SDK内のフレンドを設定する方法です。
+
+```
+string[] friendsList = new string[] {"exid-1","exid-2"};
+LobiChatBridge.SetFriendsList(friendsList);
+```
+
+<a name="7"></a>
 
 ## プログラムの実装 - チャットグループ一覧を表示する。
 
-- [チャットグループ一覧画面表示](#4.1)
-- [処理の確認](#4.2)
+- [チャットグループ一覧画面表示](#7.1)
+- [処理の確認](#7.2)
 
-<a name="4.1"></a>
+<a name="7.1"></a>
 
 ### チャットグループ一覧画面表示
 
@@ -360,7 +420,7 @@ LobiChatBridge.PresentGroupListWithGroupListType(GroupListType.Private);
 
 ```
 
-<a name="4.3"></a>
+<a name="7.2"></a>
 
 ### 処理の確認
 次のことが正しく実行されることを確認してください。 
@@ -370,15 +430,15 @@ LobiChatBridge.PresentGroupListWithGroupListType(GroupListType.Private);
 - 初回起動時にグループ一覧上に利用規約に同意する画面が表示されていること。　
 
 
-<a name="5"></a>
+<a name="8"></a>
 
 ## プログラムの実装 - チャットグループ作成して表示する。
 
-- [グループの作成](#5.1)
-- [処理の確認](#5.2)
+- [グループの作成](#8.1)
+- [処理の確認](#8.2)
 
 
-<a name="5.1"></a>
+<a name="8.1"></a>
 
 ### グループの作成
 
@@ -425,7 +485,7 @@ void CreateGroupWithGroupExIdCallback(string message) {
 }
 ```
 
-<a name="5.3"></a>
+<a name="8.3"></a>
 
 ### 処理の確認
 次のことが正しく実行されることを確認してください。 
@@ -434,7 +494,23 @@ void CreateGroupWithGroupExIdCallback(string message) {
 - 作成したチャットグループを表示すること。
 - 初回起動時にグループ一覧上に利用規約に同意する画面が表示されていること。　
 
-<a name="6"></a>
+<a name="9"></a>
+
+## プログラムの実装 - アプリプロフィールへ遷移する処理の登録
+
+SDK内のユーザープロフィールで、「ゲームプロフィール」ボタンを押下した時に呼び出される処理を登録する方法です。
+
+```
+LobiChatBridge.SetGameProfileListener(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME);
+```
+
+- GAME_OBJECT_NAME  
+  コールバック関数が定義されているゲームオブジェクトの名前です。  
+
+- CALLBACK_METHOD_NAME  
+  コールバック関数の名前です。
+
+「ゲームプロフィール」ボタン押下時に、SDKの画面が閉じ、ゲームオブジェクト`GAME_OBJECT_NAME`の`CALLBACK_METHOD_NAME`メソッドが呼ばれます。メソッド内に、アプリのプロフィールへ遷移する処理を記述して下さい。
 
 <a name="4.1"></a>
 
@@ -479,7 +555,7 @@ void SignupWithBaseNameCallback(string message){
 
 LobiAPIの詳細な利用方法は、こちらの[ドキュメント](http://kayac.github.io/Lobi/iOS/LobiSDK/LobiReference/Classes/LobiAPI.html)を参照してください。
 
-<a name="7"></a>
+<a name="11"></a>
 
 ## チャットからアプリを開いてメッセージをアプリ側に受け渡す
 **※この機能を利用するためには[こちら](https://developer.lobi.co/myapps)からアプリの設定を変更する必要があります。**  
@@ -514,22 +590,33 @@ SDKメニューバーより→[アプリ一覧]→[対象となるアプリ]→[
 
 ![](images/chat/openApp.png)
 
-<a name="8"></a>
+<a name="12"></a>
 
 ## Lobiのアカウントが既に存在しているかを取得する
 
-Lobiのアカウントが既に存在しているかどうかは`LobiCoreBridge.IsReady()`から取得することができます。
+Lobiのアカウントが既に存在しているかどうかは`LobiCoreBridge.IsSignedIn()`から取得することができます。
 状態に応じた処理を行うには以下のように分岐させます。
 
 ```csharp
-if (LobiCoreBridge.IsReady()) {    
+if (LobiCoreBridge.IsSignedIn()) {    
 	// Lobiのアカウントが既に存在している場合の処理
 } else {
     // Lobiのアカウントが存在していない場合の処理
 }
 ```
 
-<a name="9"></a>
+<a name="13"></a>
+
+## 公開グループのオン/オフを切り替える
+
+公開グループの表示/非表示を設定する方法です。
+公開グループを非表示にする場合は、以下を実行します。
+
+```
+LobiChatBridge.SetPublicChatEnable(false);
+```
+
+<a name="14"></a>
 
 ## LobiSDKの多言語化対応
 
@@ -552,7 +639,7 @@ Xcode右のユーティリティを開き、`InfoPlist.strings`のローカラ�
 
 ![](images/chat/infoplist_string03.png)
 
-<a name="10"></a>
+<a name="15"></a>
 
 ## LobAPIとの連携について
 
@@ -565,12 +652,12 @@ LobiSDKにはLobiAPIの一部と連携する仕組みが用意されています
 
 LobiAPIの仕様は[LobiAPI Class Reference](http://kayac.github.io/Lobi/iOS/LobiSDK/LobiReference/Classes/LobiAPI.html)を参照してください。
 
-<a name="11"></a>
+<a name="16"></a>
 
 ## よくある質問
 - [よくある質問](./LobiSDK-FAQ)  
 
-<a name="12"></a>
+<a name="17"></a>
 
 ## 他のフレームワークの実装・導入
 
