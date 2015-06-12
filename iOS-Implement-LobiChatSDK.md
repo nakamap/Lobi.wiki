@@ -299,14 +299,14 @@ external idの詳細につきましては、下記ドキュメントをご参照
 
 ```
 [LobiAPI signupWithBaseName:@"massive"
-                        encryptedExternalId:@"xxxxxxxxxxxxxxxxxxxxx=="
-                                  encryptIv:@"yyyyyyyyyyyyyyyyyyyyy=="
-                                    handler:^(LobiNetworkResponse *res) {
-       if(res.error) {
-       		return;
-       }
-       // サインアップに成功
-     }];
+        encryptedExternalId:@"xxxxxxxxxxxxxxxxxxxxx=="
+                  encryptIv:@"yyyyyyyyyyyyyyyyyyyyy=="
+                    handler:^(LobiNetworkResponse *res) {
+    if(res.error) {
+        return;
+    }
+    // サインアップに成功
+}];
 ```
 
 <a name="5"></a>
@@ -317,18 +317,18 @@ external idの詳細につきましては、下記ドキュメントをご参照
 
 ```
 [LobiAPI updateUserName:@"newName" completion:^(LobiNetworkResponse *res) {
-       if(res.error) {
-       		return;
-       }
-       // ユーザー名の更新に成功
-     }];
+    if(res.error) {
+        return;
+    }
+    // ユーザー名の更新に成功
+}];
      
 [LobiAPI updateUserIcon:image completion:^(LobiNetworkResponse *res) {
-       if(res.error) {
-       		return;
-       }
-       // アイコン画像の更新に成功
-     }];
+    if(res.error) {
+        return;
+    }
+    // アイコン画像の更新に成功
+}];
 
 ```
 
@@ -479,11 +479,11 @@ SDK内のユーザープロフィールで、「ゲームプロフィール」�
 
 ```
 [LobiAPI signupWithBaseName:@"massive" completion:^(LobiNetworkResponse *res) {
-       if(res.error) {
-       		return;
-       }
-       // サインアップに成功
-    }];
+    if(res.error) {
+        return;
+    }
+    // サインアップに成功
+}];
 ```
 
 LobiAPIの詳細な利用方法は、こちらの[ドキュメント](http://kayac.github.io/Lobi/iOS/LobiSDK/LobiReference/Classes/LobiAPI.html)を参照してください。
@@ -533,7 +533,7 @@ Lobiのアカウントが既に存在しているかどうかは`[LobiCore isSig
 
 ```objectivec
 if ([LobiCore isSignedIn]) {    
-	// Lobiのアカウントが既に存在している場合の処理
+    // Lobiのアカウントが既に存在している場合の処理
 } else {
     // Lobiのアカウントが存在していない場合の処理
 }
