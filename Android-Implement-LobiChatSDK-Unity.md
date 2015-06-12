@@ -83,6 +83,16 @@ LobiChatBridge.PresentGroupListWithGroupListType(GroupListType.Private);
 
 ```csharp
 LobiChatBridge.CreateGroupWithGroupExId(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, GROUPEXID, GROUPNAME);
+
+// LobiChatBridge.CreateGroupWithGroupExId 処理終了後呼び出されるコールバック関数です
+// 成功時
+// message = {"status_code” : “0", "result" : {"success" : "1"}};
+// 失敗時
+// message = {"status_code" : “102", "error" : "1"};
+void CreateGroupWithGroupExIdCallback(string message) {
+    Debug.Log(message);
+    // ...
+}
 ```
 
 - GAME_OBJECT_NAME  
@@ -101,22 +111,6 @@ LobiChatBridge.CreateGroupWithGroupExId(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, 
 > **NOTE**  
 > 既にアカウントが作成されている場合は新規アカウントが作成されません。  
 
-```csharp
-if (GUI.Button(new Rect(0, 0, 200, 50), "CreateGroupWithGroupExId"))
-{
-    LobiChatBridge.CreateGroupWithGroupExId(name, "CreateGroupWithGroupExIdCallback", "lobichatsdksampleID", "LobiChatSDKsampleName");
-}
-
-// LobiChatBridge.CreateGroupWithGroupExId 処理終了後呼び出されるコールバック関数です
-// 成功時
-// message = {"status_code” : “0", "result" : {"success" : "1"}};
-// 失敗時
-// message = {"status_code" : “102", "error" : "1"};
-void CreateGroupWithGroupExIdCallback(string message) {
-    Debug.Log(message);
-    // ...
-}
-```
 
 <a name="5.3"></a>
 
