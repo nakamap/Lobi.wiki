@@ -56,3 +56,11 @@ v6.2.0以降のSDKでは、ユーザープロフィールページの「ゲー�
 
 ![](images/chat/chat-profile.png)
 
+## アップデート時の注意事項
+
+LobiChatSDKのv6.2.0以降では、必ずLobi用のexternal idを使ってサインアップする必要があります。
+既にexternal idなしのユーザーを作成している場合は、そのユーザーにexternal idを割り当てて下さい。
+
+割り当て方法については下記ドキュメントの「既にexternal idなしでサインアップをしてしまっているユーザー」をご参照下さい。
+
+[Exidとゲームユーザーについて](https://github.com/nakamap/docs/wiki/sdk-account-transfer)
