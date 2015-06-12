@@ -251,7 +251,6 @@ AppDelegateの`application:didFinishLaunchingWithOptions:`メソッドに以下�
     
 	return YES;
 }
-
 ```  
 
 ![](images/modularize/common06.png)  
@@ -329,7 +328,6 @@ external idの詳細につきましては、下記ドキュメントをご参照
     }
     // アイコン画像の更新に成功
 }];
-
 ```
 
 <a name="6"></a>
@@ -340,7 +338,6 @@ SDK内のフレンドを設定する方法です。
 
 ```
 [LobiChat setFriendsList:@[@"exid-1", @"exid-2", @"exid-3"]];
-
 ```
 
 <a name="7"></a>
@@ -378,7 +375,6 @@ button.frame = CGRectMake(100,100,120,32);
  forControlEvents:UIControlEventTouchUpInside];
 
 [self.view addSubview:button];
-
 ```
 
 
@@ -448,7 +444,6 @@ ExIDについて
                                    // 返ってきたViewControllerでチャットを開く
                                    [LobiChat presentChatViewController:viewController];
                                }];
-
 ```
 
 <a name="8.3"></a>
