@@ -100,7 +100,7 @@ LobiChat.setFriendsList(new String[] {
                        });
 ```
 
-#### 2.4 SDK内プロフィールからゲーム内プロフィールを開く
+#### 2.4 SDK内プロフィールからアプリプロフィールを開く
 
 SDK内のユーザープロフィールで、「ゲームプロフィール」ボタンを押下した時の処理を登録します。
 `LobiCore.setup(Context context);`の直後に呼び出してください。
