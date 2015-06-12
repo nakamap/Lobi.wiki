@@ -30,7 +30,11 @@ SDKの組み込みは、SDKのライブラリプロジェクトを開発環境�
 ## 2 インストール手順 - Android 
 
 基本的なSDK組み込み手順については、
-[AndroidネイティブアプリへのLobi SDK組み込み手順](./Android-Implement-Native-SDK)を確認して下さい。
+
+- [AndroidネイティブアプリへのLobi SDK組み込み手順](./Android-Implement-Native-SDK)
+- [Lobi SDK v6.2.0以降の導入方法](./Implement-LobiChatSDK-ExID-Edition)
+
+を確認して下さい。
 
 ライブラリプロジェクトとして、`LobiCore`・`LobiChat`をインポートして、
 組み込み先のアプリでdependenciesに追加すれば、Chat SDKの機能にアクセスできます。
@@ -62,7 +66,7 @@ LobiCoreAPI.signupWithBaseName(
 作成するアカウントの元になる名前です。既に同一の名前で取得されている場合には与えられた名前を元にシステムが自動的に接尾辞を割り振りユニークな名前にします。
 
 以下はアカウントに割り当てるExternal Idに対応する値です。
-詳細につきましては、[Exidとゲームユーザーについて](https://github.com/nakamap/docs/wiki/sdk-account-transfe) をご参照下さい。
+詳細につきましては、[Exidとゲームユーザーについて](https://github.com/nakamap/docs/wiki/sdk-account-transfer) をご参照下さい。
 
 - `encryptedExternalId`  
 暗号化されたExternal IDです。
