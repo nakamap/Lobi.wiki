@@ -297,6 +297,8 @@ external idの詳細につきましては、下記ドキュメントをご参照
 [Exidとゲームユーザーについて](https://github.com/nakamap/docs/wiki/sdk-account-transfer)
 
 ```
+#import <LobiCore/LobiAPI.h>
+/// 中略...
 [LobiAPI signupWithBaseName:@"massive"
         encryptedExternalId:@"xxxxxxxxxxxxxxxxxxxxx=="
                   encryptIv:@"yyyyyyyyyyyyyyyyyyyyy=="
@@ -315,6 +317,8 @@ external idの詳細につきましては、下記ドキュメントをご参照
 ログインしているユーザーのユーザー名/アイコン画像を更新する方法です。
 
 ```
+#import <LobiCore/LobiAPI.h>
+/// 中略...
 [LobiAPI updateUserName:@"newName" completion:^(LobiNetworkResponse *res) {
     if(res.error) {
         return;
@@ -337,6 +341,8 @@ external idの詳細につきましては、下記ドキュメントをご参照
 SDK内のフレンドを設定する方法です。
 
 ```
+#import <LobiChat/LobiChat.h>
+/// 中略...
 [LobiChat setFriendsList:@[@"exid-1", @"exid-2", @"exid-3"]];
 ```
 
