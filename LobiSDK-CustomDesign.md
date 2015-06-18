@@ -21,7 +21,7 @@
 
 - iPhone
 	- portrait  : 320x44, 640x88, 750x88, 1242x132
-	- landscape : 480x34, 960x68, 1136x68, 1334x68, 2208x132
+	- landscape : 480x34, 960x68, 1136x68, 1334x64, 2208x132
 - iPad 
 	- portrait  : 768x44, 1536x88
 	- landscape : 1024x44, 2048x88
@@ -44,7 +44,7 @@
 
 - iPhone
 	- portrait  : 320x480, 640x960, 640x1136, 750x1334, 1242x2208
-	- landscape : 480x320, 960x640, 1136x640, 1334x750, 2208x1242
+	- landscape : 480x320, 960x640, 1136x640, 1334x686, 2208x1110
 - iPad 
 	- portrait  : 768x1024, 1536x2048
 	- landscape : 1024x768, 2048x1536
