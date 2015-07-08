@@ -44,7 +44,7 @@ In program codes, it represents as a JSON object like below.
 
 The keys and values have restrictions below:
  - A key string can consist of no more than 40 alphanumeric (or [-_.]) characters.
- - A value can consist of no more than 100 characters, or a list of those strings.
+ - A value can consist of no more than 100 characters ( exclude space character ), or a list of those strings.
 
 Invalid keys or values are ignored.
 
