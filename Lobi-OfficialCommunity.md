@@ -28,7 +28,7 @@ backScheme=<ゲームを起動するためのスキーム>
 {
  
 	// Lobiチームよりご案内した<ゲームページID>を設定してください。
-	NSString *const officialCommunityUrlString       = @"https://web.lobi.co/game/<ゲームページID>?backScheme=<ゲームを起動するためのスキーム>";
+	NSString *const officialCommunityUrlString       = @"https://web.lobi.co/special/community-lp/<ゲームページID>?backScheme=<ゲームを起動するためのスキーム>";
 	NSString *const officialCommunityUrlSchemeString = @"lobi://game_community?gameId=<ゲームページID>&backScheme=<ゲームを起動するためのスキーム>";
  
  	NSURL *officialCommunityUrl       = [NSURL URLWithString:officialCommunityUrlString];
@@ -58,7 +58,7 @@ public static void openOfficialCommunity(Context context) {
     final String uri;
     if (launchIntent == null) {
         // Lobi is not installed
-       uri = String.format("https://web.lobi.co/game/%s?backScheme=<ゲームを起動するためのスキーム>", LOBI_GAMEPAGE_ID);
+       uri = String.format("https://web.lobi.co/special/community-lp/%s?backScheme=<ゲームを起動するためのスキーム>", LOBI_GAMEPAGE_ID);
     } else {
         // Lobi is installed
        uri = String.format("lobi://game_community?gameId=%s&backScheme=<ゲームを起動するためのスキーム>", LOBI_GAMEPAGE_ID);
@@ -88,7 +88,7 @@ public class CommunityBridge : object {
             
 			if (launchIntent == null) {
 				// Lobi is not installed
-				Application.OpenURL("https://web.lobi.co/game/<ゲームページID>?backScheme=<ゲームを起動するためのスキーム>");
+				Application.OpenURL("https://web.lobi.co/special/community-lp/<ゲームページID>?backScheme=<ゲームを起動するためのスキーム>");
 			} else {
 				// Lobi is installed
 				launchIntent.Dispose();
@@ -124,7 +124,7 @@ public class CommunityBridge : object {
 void OpenOfficialCommunity_ios()
 {
 	// Lobiチームよりご案内した<ゲームページID>と<ゲームを起動するためのスキーム>を設定してください。
-	NSString *const officialCommunityUrlString       = @"https://web.lobi.co/game/<ゲームページID>?backScheme=<ゲームを起動するためのスキーム>";
+	NSString *const officialCommunityUrlString       = @"https://web.lobi.co/special/community-lp/<ゲームページID>?backScheme=<ゲームを起動するためのスキーム>";
 	NSString *const officialCommunityUrlSchemeString = @"lobi://game_community?gameId=<ゲームページID>&backScheme=<ゲームを起動するためのスキーム>";
 
 	NSURL *officialCommunityUrl       = [NSURL URLWithString:officialCommunityUrlString];
