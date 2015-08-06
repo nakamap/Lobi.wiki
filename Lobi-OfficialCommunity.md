@@ -30,7 +30,10 @@ backScheme=<ゲームを起動するためのスキーム>
 	// Lobiチームよりご案内した<ゲームページID>を設定してください。
 	NSString *const officialCommunityUrlString       = @"https://web.lobi.co/special/community-lp/<ゲームページID>?backScheme=<ゲームを起動するためのスキーム>";
 	NSString *const officialCommunityUrlSchemeString = @"lobi://game_community?gameId=<ゲームページID>&backScheme=<ゲームを起動するためのスキーム>";
- 
+
+	// Lobi初回起動時にゲームページヘ遷移するためにペーストボードを利用する。
+ 	UIPasteboard.generalPasteboard.string = @"{\"co.lobi.pasteboard.urlscheme\":\"lobi://game_community?gameId=<ゲームページID>\"}";
+
  	NSURL *officialCommunityUrl       = [NSURL URLWithString:officialCommunityUrlString];
  	NSURL *officialCommunityUrlScheme = [NSURL URLWithString:officialCommunityUrlSchemeString];
      
@@ -126,6 +129,9 @@ void OpenOfficialCommunity_ios()
 	// Lobiチームよりご案内した<ゲームページID>と<ゲームを起動するためのスキーム>を設定してください。
 	NSString *const officialCommunityUrlString       = @"https://web.lobi.co/special/community-lp/<ゲームページID>?backScheme=<ゲームを起動するためのスキーム>";
 	NSString *const officialCommunityUrlSchemeString = @"lobi://game_community?gameId=<ゲームページID>&backScheme=<ゲームを起動するためのスキーム>";
+
+	// Lobi初回起動時にゲームページヘ遷移するためにペーストボードを利用する。
+ 	UIPasteboard.generalPasteboard.string = @"{\"co.lobi.pasteboard.urlscheme\":\"lobi://game_community?gameId=<ゲームページID>\"}";
 
 	NSURL *officialCommunityUrl       = [NSURL URLWithString:officialCommunityUrlString];
 	NSURL *officialCommunityUrlScheme = [NSURL URLWithString:officialCommunityUrlSchemeString];
