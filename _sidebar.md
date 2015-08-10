@@ -11,6 +11,9 @@
    - [iOS (GLKit・Cocos2d・Cocos2d-x・Unity)](./iOS-Implement-LobiRecSDK)
    - [Unity Android](./Android-Implement-LobiRecSDK-Unity)
    - [Cocos2d-x Android](./Android-implement-LobiRecSDK-Cocos2d-x)
+   - 高度な機能
+     - [動画メタ情報](./Lobi-VideoMetaData)
+     - [動画一覧](./Lobi-Rec-Videos-Page)
  - Rec (English)
    - [Unity](./Implement-LobiRecSDK-Unity-EN)
    - [Cocos2d-x iOS](./iOS-implement-LobiRecSDK-Cocos2d-x-EN)
