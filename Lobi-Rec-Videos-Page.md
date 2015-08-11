@@ -100,11 +100,17 @@ LobiRecBridge.PresentLobiPlayWithEventFields(string eventFields)
 ```
 
 - eventFields が `”stage:101"` の場合：
+
 `ステージ`が`Lobiの森`の動画の特集欄
+
 が表示されます。
 
 - eventFields が `”party:1,party:25”` の場合：
+
 `パーティー`に`ぬこ`を含む動画の特集欄
+
 `パーティー`に`ルドルフ`を含む動画の特集欄
+
 が表示されます。
+
 （特集に該当する動画が1つもない場合は、その欄自体が表示されません）
