@@ -20,6 +20,7 @@
     - [Unityで解像度の設定をしているが、録画には反映されない](#h2-output-screen-resolution)
     - [ニコニコ動画へのシェアを有効にしたい](#h2-share-with-niconico)
     - [マルチスレッドレンダリングを有効にして録画したい](#h2-multithreaded-rendering)
+    - [Unity 5系に組み込みたい](#h2-unity5)
 
 
 ***************************************************************
@@ -321,3 +322,15 @@ LobiRec.SetResolution(width, height);
 
 Lobi Rec はUnity4.5.3以上のMultiThreaded Renderingに対応しています。
 LobiRecプレハブにアタッチされているスクリプト`LobiRec.cs` の、先頭にあるコメントアウトを解除してください。
+
+<a name="h2-unity5"></a>
+
+### Unity5系に組み込みたい
+
+Lobi Rec はUnity5に一部対応しています。
+以下の項目は今後のバージョンアップにより対応する予定です。
+
+- Unity 5 では Multithreaded Renderingに対応していません。
+- Unity 5.1 では無音区間の録画が行えません。
+  無音のゲームの場合は `LobiRecCamera.cs` をシーン内の `Camera` にエディタで追加してください。
+  音声のあるゲームの場合は、録画中は無音の区間が生まれないようにしてください。
