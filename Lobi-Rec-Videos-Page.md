@@ -65,7 +65,7 @@ image        : [multipart/form-data] required バナー用の画像データ。 
 
 ### Step 3: 特集を指定して動画一覧画面を開く
 
-下記メソッドで特集動画を指定して動画一覧画面を開くと、特集欄に指定した特集動画のバナーが表示されます（これはUnityの例ですが、cocos-2d等にも同様のメソッドがあります）。
+クライアントから下記メソッドで特集動画を指定して動画一覧画面を開くと、特集欄に指定した特集動画のバナーが表示されます（これはUnityの例ですが、cocos-2d等にも同様のメソッドがあります）。
 
 ```
 LobiRecBridge.PresentLobiPlayWithEventFields(string eventFields)
