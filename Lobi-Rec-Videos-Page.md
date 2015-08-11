@@ -74,7 +74,7 @@ LobiRecBridge.PresentLobiPlayWithEventFields(string eventFields)
 特集欄に表示する項目を下記フォーマットで指定してください。
 `"type:event_id1,type:event_id2,..."`
 
-例：投稿時に以下のようなidのついたメタデータを設定したときの特集動画指定方法
+#### 例：投稿時に以下のようなidのついたメタデータを設定したときの特集動画指定方法
 
 ```
 {
