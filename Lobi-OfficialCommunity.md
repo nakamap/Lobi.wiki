@@ -18,6 +18,7 @@
  
 ```
 backScheme=<ゲームを起動するためのスキーム>
+ex) backScheme=hogehoge:
  
 ```
  
@@ -28,6 +29,7 @@ backScheme=<ゲームを起動するためのスキーム>
 {
  
 	// Lobiチームよりご案内した<ゲームページID>を設定してください。
+	// backScheme例 backScheme=hogehoge:
 	NSString *const officialCommunityUrlString       = @"https://web.lobi.co/special/community-lp/<ゲームページID>?backScheme=<ゲームを起動するためのスキーム>";
 	NSString *const officialCommunityUrlSchemeString = @"lobi://game_community?gameId=<ゲームページID>&backScheme=<ゲームを起動するためのスキーム>";
 
@@ -127,6 +129,7 @@ public class CommunityBridge : object {
 void OpenOfficialCommunity_ios()
 {
 	// Lobiチームよりご案内した<ゲームページID>と<ゲームを起動するためのスキーム>を設定してください。
+	// backScheme例 backScheme=hogehoge:
 	NSString *const officialCommunityUrlString       = @"https://web.lobi.co/special/community-lp/<ゲームページID>?backScheme=<ゲームを起動するためのスキーム>";
 	NSString *const officialCommunityUrlSchemeString = @"lobi://game_community?gameId=<ゲームページID>&backScheme=<ゲームを起動するためのスキーム>";
 
