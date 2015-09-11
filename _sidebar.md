@@ -21,4 +21,4 @@
    - [About Exid](https://github.com/nakamap/docs/wiki/sdk-account-transfer_EN)
  - [よくある質問](./LobiSDK-FAQ)  
    - [Exidとゲームユーザーについて](https://github.com/nakamap/docs/wiki/sdk-account-transfer)
-   - [iOS9対応について](./iOS9対応)
+   - [iOS9対応について](./LobiSDK-iOS9)
