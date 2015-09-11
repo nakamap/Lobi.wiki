@@ -1,0 +1,33 @@
+LobiSDKをiOS9で動作させる方法です。
+
+# 全SDK共通
+
+## LSApplicationQueriesSchemes へのスキーマ追加
+
+`Info.plist`の`LSApplicationQueriesSchemes`に`nakamapapp-<クライアントID>`,`nakamap-sso`,`nakamap`,`lobi` を追記して下さい。
+
+# RecSDK
+
+## LSApplicationQueriesSchemes へのスキーマ追加
+
+`Info.plist`の`LSApplicationQueriesSchemes`に`line` を追記して下さい。
+
+## App Transport Security の例外設定
+
+ATSを有効にしている場合、ATS の条件を下げる設定を Info.plist に記載して下さい。
+
+```
+<key>NSAppTransportSecurity</key>
+<dict>
+    <key>NSExceptionDomains</key>
+    <dict>
+        <key>cloudfront.net</key>
+        <dict>
+            <key>NSExceptionRequiresForwardSecrecy</key>
+            <false/>
+            <key>NSIncludesSubdomains</key>
+            <true/>
+        </dict>
+    </dict>
+</dict>
+```
