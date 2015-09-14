@@ -4,9 +4,15 @@ LobiSDKをiOS9SDKで動作させる方法です。
 
 ## 全SDK共通
 
-*  LSApplicationQueriesSchemes へのスキーマ追加
+* LSApplicationQueriesSchemes へのスキーマ追加
 
 `Info.plist`の`LSApplicationQueriesSchemes`に`nakamapapp-<クライアントID>`,`nakamap-sso`,`nakamap`,`lobi` を追記して下さい。
+
+* Bitcodeを無効に設定
+
+現状では、LobiSDKはBitcodeに対応しておりません。
+
+[Build Settings]-[Enable Bitcode] を`NO`に設定して下さい
 
 ## RecSDK
 
