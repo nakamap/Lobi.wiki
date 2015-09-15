@@ -19,6 +19,8 @@
 ```
 backScheme=<ゲームを起動するためのスキーム>
 ex) backScheme=hogehoge:
+backSchemeには「:」の付与を忘れないように注意してください
+
  
 ```
  
@@ -30,6 +32,8 @@ ex) backScheme=hogehoge:
  
 	// Lobiチームよりご案内した<ゲームページID>を設定してください。
 	// backScheme例 backScheme=hogehoge:
+	// backSchemeには「:」の付与を忘れないように注意してください
+
 	NSString *const officialCommunityUrlString       = @"https://web.lobi.co/special/community-lp/<ゲームページID>?backScheme=<ゲームを起動するためのスキーム>";
 	NSString *const officialCommunityUrlSchemeString = @"lobi://game_community?gameId=<ゲームページID>&backScheme=<ゲームを起動するためのスキーム>";
 
@@ -130,6 +134,8 @@ void OpenOfficialCommunity_ios()
 {
 	// Lobiチームよりご案内した<ゲームページID>と<ゲームを起動するためのスキーム>を設定してください。
 	// backScheme例 backScheme=hogehoge:
+	// backSchemeには「:」の付与を忘れないように注意してください
+
 	NSString *const officialCommunityUrlString       = @"https://web.lobi.co/special/community-lp/<ゲームページID>?backScheme=<ゲームを起動するためのスキーム>";
 	NSString *const officialCommunityUrlSchemeString = @"lobi://game_community?gameId=<ゲームページID>&backScheme=<ゲームを起動するためのスキーム>";
 
