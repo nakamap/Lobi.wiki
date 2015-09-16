@@ -4,11 +4,13 @@ LobiSDKをiOS9SDKで動作させる方法です。
 
 ## 全SDK共通
 
-* LSApplicationQueriesSchemes へのスキーマ追加
+#### LSApplicationQueriesSchemes へのスキーマ追加
 
 `Info.plist`の`LSApplicationQueriesSchemes`に`nakamapapp-<クライアントID>`,`nakamap-sso`,`nakamap`,`lobi` を追記して下さい。
 
-* Bitcodeを無効に設定
+※SDKの起動、Lobi連携に必要な設定となります
+
+#### Bitcodeを無効に設定
 
 現状では、LobiSDKはBitcodeに対応しておりません。
 
@@ -16,11 +18,13 @@ LobiSDKをiOS9SDKで動作させる方法です。
 
 ## RecSDK
 
-* LSApplicationQueriesSchemes へのスキーマ追加
+#### LSApplicationQueriesSchemes へのスキーマ追加
 
 `Info.plist`の`LSApplicationQueriesSchemes`に`line` を追記して下さい。
 
-* App Transport Security の例外設定
+※ LINEへのシェアに必要な設定となります
+
+#### App Transport Security の例外設定
 
 ATSを有効にしている場合、ATS の条件を下げる設定を`Info.plist`に記載して下さい。
 
@@ -39,3 +43,4 @@ ATSを有効にしている場合、ATS の条件を下げる設定を`Info.plis
     </dict>
 </dict>
 ```
+※動画の再生に必要な設定となります
