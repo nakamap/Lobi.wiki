@@ -8,8 +8,8 @@ Lobi SDKをアプリに追加する手順は [Androidネイティブアプリへ
 <br>
 
 #### 録画処理の組み込みの手順
-使用していただくライブラリは`LobiRec/libs/(armeabi-v7a|x86|armeabi)/liblobirecnative.so`になります。rec SDKはx86, armeabiの端末には対応していないので、x86, armeabi用のライブラリでは、後述する投稿された動画一覧を表示するメソッドのみ使えます(それ以外のメソッドを呼び出しても動作に影響はありません)。  
-`liblobirecnative.so`のヘッダファイルは`LobiRecLobiRecNative.h`になります。
+使用していただくライブラリは`LobiRec/libs/(armeabi-v7a|x86|armeabi)/liblobirecnative.so`になります。Rec SDKはx86, armeabiの端末には対応していないので、x86, armeabi用のライブラリでは、後述する投稿された動画一覧を表示するメソッドのみ使えます(それ以外のメソッドを呼び出しても動作に影響はありません)。  
+`liblobirecnative.so`のヘッダファイルは`LobiRecNative.h`になります。
 
 組み込みの手順は以下の通りです。
 
