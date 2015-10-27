@@ -73,3 +73,24 @@ v6.1.x以前のSDKで既にexternal idなしのユーザーを作成している
 割り当て方法については下記ドキュメントの「既にexternal idなしでサインアップをしてしまっているユーザー」をご参照下さい。
 
 [Exidとゲームユーザーについて](https://github.com/nakamap/docs/wiki/sdk-account-transfer)
+
+<a name="3"></a>
+## その他注意事項
+
+<a name="3.1"></a>
+### プライベートグループタブ、公開グループタブの非表示設定
+
+プライベートグループタブ、公開グループタブの表示/非表示を設定することが可能です。
+
+Unityの場合は、以下のAPIとなります。初期値はいずれもtrue（両方のタブが表示）です。
+
+```unity
+LobiChatBridge.SetPrivateChatEnable(true);
+LobiChatBridge.SetPublicChatEnable(false);
+```
+
+しかし、両方のタブを非表示にすることは動作保証外となります。
+
+また、プライベートグループタブを非表示にする場合は、別途サーバー側の対応が必要となります。プライベートグループタブを非表示にして導入される場合は事前にご連絡下さい。
+
+
