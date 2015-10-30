@@ -34,6 +34,7 @@ LobiRecフレームワークではiOSアプリにゲーム実況録画機能を�
 
 - 対応OS: iOS 5.1 またはそれ以降のバージョン  
 - 対応アーキテクチャ: armv7, armv7s, arm64
+- 対応API: OpenGL, Metal
 - 事前に用意いただくファイル・情報
     - LobiCoreフレームワーク・バンドル (LobiSDK統合フレームワーク)
     - LobiRecフレームワーク・バンドル
@@ -101,6 +102,7 @@ LobiSDKとUnityプログラムとの連携を行うためのファイルが格�
 `LobiRecScene/LobiRecScene.cs`をメインカメラなどにアタッチしてください。
 
 <a name="2.3"></a>
+
 
 ### 録画コードの実装
 
