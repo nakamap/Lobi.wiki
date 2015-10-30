@@ -132,15 +132,17 @@ To initialize, import first below header file to AppController.
 
 ```objectivec
 #import <LobiCore/LobiCore.h>
+#import <LobiRec/LobiRec.h>
 ```  
 
-Initialize LobiSDK when app starts up.
+Initialize LobiSDK / LobiRec when app starts up.
 Put code below to AppDelegate `application:didFinishLaunchingWithOptions:` method.
 
 ```objectivec
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
 	[LobiCore setupClientId:@"Client ID" accountBaseName:@"user name"];
+	[LobiRec useOpenGLES];
 
 ```  
 
@@ -158,7 +160,9 @@ User name won’t duplicate.
 For example, if your `accountBaseName` is ‘David’, user name will be ‘David1’, ‘David2’, ‘David3’. 
 And it is reccomended to make your user name same as `accountBaseName` if your app has account or user name. Or, you can put fixed value if your app doesn’t have any idea of account or user name.
 
+- `[LobiRec useOpenGLES]` (required)
 
+Note: Current Cocos2D-x does not support the Metal. Must set API type to OpenGL.
 
 #### Initialization need to be finished when the following event starts 
 
