@@ -158,7 +158,7 @@ LobiSDKにサインアップする際のデフォルトのユーザー名とな�
 現状、Cocos2d-xではMetalに対応していないため常に `OpenGLES` を指定してください。
 
 
-#### ※LobiSDKの初期化設定は必ず以下のイベントが発生する前までに完了させてください。  
+#### ※LobiSDK／LobiRecの初期化設定は必ず以下のイベントが発生する前までに完了させてください。  
 
 - LobiAPIクラスを利用してAPIを利用する
 - LobiCore / LobiRec / LobiRankingが提供するviewを表示する、機能を利用する

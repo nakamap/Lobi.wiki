@@ -127,9 +127,10 @@ Lobi SDKを初期化するため、AppControllerに対して以下のヘッダ�
 
 ```objectivec
 #import <LobiCore/LobiCore.h>
+#import <LobiRec/LobiRec.h>
 ```  
 
-アプリ起動時にLobiSDKの初期化設定を行います。  
+アプリ起動時にLobiSDK／LobiRecの初期化設定を行います。  
 AppDelegateの`application:didFinishLaunchingWithOptions:`メソッドに以下のコードを挿入してください。  
 
 ```objectivec
@@ -138,6 +139,7 @@ AppDelegateの`application:didFinishLaunchingWithOptions:`メソッドに以下�
 
   // LobiSDKの初期化設定
 	[LobiCore setupClientId:@"クライアントID" accountBaseName:@"デフォルトのユーザ名"];
+	[LobiRec useOpenGLES];
 
 ```  
 
@@ -155,7 +157,12 @@ LobiSDKにサインアップする際のデフォルトのユーザー名とな�
 製作アプリにアカウントの概念が存在する場合、そのアカウント名を`accountBaseName`とすることを推奨します。  
 アカウントの概念が存在しない場合には固定値を入れることも可能です。  
 
-#### ※LobiSDKの初期化設定は必ず以下のイベントが発生する前までに完了させてください。  
+- `[LobiRec useOpenGLES]` （必須）
+
+現状、Cocos2dではMetalに対応していないため常に `OpenGLES` を指定してください。
+
+
+#### ※LobiSDK／LobiRecの初期化設定は必ず以下のイベントが発生する前までに完了させてください。  
 
 - LobiAPIクラスを利用してAPIを利用する
 - LobiCore / LobiRec / LobiRankingが提供するviewを表示する、機能を利用する
