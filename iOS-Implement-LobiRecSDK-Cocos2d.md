@@ -143,7 +143,7 @@ AppDelegateの`application:didFinishLaunchingWithOptions:`メソッドに以下�
 
 ```  
 
-![](images/modularize/common04.png)  
+![](images/modularize/common04-metal.png)  
 
 
 - `clientID` (必須)  
