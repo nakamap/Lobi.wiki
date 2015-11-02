@@ -162,7 +162,7 @@ And it is reccomended to make your user name same as `accountBaseName` if your a
 
 - `[LobiRec useOpenGLES]` (required)
 
-Note: Current Cocos2D-x does not support the Metal. Must set API type to OpenGL.
+Note: Current Cocos2d-x does not support the Metal. Must set API type to OpenGL.
 
 #### Initialization need to be finished when the following event starts 
 
