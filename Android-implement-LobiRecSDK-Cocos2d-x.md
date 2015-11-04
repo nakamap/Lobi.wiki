@@ -248,7 +248,13 @@ bool LobiAndroidRec::isSupported();
 - `LobiAndroidRec::setGameSoundVolume(double volume)`  
 録画中のゲームボリュームの大きさを設定します。(0.0 - 1.0)  
 - `LobiAndroidRec::setCapturePerFrame(int frames)`  
-何フレームに1回キャプチャするかを設定します。より大きな値にすることで録画処理の負荷が小さくなります。  
+何フレームに1回キャプチャするかを設定します。より大きな値にすることで録画処理の負荷が小さくなります。 
+- `LobiAndroidRec::setLiveWipeStatus(LobiAndroidRec::LiveWipeStatus status)`  
+録画中に表示するワイプの状態を設定します。
+- `LobiAndroidRec::setWipePosition(int x, int y)`  
+録画中に表示するワイプの位置を指定します。
+- `LobiAndroidRec::setWipeSquareSize(int wipeSize)`  
+録画中に表示するワイプの大きさを指定します。
 
 なお、上記以外のiOS版に実装されている機能は、現在Android版ではサポートされません。  
 
@@ -416,3 +422,19 @@ http://developer.android.com/tools/support-library/setup.html
 
 はい。ただし、SEのPitch、Pan、Gainには未対応です。
 
+<a name="h2-wipe"></a>
+
+### ワイプの有効/無効を切り替えたい
+
+ワイプ機能は次のようにして切り替えられます。
+
+* `LobiAndroidRec::setLiveWipeStatus(LobiAndroidRec::LIVE_WIPE_STATUS_NONE);`  
+ワイプを無効にする。
+
+* `LobiAndroidRec::setLiveWipeStatus(LobiAndroidRec::LIVE_WIPE_STATUS_IN_CAMERA);`  
+フロントカメラの映像を表示するワイプを有効にする。
+
+* `LobiAndroidRec::setLiveWipeStatus(LobiAndroidRec::LIVE_WIPE_STATUS_ICON);`  
+Rec SDKのユーザーのアイコンを表示するワイプを有効にする。
+
+フロントカメラを用いたワイプ機能がサポートされており(`LobiAndroidRec::isFaceCaptureSupported()`が`true`)、カメラ映像を使用したワイプを有効にしているにも関わらず、アイコンのワイプが表示される場合、アプリがフロントカメラの取得に失敗していることが考えられます。
