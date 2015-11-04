@@ -21,6 +21,7 @@
     - [ニコニコ動画へのシェアを有効にしたい](#h2-share-with-niconico)
     - [マルチスレッドレンダリングを有効にして録画したい](#h2-multithreaded-rendering)
     - [Unity 5系に組み込みたい](#h2-unity5)
+    - [ワイプの有効/無効を切り替えたい](#h2-wipe)
 
 
 ***************************************************************
@@ -117,6 +118,13 @@ public class RecWrapper : object {
         LobiRecBridge.SetGameSoundVolume(0.2f);    // ゲームの入力音量を指定する
     
         LobiRecBridge.SetCapturePerFrame(3);    // 何フレームに一度録画するか指定する。
+
+        if (LobiRecBridge.IsFaceCaptureSupported()) {  // フロントカメラを使ったワイプ機能がサポートされているかを判定する
+            LobiRecBridge.SetLiveWipeStatus(LobiRecBridge.LiveWipeStatus.InCamera); // フロントカメラを使ったワイプ機能を有効にする
+            LobiRecBridge.SetWipePositionX(100.0f);  // ワイプの画面左端からの距離を指定する
+            LobiRecBridge.SetWipePositionY(100.0f);  // ワイプの画面下端からの距離を指定する
+            LobiRecBridge.SetWipeSquareSize(100.0f); // ワイプの大きさを指定する
+        }
 
         LobiRecBridge.StartCapturing();         // 録画を開始する
     }
@@ -331,3 +339,20 @@ Lobi Rec はUnity5に一部対応しています。
 以下の項目は今後のバージョンアップにより対応する予定です。
 
 - Unity 5 では Multithreaded Renderingに対応していません。
+
+<a name="h2-wipe"></a>
+
+### ワイプの有効/無効を切り替えたい
+
+ワイプ機能は次のようにして切り替えられます。
+
+* `LobiRecBridge.SetLiveWipeStatus(LobiRecBridge.LiveWipeStatus.None);`  
+ワイプを無効にする。
+
+* `LobiRecBridge.SetLiveWipeStatus(LobiRecBridge.LiveWipeStatus.InCamera);`  
+フロントカメラの映像を表示するワイプを有効にする。
+
+* `LobiRecBridge.SetLiveWipeStatus(LobiRecBridge.LiveWipeStatus.Icon);`  
+Rec SDKのユーザーのアイコンを表示するワイプを有効にする。
+
+フロントカメラを用いたワイプ機能がサポートされており(`LobiRecBridge.IsFaceCaptureSupported()`が`true`)、カメラ映像を使用したワイプを有効にしているにも関わらず、アイコンのワイプが表示される場合、アプリがフロントカメラの取得に失敗していることが考えられます。
