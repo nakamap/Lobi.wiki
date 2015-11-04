@@ -21,7 +21,7 @@ iOS
 - [BuildPipeline.BuildPlayer() を使い、Unity で Xcode プロジェクトの自動設定を利用してビルドすると、「UriFormatException」エラーが発生します](#6)
 - [Unity の iOS アプリのファイルサイズを減らしたい](#7)
 - [Cocos2d 及び Cocos2d-x でバックグラウンドで音楽を再生中は、そちらを優先したい](#8)
-- [Unity4.6.2p2以降でiOSの録画ができません](#9)
+- [Unity5.2以降でiOSの録画ができません](#9)
 
 <a name="1"></a>
 ## Q. ExID とはなんですか？
@@ -194,6 +194,6 @@ if([LobiRec sharedInstance].micEnable){
 
 
 <a name="9"></a>
-## Q. Unity4.6.2p2以降でiOSの録画ができません
-#### A. 現状ではMetalに非対応となります。
+## Q. Unity5.2以降でiOSの録画ができません
+#### A. Unity5.2以降ではMetalに非対応となります。
 Unityプロジェクトの`[PlayerSettings]-[Other Settings]-[Configuration]-[Graphics API]`でOpenGLを選択して下さい。
