@@ -420,3 +420,16 @@ Please see [FAQ](./LobiSDK-FAQ#1.2)
 ### Does LobiRec support  Android SimpleAudioEngine for v3
 
 Yes. but It doesn’t support Pitch, Pan, and Gain for SE.
+
+### How can I enable or disable wipe.
+
+* `LobiAndroidRec::setLiveWipeStatus(LobiAndroidRec::LIVE_WIPE_STATUS_NONE);`  
+Disabling wipe.
+
+* `LobiAndroidRec::setLiveWipeStatus(LobiAndroidRec::LIVE_WIPE_STATUS_IN_CAMERA);`  
+Enabling the wipe cam.
+
+* `LobiAndroidRec::setLiveWipeStatus(LobiAndroidRec::LIVE_WIPE_STATUS_ICON);`  
+Enabling the wipe icon. (it shows Lobi Rec SDK’s user icon as a wipe)
+
+When it shows wipe icon instead of wipe cam inspite of enabling wipe status - (when `LobiAndroidRec::isFaceCaptureSupported()` is `true`) - your app might fail to get front cam.
