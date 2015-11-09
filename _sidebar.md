@@ -14,11 +14,33 @@
    - 高度な機能
      - [動画メタ情報](./Lobi-VideoMetaData)
      - [動画一覧](./Lobi-Rec-Videos-Page)
+ - [よくある質問](./LobiSDK-FAQ)  
+   - [Exidとゲームユーザーについて](https://github.com/nakamap/docs/wiki/sdk-account-transfer)
+   - [iOS9対応について](./LobiSDK-iOS9)
+
+***
+
  - Rec (English)
    - [Unity](./Implement-LobiRecSDK-Unity-EN)
    - [Cocos2d-x iOS](./iOS-implement-LobiRecSDK-Cocos2d-x-EN)
    - [Cocos2d-x Android](./Android-implement-LobiRecSDK-Cocos2d-x-EN)
    - [About Exid](https://github.com/nakamap/docs/wiki/sdk-account-transfer_EN)
- - [よくある質問](./LobiSDK-FAQ)  
-   - [Exidとゲームユーザーについて](https://github.com/nakamap/docs/wiki/sdk-account-transfer)
-   - [iOS9対応について](./LobiSDK-iOS9)
+
+***
+
+ - SDK導入流程
+   - [Android](./Android-Implement-Native-SDK-TW)
+   - [iOS](./iOS-Introduction-LobiSDK-TW)
+   - [Unity Android](./Android-Implement-Unity-SDK-TW)
+ - Ranking的安裝及導入方法
+   - [Android](./Android-LobiRankingSDK-Docs-TW)
+   - [iOS](./iOS-Implement-LobiRankingSDK-TW)
+   - [Unity Android](./Android-Implement-LobiRankingSDK-Unity-TW)
+   - [Unity iOS](./iOS-Implement-LobiRankingSDK-Unity-TW)
+ - Rec的安裝及導入方法
+   - [iOS (GLKit・Cocos2d・Cocos2d-x・Unity)](./iOS-Implement-LobiRecSDK-TW)
+   - [Unity Android](./Android-Implement-LobiRecSDK-Unity-TW)
+   - [Cocos2d-x Android](./Android-implement-LobiRecSDK-Cocos2d-x-TW)
+   - 高級功能
+     - [視頻元信息](./Lobi-VideoMetaData-TW)
+     - [視頻列表](./Lobi-Rec-Videos-Page-TW)
