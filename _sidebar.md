@@ -27,7 +27,7 @@
    - [About Exid](https://github.com/nakamap/docs/wiki/sdk-account-transfer_EN)
 
 ***
- - [SDK摘要](.Home-TW)
+ - [SDK摘要](./Home-TW)
  - SDK導入流程
    - [Android](./Android-Implement-Native-SDK-TW)
    - [iOS](./iOS-Introduction-LobiSDK-TW)
