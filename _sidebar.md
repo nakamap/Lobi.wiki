@@ -44,3 +44,6 @@
    - 高級功能
      - [視頻元信息](./Lobi-VideoMetaData-TW)
      - [視頻列表](./Lobi-Rec-Videos-Page-TW)
+ - [問與答](./LobiSDK-FAQ-TW)  
+   - [對於Exid及遊戲用戶](https://github.com/nakamap/docs/wiki/sdk-account-transfer-TW)
+   - [iOS9ios9信件](./LobiSDK-iOS9-TW)
