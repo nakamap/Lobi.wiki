@@ -138,7 +138,7 @@ v6.2.0後續版本的SDK，必須使用external id才能註冊。
 
 關於external id的詳細資訊，請參照下列文件。
 
-[關於Exid與遊戲玩家](https://github.com/nakamap/docs/wiki/sdk-account-transfer_EN)
+[關於Exid與遊戲玩家](https://github.com/nakamap/docs/wiki/sdk-account-transfer-TW)
 
 ```
 LobiCoreAPIBridge.SignupWithBaseName(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, "UserName", ENCRYPTED_EXTERNAL_ID, ENCRYPT_IV);
@@ -242,7 +242,7 @@ LobiChatBridge.SetPublicChatEnable(false);
 
 當您想於遊戲內建立「與此玩家對話」之類功能時，即可利用此便利功能。
 
-指定對話玩家時，需要有[external ID](https://github.com/nakamap/docs/wiki/ExID-(EN))。
+指定對話玩家時，需要有[external ID](https://github.com/nakamap/docs/wiki/ExID-TW)。
 
 ```csharp
 LobiChatBridge.Create1on1GroupWithUserExternalId(

@@ -66,7 +66,7 @@ LobiCoreAPI.signupWithBaseName(
 用來建立帳號的基礎名稱。若該名稱已被使用，系統將自動以該名稱為基礎，於字尾加入綴字，形成獨特的名稱。
 
 以下為帳號分配到的External Id對應數值。
-詳細內容請參見[關於Exid與遊戲玩家](https://github.com/nakamap/docs/wiki/sdk-account-transfer_EN) 。
+詳細內容請參見[關於Exid與遊戲玩家](https://github.com/nakamap/docs/wiki/sdk-account-transfer-TW) 。
 
 - `encryptedExternalId`  
 加密過的External ID。
@@ -184,7 +184,7 @@ button2.setOnClickListener(new OnClickListener() {
 `GroupExID`與`群組名稱`皆為所導入之遊戲專屬。安裝範例如下。
 
 關於ExID  
-[https://github.com/nakamap/docs/wiki/ExID-(EN)](https://github.com/nakamap/docs/wiki/ExID-(EN))  
+[https://github.com/nakamap/docs/wiki/ExID](https://github.com/nakamap/docs/wiki/ExID-TW)  
 
 ```java
 Button button = (Button) findViewById(R.id.button);
@@ -252,7 +252,7 @@ if(! LobiCore.isSignedIn()){
 
 當您想於遊戲內建立「與此玩家對話」之類功能時，即可利用此便利功能。
 
-指定對話玩家時，需要有[external ID](https://github.com/nakamap/docs/wiki/ExID-(EN))。
+指定對話玩家時，需要有[external ID](https://github.com/nakamap/docs/wiki/ExID-TW)。
 
 ```java
 // 想展開聊天之對象的user external id

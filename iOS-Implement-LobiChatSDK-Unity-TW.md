@@ -349,7 +349,7 @@ v6.2.0以上版本的SDK必須使用external id註冊。
 
 有關external id的詳細內容，請參照下列文件。
 
-[有關Exid與遊戲玩家](https://github.com/nakamap/docs/wiki/sdk-account-transfer_EN)
+[有關Exid與遊戲玩家](https://github.com/nakamap/docs/wiki/sdk-account-transfer-TW)
 
 ```
 LobiCoreAPIBridge.SignupWithBaseName(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, "UserName", ENCRYPTED_EXTERNAL_ID, ENCRYPT_IV);
