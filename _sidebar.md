@@ -42,8 +42,8 @@
    - [Unity Android](./Android-Implement-LobiRecSDK-Unity-TW)
    - [Cocos2d-x Android](./Android-implement-LobiRecSDK-Cocos2d-x-TW)
    - 高級功能
-     - [視頻元信息](./Lobi-VideoMetaData-TW)
-     - [視頻列表](./Lobi-Rec-Videos-Page-TW)
+     - [LobiRec影片背景資料功能](./Lobi-VideoMetaData-TW)
+     - [LobiRec影片一覽功能](./Lobi-Rec-Videos-Page-TW)
  - [問與答](./LobiSDK-FAQ-TW)  
    - [對於Exid及遊戲用戶](https://github.com/nakamap/docs/wiki/sdk-account-transfer-TW)
    - [iOS9ios9信件](./LobiSDK-iOS9-TW)
