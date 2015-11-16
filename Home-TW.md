@@ -70,10 +70,10 @@
 <a name="5"></a>
 ## Lobi SDK的導入前置流程
 
-### [Lobi SDK的導入前置流程(iOS)](iOS-Introduction-LobiSDK)  
+### [Lobi SDK的導入前置流程(iOS)](iOS-Introduction-LobiSDK-TW)  
 
 - [Lobi Rec的安裝及導入(iOS)](iOS-Implement-LobiRecSDK-TW)  
 - [Lobi Ranking的安裝及導入(iOS)](iOS-Implement-LobiRankingSDK-TW)  
 
 
-### [Lobi SDK的導入前置流程(Android)](Android-Introduction-LobiSDK)
+### [Lobi SDK的導入前置流程(Android)](Android-Introduction-LobiSDK-TW)
