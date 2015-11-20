@@ -410,7 +410,7 @@ http://developer.android.com/tools/support-library/setup.html
 
 ### 欲開啟分享至NicoNico動畫的功能
 
-請參閱[問與答](./LobiSDK-FAQ#1.2)。
+請參閱[問與答](./LobiSDK-FAQ-TW#1.2)。
 
 ### 是否支援Cocos2d-x V3.0中的Android SimpleAudioEngine
 
