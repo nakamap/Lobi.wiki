@@ -314,7 +314,7 @@ LobiRec.SetResolution(width, height);
 
 ### 欲開啟分享至NicoNico動畫的功能
 
-請參閱[問與答](./LobiSDK-FAQ#1.2)。
+請參閱[問與答](./LobiSDK-FAQ-TW#1.2)。
 
 <a name="h2-multithreaded-rendering"></a>
 
