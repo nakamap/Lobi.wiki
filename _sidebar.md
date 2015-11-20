@@ -46,4 +46,4 @@
      - [LobiRec影片一覽功能](./Lobi-Rec-Videos-Page-TW)
  - [問與答](./LobiSDK-FAQ-TW)  
    - [對於Exid及遊戲用戶](https://github.com/nakamap/docs/wiki/sdk-account-transfer-TW)
-   - [iOS9ios9信件](./LobiSDK-iOS9-TW)
+   - [LobiSDK-iOS9相關資訊](./LobiSDK-iOS9-TW)
