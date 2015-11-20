@@ -1,6 +1,4 @@
 # LobiChat（原NakamapSDK）的安裝及導入方法(iOS)
-      
-若您使用4.0.0以下版本的SDK（原NakamapSDK），請參照[原文件](/iOS-SDK-Docs-Old)。
 
 - [LobiChat簡介](#1)
 - [新增函式庫至Xcode專案及專案設定](#2)
