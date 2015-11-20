@@ -665,7 +665,7 @@ LobiSDK備有與部分LobiAPI連動的結構。
 <a name="16"></a>
 
 ## 問與答
-- [問與答](./LobiSDK-FAQ)  
+- [問與答](./LobiSDK-FAQ-TW)  
 
 <a name="17"></a>
 
