@@ -5,8 +5,8 @@ Lobi Rec依照各個開發環境備有相關的導入文檔。
 ## 使用LobiSDK 5.3.4以上版本時
 
 - [Unity](iOS-Implement-LobiRecSDK-Unity-TW)的安裝及導入
-- [Cocos2d (v2.x~v3.x)](iOS-Implement-LobiRecSDK-Cocos2d)的安裝及導入  
-- [Cocos2d-x (v2.x~v3.x)](iOS-Implement-LobiRecSDK-Cocos2d-x)的安裝及導入 
+- [Cocos2d (v2.x~v3.x)](iOS-Implement-LobiRecSDK-Cocos2d-TW)的安裝及導入  
+- [Cocos2d-x (v2.x~v3.x)](iOS-Implement-LobiRecSDK-Cocos2d-x-TW)的安裝及導入 
 
 ## 使用LobiSDK 5.3.3以下版本時
 
