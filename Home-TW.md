@@ -33,7 +33,7 @@
 
 以增進玩家保持名次的意識。
 
-![](wiki/images/modularize/notice.png)
+![](images/modularize/notice.png)
 
 ## 個人資料功能
 
