@@ -46,12 +46,12 @@
 - 已上傳的動畫
 - 排行榜
 
-![](wiki/images/modularize/profile01.png)
-![](wiki/images/modularize/profile02.png)  
+![](images/modularize/profile01.png)
+![](images/modularize/profile02.png)  
 
-![](wiki/images/modularize/profile03.png)
-![](wiki/images/modularize/profile04.png)
-![](wiki/images/modularize/menu.png)  
+![](images/modularize/profile03.png)
+![](images/modularize/profile04.png)
+![](images/modularize/menu.png)  
 
 <a name="3"></a>
 ## Lobi Rec
