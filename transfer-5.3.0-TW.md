@@ -48,7 +48,7 @@
 
 若只想刪除Lobi的部分，請參考[Android(原生)的情況](#reduce-android-manifest)，找出不需要的部分並將其刪除。
 
-今後，請參考[最新文檔](./Android-Implement-Unity-SDK)來進行安裝。
+今後，請參考[最新文檔](./Android-Implement-Unity-SDK-TW)來進行安裝。
 
 ## Cocos2d-x RecSDK
 
