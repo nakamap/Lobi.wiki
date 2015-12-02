@@ -1,6 +1,6 @@
 # 將Lobi SDK安裝至使用Unity之Android應用程式的流程
 
-**※已安裝5.3.0以下版本的用戶，請同時參閱[遷移指南](./transfer-5.3.0#android-unity)**
+**※已安裝5.3.0以下版本的用戶，請同時參閱[遷移指南](./transfer-5.3.0-TW#android-unity)**
 
 ## 下載
 
