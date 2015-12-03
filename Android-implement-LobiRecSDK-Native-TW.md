@@ -1,7 +1,7 @@
 # Android 原生 Lobi Rec SDK 導入流程說明書
 
 #### 將Lobi SDK新增至應用程式的流程
-有關將Lobi SDK新增至應用程式的流程，請參照 [將Lobi SDK安裝至Android原生應用程式的流程](https://github.com/kayac/Lobi/wiki/Android-Implement-Native-SDK) 。
+有關將Lobi SDK新增至應用程式的流程，請參照 [將Lobi SDK安裝至Android原生應用程式的流程](https://github.com/kayac/Lobi/wiki/Android-Implement-Native-SDK-TW) 。
 
 ※ 無須初始化(呼叫LobiCore.setup)。
 取而代之的是需要呼叫LobiRecNative.setup(安裝流程1)。
