@@ -70,7 +70,7 @@ ExIDについて
 
 <a name="2"></a>
 ## Q. Xcode プロジェクトをビルドすると「'Lobi○○.h' file not found」エラーが発生します
-#### A. 組み込んだ Lobi SDK に対応する framework ファイルが Xcode プロジェクトに追加されていない可能性があります
+#### A1. 組み込んだ Lobi SDK に対応する framework ファイルが Xcode プロジェクトに追加されていない可能性があります
 
 Xcode プロジェクトに、各 SDK の動作に必要なファイルを追加してください。
 
@@ -102,6 +102,12 @@ BuildPipeline.BuildPlayer() を使って Unity プロジェクトをビルドす
 ```objectivec
  BuildPipeline.BuildPlayer(scenes, "iOS", BuildTarget.iPhone, BuildOptions.None);
 ```
+
+#### A2. 組み込んだ Lobi SDK の framework ファイルが破損している可能性があります
+
+Xcode 上で `LobiCore.framework` ファイル内の `LobiCore.h` ファイルは参照可能でしょうか？
+
+参照できない場合は、ファイルが破損している可能性があります。他の解凍アプリで SDK を解凍してみてください。（Windows でファイルを解凍すると framework ファイルが破損する可能性があります）
 
 <a name="2.1"></a>
 ## Q. アプリを起動すると「uncaught exception 'NSInvalidArgumentException', reason: '-[NSURL initFileURLWithPath:]: nil string parameter'」エラーが発生します
