@@ -65,8 +65,8 @@ LobiRecSDKは[LobiSDK](https://github.com/kayac/Lobi)に含まれています。
 
 Android/LobiRec/cocos2dx/java/各バージョン番号
 
-- `Cocos2dxMusic.java`
-- `Cocos2dxSound.java`
+- `Cocos2dxMusic.java` (SimpleAudioEngine用)
+- `Cocos2dxSound.java` (SimpleAudioEngine用)
 - `Cocos2dxRenderer.java`
 - `Cocos2dxGLSurfaceView.java`
 
@@ -102,8 +102,8 @@ Lobi SDKを利用するには、クライアントIDを用意する必要があ�
 
 内の以下の4ファイル
 
-- `Cocos2dxMusic.java`
-- `Cocos2dxSound.java`
+- `Cocos2dxMusic.java` (SimpleAudioEngine用)
+- `Cocos2dxSound.java` (SimpleAudioEngine用)
 - `Cocos2dxRenderer.java`
 - `Cocos2dxGLSurfaceView.java`
 
@@ -115,6 +115,8 @@ Lobi SDKを利用するには、クライアントIDを用意する必要があ�
 
 なお、上記の上書き作業を行ったCocos2d-x v2.2のライブラリプロジェクトは、以下に同梱されています。
 `Android/cocos2d-x/platform/android/java`
+
+> Cocos2d-x 3.6以降のAudioEngine, SimpleAudioEngineは対応作業中です。
 
 <a name="2.2"></a>
 
