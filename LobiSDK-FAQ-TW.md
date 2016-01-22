@@ -21,7 +21,6 @@ iOS
 - [使用BuildPipeline.BuildPlayer()，且於Unity使用Xcode專案的自動設定來組建時，會出現「UriFormatException」的錯誤訊息](#6)
 - [如何縮減Unity的iOS應用程式的檔案大小](#7)
 - [當使用Cocos2d以及Cocos2d-x於背景撥放音樂時，如何使該功能優先](#8)
-- [使用Unity4.6.2p2以上版本無法進行iOS的錄影](#9)
 
 <a name="1"></a>
 ## Q. ExID是什麼？
@@ -191,9 +190,3 @@ if([LobiRec sharedInstance].micEnable){
 > **NOTE**  
 > 背景音訊與麥克風皆為開啟的狀態下，請如上表所示，更改模式使遊戲BGM得以播放。
 > 之後，必須播放遊戲BGM。
-
-
-<a name="9"></a>
-## Q. 使用Unity4.6.2p2以上版本無法進行iOS的錄影
-#### A. 目前不支援Metal。
-請於Unity專案的`[PlayerSettings]-[Other Settings]-[Configuration]-[Graphics API]`項目，選擇OpenGL。
