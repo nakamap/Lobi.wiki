@@ -10,7 +10,7 @@
  
 Lobi小組將帶您導覽安裝樣本內所使用的<遊戲頁面ID>。
  
-### 啟動遊戲所須的配置(scheme)(開啟「回到遊戲」的按鈕功能)
+### Android: 啟動遊戲所須的配置(scheme)(開啟「回到遊戲」的按鈕功能)
  
 為開啟「回到遊戲」的按鈕功能，請安裝背面層(back scheme)，並將<啟動遊戲所須的配置>新增為參數。
  
@@ -19,7 +19,6 @@ Lobi小組將帶您導覽安裝樣本內所使用的<遊戲頁面ID>。
 ```
 backScheme=<啟動遊戲所須的配置>
 ex) backScheme=hogehoge:
- 
 ```
  
 #### iOS的安裝樣本
@@ -27,11 +26,9 @@ ex) backScheme=hogehoge:
 ```objectivec
 - (void)openOfficialCommunity
 {
- 
 	// 請設定Lobi小組帶您導覽的<遊戲頁面ID>。
-	// backScheme範例 backScheme=hogehoge:
-	NSString *const officialCommunityUrlString       = @"https://web.lobi.co/special/community-lp/<遊戲頁面ID>?backScheme=<啟動遊戲所須的設置>";
-	NSString *const officialCommunityUrlSchemeString = @"lobi://game_community?gameId=<遊戲頁面ID>&backScheme=<啟動遊戲所須的設置>";
+	NSString *const officialCommunityUrlString       = @"https://web.lobi.co/special/community-lp/<遊戲頁面ID>";
+	NSString *const officialCommunityUrlSchemeString = @"lobi://game_community?gameId=<遊戲頁面ID>";
 
 	// 使用剪貼板讓Lobi初次啟動的時候前往遊戲頁面。
  	UIPasteboard.generalPasteboard.string = @"{\"co.lobi.pasteboard.urlscheme\":\"lobi://game_community?gameId=<遊戲頁面ID>\"}";
@@ -128,10 +125,9 @@ public class CommunityBridge : object {
 ```objectivec
 void OpenOfficialCommunity_ios()
 {
-	// 請設定Lobi小組帶您導覽的<遊戲頁面ID>與<啟動遊戲所須的設置>。
-	// backScheme例 backScheme=hogehoge:
-	NSString *const officialCommunityUrlString       = @"https://web.lobi.co/special/community-lp/<遊戲頁面ID>?backScheme=<啟動遊戲所須的設置>";
-	NSString *const officialCommunityUrlSchemeString = @"lobi://game_community?gameId=<遊戲頁面ID>&backScheme=<啟動遊戲所須的設置>";
+	// 請設定Lobi小組帶您導覽的<遊戲頁面ID>。
+	NSString *const officialCommunityUrlString       = @"https://web.lobi.co/special/community-lp/<遊戲頁面ID>";
+	NSString *const officialCommunityUrlSchemeString = @"lobi://game_community?gameId=<遊戲頁面ID>";
 
 	// 使用剪貼板讓Lobi初次啟動的時候前往遊戲頁面。
  	UIPasteboard.generalPasteboard.string = @"{\"co.lobi.pasteboard.urlscheme\":\"lobi://game_community?gameId=<遊戲頁面ID>\"}";
