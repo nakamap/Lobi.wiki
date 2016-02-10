@@ -142,7 +142,6 @@ Select `InfoPlist.strings` and Open the File inspector in Xcode.In the Localizat
 
 
 iOS-Unity5
-- Lobi SDK is not supported Metal. Please set `[PlayerSettings]-[Other Settings]-[Configuration]-[Graphics API]` to OpenGL2.0
 - Put -fno-objc-arc in the compile flags of the `.m files` within `[Assets]-[Plugins]-[iOS]`folder (`[Inspector]-[Platform settings]-[Compile flags]`)
 - Please set `[Edit]-[Project Settings]-[Audio]` - `[Sample Rate]` to `44100`
 
