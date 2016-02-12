@@ -1,16 +1,33 @@
 Lobiアカウントの取り扱いについて説明します。
 
-具体的には、以下の処理について記載します。
- - LobiSDKのアカウントを作成
- - LobiSDKのアカウントをLobiアプリのアカウントと連携
+具体的には、以下の項目について記載します。
+ - LobiSDKのアカウント概要
+ - 実装方法（Unity）
+ 	- LobiSDKのアカウントを作成
+ 	- LobiSDKのアカウントをLobiアプリのアカウントと連携
  - 注意事項
  
+## LobiSDKのアカウント概要
 
-# Unity
+LobiSDKのアカウントの作成方法には、大きく分けて以下の2種類があります。
+ - 自動作成
+ - ExIDを指定して作成
+ 
+### 自動作成
 
-## LobiSDKのアカウントを作成
+LobiSDKの処理が呼び出されたとき（動画のアップロード、動画一覧画面表示など）に、LobiSDKのアカウントが自動作成されます。サインアップ処理（SignupWithBaseName）を明示的に呼ぶ必要はありません。ただし、端末間でアカウントを引き継ぐことはできません。
 
-### アカウントの作成
+### ExIDを指定して作成
+
+ExIDを指定してサインアップ処理（SignupWithBaseName）を呼び出すことで、アカウントを作成することができます。同じExIDでサインアップすることにより、端末間でアカウントを引き継ぐことが可能となります。詳細は下記ページをご参照下さい。
+
+[Exidとゲームユーザーについて](https://github.com/nakamap/docs/wiki/sdk-account-transfer)
+
+## 実装方法（Unity）
+
+### LobiSDKのアカウントを作成
+
+#### アカウントの作成
 
 ```csharp
 LobiCoreAPIBridge.SignupWithBaseName(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, ACCOUNT_BASE_NAME, ENCRYPTED_EXTERNAL_ID, ENCRYPT_IV);
@@ -34,7 +51,7 @@ LobiCoreAPIBridge.SignupWithBaseName(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, ACC
 > **NOTE**  
 > 既にアカウントが作成されている場合は新規アカウントが作成されません。  
 
-### アカウントの作成確認
+#### アカウントの作成確認
 
 ```csharp
 bool LobiCoreBridge.IsSignedIn()
@@ -42,7 +59,7 @@ bool LobiCoreBridge.IsSignedIn()
 
 - LobiSDKアカウントが作成されている場合は true、未作成の場合は false
 
-### 実装例
+#### 実装例
 
 LobiSDKアカウントが作成されているか確認し、作成されていない場合にサインアップする処理の実装例は以下のようになります。
 
@@ -63,9 +80,9 @@ void SignupWithBaseNameCallback(string message) {
 }
 ```
 
-## LobiSDKのアカウントをLobiアプリのアカウントと連携
+### LobiSDKのアカウントをLobiアプリのアカウントと連携
 
-### Lobiアプリのアカウントと連携
+#### Lobiアプリのアカウントと連携
 
 ```csharp
 LobiCoreBridge.BindToLobiAccount();
@@ -74,7 +91,7 @@ LobiCoreBridge.BindToLobiAccount();
 > **NOTE**  
 > 既にLobiSDKアカウントが作成されている状態でAPIを呼び出して下さい
 
-### Lobiアプリのアカウントと連携しているか確認
+#### Lobiアプリのアカウントと連携しているか確認
 
 ```csharp
 LobiCoreAPIBridge.IsBoundWithLobiAccount();
@@ -93,7 +110,7 @@ LobiEventReceiver.Instance.IsBoundWithLobiAccountAction = (bool b) => {
 };
 ```
 
-### 実装例
+#### 実装例
 
 LobiSDKアカウントがLobiアプリのアカウントと連携しているか確認し、連携されていない場合に連携する処理の実装例は以下のようになります。
 
@@ -116,10 +133,28 @@ LobiCoreAPIBridge.IsBoundWithLobiAccount();
 
 ## 注意事項
 
+
+### ExIDを指定してLobiSDKアカウントを作成するときに、ExIDなしアカウントが自動作成されないようにする
+
+前述したように、LobiSDKの処理が呼び出されたとき（動画のアップロード、動画一覧画面表示など）に、LobiSDKのアカウントが自動作成されます。ExIDを指定してLobiSDKアカウントを作成する場合は、必ずLobiSDKの処理を呼び出す前にサインアップを完了して下さい。
+
+作成されたアカウントがExIDを指定して作成されたかどうかは下記APIで確認可能です。
+
+```csharp
+LobiCoreBridge.HasExIdUser()
+```
+
+ExIDなしで作成されたアカウントにExIDを割り当てることもできます。詳細は下記ページをご参照下さい。
+
+[Exidとゲームユーザーについて](https://github.com/nakamap/docs/wiki/sdk-account-transfer)
+
 ### ゲームアカウントとLobiSDKアカウントが作成済みの端末に別のゲームアカウントを引き継ぐ場合
 
 ゲームアカウントとLobiSDKアカウントが作成済みの端末に、別のゲームアカウントを引き継ぐ場合は、必ずLobiSDKのアカウントを再作成してください。
 再作成しない場合、端末に保持されている引き継ぎ前のLobiSDKアカウントが利用されてしまいます。
+
+> **NOTE**  
+> 端末間でアカウントを引き継ぐ場合、LobiSDKアカウントの作成にはExIDが必要となります。
 
 ゲームアカウントを引き継ぐときの実装例は以下のようになります。
 
