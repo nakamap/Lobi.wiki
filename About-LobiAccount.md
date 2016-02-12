@@ -1,13 +1,13 @@
 Lobiアカウントの取り扱いについて説明します。
 
-具体的には、以下の項目について記載します。
- - LobiSDKのアカウント概要
- - 実装方法（Unity）
- 	- LobiSDKのアカウントを作成
- 	- LobiSDKのアカウントをLobiアプリのアカウントと連携
- - 注意事項
+ - [LobiSDKのアカウント概要](#1)
+ - [実装方法（Unity）](#2)
+ 	- [LobiSDKのアカウントを作成](#2.1)
+ 	- [LobiSDKのアカウントをLobiアプリのアカウントと連携](#2.2)
+ - [注意事項](#3)
  
-## LobiSDKのアカウント概要
+<a name="1"></a>
+# LobiSDKのアカウント概要
 
 LobiSDKのアカウントの作成方法には、大きく分けて以下の2種類があります。
  - 自動作成
@@ -23,8 +23,10 @@ ExIDを指定してサインアップ処理（SignupWithBaseName）を呼び出�
 
 [Exidとゲームユーザーについて](https://github.com/nakamap/docs/wiki/sdk-account-transfer)
 
-## 実装方法（Unity）
+<a name="2"></a>
+# 実装方法（Unity）
 
+<a name="2.1"></a>
 ### LobiSDKのアカウントを作成
 
 #### アカウントの作成
@@ -80,6 +82,7 @@ void SignupWithBaseNameCallback(string message) {
 }
 ```
 
+<a name="2.2"></a>
 ### LobiSDKのアカウントをLobiアプリのアカウントと連携
 
 #### Lobiアプリのアカウントと連携
@@ -131,8 +134,8 @@ LobiEventReceiver.Instance.IsBoundWithLobiAccountAction = (bool b) => {
 LobiCoreAPIBridge.IsBoundWithLobiAccount();
 ```
 
-## 注意事項
-
+<a name="3"></a>
+# 注意事項
 
 ### ExIDを指定してLobiSDKアカウントを作成するときに、ExIDなしアカウントが自動作成されないようにする
 
