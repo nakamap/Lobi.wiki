@@ -56,9 +56,9 @@ docomo
 | ソニーエリクソン | Xperia feat. HATSUNE MIKU | SO-04EM |
 | ソニーエリクソン | Xperia™ SX | SO-05D |
 | 東芝 | REGZA Phone | T-02D |
-| サムスン電子 | GALAXY S4 [2](#c2)| SC-04E |
-| サムスン電子 | GALAXY S5 [2](#c2)| SC-04F |
-| サムスン電子 | GALAXY Note Edge [2](#c2)| SC-01G |
+| サムスン電子 | GALAXY S4 | SC-04E |
+| サムスン電子 | GALAXY S5 | SC-04F |
+| サムスン電子 | GALAXY Note Edge | SC-01G |
 		
 au
 --------------------------------------------------------------------------------
@@ -86,8 +86,8 @@ au
 | ソニーエリクソン | Xperia(TM) UL | SOL22 |
 | ソニーエリクソン | Xperia(TM) Z1 | SOL23 |
 | ソニーエリクソン | Xperia(TM) Z Ultra | SOL24 |
-| サムスン電子 | GALAXY S5 [2](#c2)| SCL23 |
-| サムスン電子 | GALAXY Note Edge [2](#c2)| SCL24 |
+| サムスン電子 | GALAXY S5 | SCL23 |
+| サムスン電子 | GALAXY Note Edge | SCL24 |
 		
 SoftBank
 --------------------------------------------------------------------------------
@@ -131,6 +131,3 @@ SoftBank
 
 <a name="c1"></a>
 > [1] Unity 4.5対応作業中
-
-<a name="c2"></a>
-> [2] Android5.0以降非対応

@@ -23,9 +23,9 @@ OS: Android 4.1 or later
 - Xperia VL
 
 ## Samsung
-- Galaxy S4 (Adreno, Android 4.4)
-- Galaxy S5 (Adreno, Android 4.4)
-- Galaxy Note Edge (Adreno, Android 4.4)
+- Galaxy S4 (Adreno)
+- Galaxy S5 (Adreno)
+- Galaxy Note Edge (Adreno)
 
 ## LG Electronics
 - LG Optimus G 
