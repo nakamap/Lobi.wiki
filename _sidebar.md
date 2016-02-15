@@ -15,7 +15,7 @@
      - [動画メタ情報](./Lobi-VideoMetaData)
      - [動画一覧](./Lobi-Rec-Videos-Page)
  - [よくある質問](./LobiSDK-FAQ)  
-   - [Exidとゲームユーザーについて](https://github.com/nakamap/docs/wiki/sdk-account-transfer)
+   - [LobiSDKのアカウントについて](./About-LobiAccount)
    - [iOS9対応について](./LobiSDK-iOS9)
 
 ***

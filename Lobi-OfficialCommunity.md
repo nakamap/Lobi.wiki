@@ -1,3 +1,9 @@
+アプリから「Lobi 公認コミュニティページ」と「マルチ募集一覧ページ」を開く方法について説明します。
+
+ - [Lobi 公認コミュニティ](#1)
+ - [Lobi マルチ募集一覧](#2)
+
+<a name="1"></a>
 # Lobi 公認コミュニティ
  
 ### 処理内容
@@ -10,18 +16,17 @@
  
 実装サンプル内で使用する<ゲームページID>はLobiチームよりご案内差し上げます。  
  
-### ゲームを起動するためのスキーム(ゲームにもどるボタンの有効化)
+### Android: ゲームを起動するためのスキーム(ゲームにもどるボタンの有効化)
  
 ゲームにもどるボタンを有効化するために、バックスキームを実装し<ゲームを起動するためのスキーム>をパラメータとして追加していただきます。
- 
+※こちらの機能はAndroidのみ対応が必要となります（iOSに関しては、ステータスバーの「前のアプリに戻るボタン」の使用を想定しております）
+
 パラメータは
  
 ```
 backScheme=<ゲームを起動するためのスキーム>
 ex) backScheme=hogehoge:
 backSchemeには「:」の付与を忘れないように注意してください
-
- 
 ```
  
 #### iOSの実装サンプル
@@ -29,13 +34,9 @@ backSchemeには「:」の付与を忘れないように注意してください
 ```objectivec
 - (void)openOfficialCommunity
 {
- 
 	// Lobiチームよりご案内した<ゲームページID>を設定してください。
-	// backScheme例 backScheme=hogehoge:
-	// backSchemeには「:」の付与を忘れないように注意してください
-
-	NSString *const officialCommunityUrlString       = @"https://web.lobi.co/special/community-lp/<ゲームページID>?backScheme=<ゲームを起動するためのスキーム>";
-	NSString *const officialCommunityUrlSchemeString = @"lobi://game_community?gameId=<ゲームページID>&backScheme=<ゲームを起動するためのスキーム>";
+	NSString *const officialCommunityUrlString       = @"https://web.lobi.co/special/community-lp/<ゲームページID>";
+	NSString *const officialCommunityUrlSchemeString = @"lobi://game_community?gameId=<ゲームページID>";
 
 	// Lobi初回起動時にゲームページヘ遷移するためにペーストボードを利用する。
  	UIPasteboard.generalPasteboard.string = @"{\"co.lobi.pasteboard.urlscheme\":\"lobi://game_community?gameId=<ゲームページID>\"}";
@@ -132,12 +133,9 @@ public class CommunityBridge : object {
 ```objectivec
 void OpenOfficialCommunity_ios()
 {
-	// Lobiチームよりご案内した<ゲームページID>と<ゲームを起動するためのスキーム>を設定してください。
-	// backScheme例 backScheme=hogehoge:
-	// backSchemeには「:」の付与を忘れないように注意してください
-
-	NSString *const officialCommunityUrlString       = @"https://web.lobi.co/special/community-lp/<ゲームページID>?backScheme=<ゲームを起動するためのスキーム>";
-	NSString *const officialCommunityUrlSchemeString = @"lobi://game_community?gameId=<ゲームページID>&backScheme=<ゲームを起動するためのスキーム>";
+	// Lobiチームよりご案内した<ゲームページID>を設定してください。
+	NSString *const officialCommunityUrlString       = @"https://web.lobi.co/special/community-lp/<ゲームページID>";
+	NSString *const officialCommunityUrlSchemeString = @"lobi://game_community?gameId=<ゲームページID>";
 
 	// Lobi初回起動時にゲームページヘ遷移するためにペーストボードを利用する。
  	UIPasteboard.generalPasteboard.string = @"{\"co.lobi.pasteboard.urlscheme\":\"lobi://game_community?gameId=<ゲームページID>\"}";
@@ -153,3 +151,18 @@ void OpenOfficialCommunity_ios()
 	}
 }
 ```
+
+<a name="2"></a>
+# Lobi マルチ募集一覧
+
+Lobi 公認コミュニティのコードの
+
+```
+"...<ゲームページID>"
+```
+を
+
+```
+"...<ゲームページID>&page=multiplay"
+```
+に変更すると、Lobi マルチ募集一覧ページを開くことができます。
