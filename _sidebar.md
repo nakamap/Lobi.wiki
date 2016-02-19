@@ -1,6 +1,9 @@
+ - SDKの導入フロー
+   - [Android](./Android-Introduction-LobiSDK)
+   - [iOS](./iOS-Introduction-LobiSDK)
  - SDKの組み込み
    - [Android](./Android-Implement-Native-SDK)
-   - [iOS](./iOS-Introduction-LobiSDK)
+   - [iOS](./iOS-Implement-Native-SDK)
    - [Unity Android](./Android-Implement-Unity-SDK)
  - Ranking機能の実装
    - [Android](./Android-LobiRankingSDK-Docs)
