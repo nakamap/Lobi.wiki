@@ -16,7 +16,7 @@
     - [5.3.0よりも前のLobi Rec SDKからバージョンアップしたい](#h2-transfer-530)
     - [録音された音の速度がおかしい](#h2-output-sampling-rate)
     - [一部のカメラしか録画されない](#h2-camera-script-problem)
-    - [ビルド時に UNEXPECTED TOP-LEVEL EXCEPTION が発生する](#h2-multiple-dex-files-define)
+    - [ビルドに失敗する (Unable to convert classes into dex format. See the Console for details. が出力される)](#h2-multiple-dex-files-define)
     - [Unityで解像度の設定をしているが、録画には反映されない](#h2-output-screen-resolution)
     - [ニコニコ動画へのシェアを有効にしたい](#h2-share-with-niconico)
     - [マルチスレッドレンダリングを有効にして録画したい](#h2-multithreaded-rendering)
@@ -284,22 +284,50 @@ Androidでは行わないでください。
 
 <a name="h2-multiple-dex-files-define"></a>
 
-### ビルド時に UNEXPECTED TOP-LEVEL EXCEPTION が発生する
+### ビルドに失敗する (Unable to convert classes into dex format. See the Console for details. が出力される)
 
-ビルドを実行すると以下のエラーが `stderr` として出力される
+Unityのログファイルをご確認ください。 (詳細はこちら http://docs.unity3d.com/Manual/LogFiles.html )
+
+
+#### android-support-v4.jar の重複
+
+ログファイルに `stderr` として
 
 ```
 UNEXPECTED TOP-LEVEL EXCEPTION:
 java.lang.IllegalArgumentException: already added: Landroid/support/v4/accessibilityservice/AccessibilityServiceInfoCompat$AccessibilityServiceInfoIcsImpl;
 ```
 
-`android-support-v4.jar`が重複しています。  
+が出力される場合は、`android-support-v4.jar`が重複しています。  
 `Android/LobiCore/libs/android-support-v4-r13.jar`を削除後、再度ビルドを実行してください。
 
 ビルド後にLobiRec関連のActivityへ遷移すると強制終了する場合は、重複していた`android-support-v4.jar`が古いことが考えられます。
 `android-support-v4.jar`を最新のものにアップデートしてください。
 
 http://developer.android.com/tools/support-library/setup.html
+
+#### メソッド数のオーバー
+
+ログファイルに `stderr` として
+
+```
+trouble writing output: Too many method references: xxxxx; max is 65536.
+You may try using --multi-dex option.
+References by package:
+```
+
+が出力される場合は、Javaメソッド数が制限をオーバーしています。
+
+Ranking機能を用いない場合、 `Assets/Plugins/Android/LobiRanking` は不要なので必ず削除してください。
+その他にも `Assets/Plugins/Android` 以下に用いていないプラグインがある場合は削除してください。
+
+それでも関数の数がオーバーしてしまう場合、LobiRecのライブラリファイルの一部を削除してください。
+`Assets/Plugins/Android/LobiRec/libs` にある以下の2ファイルが削除できます。
+
+- `aspectjrt-1.7.3.jar`
+- `isoparser-1.0.2.jar`
+
+（削除する場合は、 `LobiRecBridge.cs` の `SetStickyRecording(bool)` という関数は用いないでください）
 
 
 <a name="h2-output-screen-resolution"></a>
