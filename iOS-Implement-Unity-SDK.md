@@ -58,7 +58,7 @@ Unity 5での導入に関しては、[LobiSDK Unity5](https://github.com/kayac/L
 LobiSDKとUnityプログラムとの連携を行うためのファイルが格納されたUnityパッケージです。  
 全てのフレームワークはLobiCoreに依存するため、LobiCore*を含めてください。  
 
-（例）LobiRecフレームワークを利用する場合に必要なコード  
+（例）LobiCoreフレームワークを利用する場合に必要なコード  
 
 ```
 - Plugins/iOS/LobiCoreCommon.h
@@ -67,7 +67,6 @@ LobiSDKとUnityプログラムとの連携を行うためのファイルが格�
 - Plugins/iOS/LobiCoreBridge.h
 - Plugins/iOS/LobiCoreBridge.m
 - Plugins/iOS/LobiCoreAPIBridge.m
-- Plugins/iOS/LobiRecBridge.m
 - Scripts/LobiCoreBridge.cs
 - Scripts/LobiCoreAPIBridge.cs
 ```
