@@ -407,12 +407,35 @@ apkを作成しようとした際に以下のエラーが発生する
 ```
 
 `android-support-v4.jar`が重複しています。  
-`Android/LobiCore/libs/android-support-v4-r13.jar`を削除後、再度apkを作成してください
+`Android/LobiCore/libs/android-support-v4.jar`を削除後、再度apkを作成してください
 
 ビルド後にLobiRec関連のActivityへ遷移すると強制終了する場合は、重複していた`android-support-v4.jar`が古いことが考えられます。
 `android-support-v4.jar`を最新のものにアップデートしてください。
 
 http://developer.android.com/tools/support-library/setup.html
+
+#### メソッド数がオーバーし、apkを作成できない
+
+apkを作成しようとした際に以下のエラーが発生する
+
+```
+trouble writing output: Too many method references: xxxxx; max is 65536.
+You may try using --multi-dex option.
+References by package:
+```
+
+Javaメソッド数が制限をオーバーしています。
+Ranking機能を用いない場合、 `LobiRanking` は不要ですのでEclipseにインポートしないでください。
+その他にも用いていないライブラリがある場合は削除してください。
+
+それでも関数の数がオーバーしてしまう場合、LobiRecのライブラリファイルの一部を削除してください。
+`LobiRec/libs` にある以下の2ファイルが削除できます。
+
+- `aspectjrt-1.7.3.jar`
+- `isoparser-1.0.2.jar`
+
+（削除する場合は、 `LobiAndroidRec.h` の `setStickyRecording(bool)` という関数は用いないでください）
+
 
 <a name="h2-share-with-niconico"></a>
 

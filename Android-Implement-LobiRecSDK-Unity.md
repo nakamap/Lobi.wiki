@@ -299,7 +299,7 @@ java.lang.IllegalArgumentException: already added: Landroid/support/v4/accessibi
 ```
 
 が出力される場合は、`android-support-v4.jar`が重複しています。  
-`Android/LobiCore/libs/android-support-v4-r13.jar`を削除後、再度ビルドを実行してください。
+`Android/LobiCore/libs/android-support-v4.jar`を削除後、再度ビルドを実行してください。
 
 ビルド後にLobiRec関連のActivityへ遷移すると強制終了する場合は、重複していた`android-support-v4.jar`が古いことが考えられます。
 `android-support-v4.jar`を最新のものにアップデートしてください。
