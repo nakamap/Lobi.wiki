@@ -48,7 +48,7 @@
   **若無法支援時，請將錄影功能設定為無法開啟之狀態**。
 - **請勿儲存**裝置是否支援錄影功能的標記，
   而是固定經由`LobiRecBridge.IsSupported()`取得資訊。
-- [動作確認之裝置一覽](./Android-Cocos2dx-Support-Devices)  
+- [支援Recording SDK的裝置](./Android-Cocos2dx-Support-Devices)  
 
 ## Unity 導入準備
 
@@ -57,7 +57,7 @@ LobiRecSDK可提供Android應用程式遊戲實況錄影功能。
 - 支援OS：Android 4.1以上版本 
 - 基本系統需求：Android 2.2（不支援錄影）
 - 建議Unity版本：4.3, 4.5, 5.0
-- 動作確認之裝置：[一覽](./Android-Unity-Support-Devices)  
+- 支援Recording SDK的裝置：[一覽](./Android-Unity-Support-Devices)  
 - 需事先準備的檔案與資料
     - Lobi.unitypackage
     - [Client ID](https://github.com/kayac/Lobi/wiki/Android-Introduction-LobiSDK-TW#lobi-developer-%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E7%99%BB%E9%8C%B2)

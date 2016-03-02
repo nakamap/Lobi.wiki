@@ -1,4 +1,4 @@
-## Recording Supported Devices
+## 支援Recording SDK的裝置
 
 OS: Android 4.1 or later
 
