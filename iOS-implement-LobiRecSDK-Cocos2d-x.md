@@ -100,6 +100,7 @@ Lobi本体アプリへのアカウントの接続やアプリ間連携のため�
 - CoreData.framework
 - CoreMedia.framework
 - Security.framework
+- CoreVideo.framework
 - CoreImage.framework (optional)
 - StoreKit.framework (optional)
 - AVFoundation.framework (optional)
