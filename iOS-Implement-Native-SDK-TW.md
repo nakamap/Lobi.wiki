@@ -164,4 +164,4 @@ Client ID可在[開發人員專屬頁面](http://developer.lobi.co)中取得。
 
 關於LobiSDK 的帳號建立方法以及與Lobi應用程式的連動方法，請參閱下列文檔。
 
-[關於LobiSDK的帳號](./About-LobiAccount-TW)
+[關於LobiSDK的帳號](./About-LobiAccount)
