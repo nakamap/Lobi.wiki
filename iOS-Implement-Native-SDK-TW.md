@@ -24,7 +24,7 @@
 
 使用Lobi SDK前，必須先準備好Client ID。  
 Client ID可在[開發人員專屬頁面](http://developer.lobi.co)中取得。  
-詳細請參閱[Lobi SDK的導入前置流程](./iOS-Introduction-LobiSDK)。  
+詳細請參閱[Lobi SDK的導入前置流程](./iOS-Introduction-LobiSDK-TW)。  
 
 <a name="2"></a>
 ## 新增框架到Xcode專案及專案設定
@@ -45,7 +45,7 @@ Client ID可在[開發人員專屬頁面](http://developer.lobi.co)中取得。
 
 為連結帳號至Lobi主要應用程式及建立應用程式間的連動性，需設定URL配置。
 請以`nakamapapp-<Client ID>`的形式，登錄URL配置。
-關於如何取得Client ID，請參照[Lobi SDK的導入前置流程](./iOS-Introduction-LobiSDK)。
+關於如何取得Client ID，請參照[Lobi SDK的導入前置流程](./iOS-Introduction-LobiSDK-TW)。
 
 ![](images/modularize/common03.png)  
 
@@ -80,7 +80,7 @@ Client ID可在[開發人員專屬頁面](http://developer.lobi.co)中取得。
 
 若欲搭配iOS9SDK執行程式，請參閱下列文檔。
 
-[關於iOS9的支援](./LobiSDK-iOS9)
+[關於iOS9的支援](./LobiSDK-iOS9-TW)
 
 <a name="3"></a>
 ## 安裝程式 - Lobi SDK初始化處理
@@ -164,4 +164,4 @@ Client ID可在[開發人員專屬頁面](http://developer.lobi.co)中取得。
 
 關於LobiSDK 的帳號建立方法以及與Lobi應用程式的連動方法，請參閱下列文檔。
 
-[關於LobiSDK的帳號](./About-LobiAccount)
+[關於LobiSDK的帳號](./About-LobiAccount-TW)
