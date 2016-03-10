@@ -452,7 +452,8 @@ LobiRankingAPIBridge.GetRanking(GAME_OBJECT_NAME, CALLBACK_METHOD_NAME, RANKING_
 
 - LIMIT  
 	LobiRankingAPIBridge.RankingCursorOrigin.Topを選択時CURSOR何人取得するか指定してください。  
-	LobiRankingAPIBridge.RankingCursorOrigin.Selfを選択時前後何人取得するか指定してください。
+	LobiRankingAPIBridge.RankingCursorOrigin.Selfを選択時前後何人取得するか指定してください。  
+	LIMITには200以下の正整数を指定してください。 それ以外の値を指定した場合はリクエストが失敗する可能性があります。
 
 > **NOTE**  
 > ORIGINにLobiRankingAPIBridge.RankingCursorOrigin.Selfを指定した場合は (Limit に指定した数値 * 2 + 1) 取得します。
