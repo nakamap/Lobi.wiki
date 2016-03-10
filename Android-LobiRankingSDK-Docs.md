@@ -125,7 +125,7 @@ else {
 - `CURSOR`  
 `CursorOrigin.Top`を選択時に何位から取得するか指定してください。
 - `LIMIT`  
-`CursorOrigin.Top`を選択時`CURSOR`何人取得するか指定してください。`CursorOrigin.Self`を選択時前後何人取得するか指定してください。
+`CursorOrigin.Top`を選択時`CURSOR`何人取得するか指定してください。`CursorOrigin.Self`を選択時前後何人取得するか指定してください。  
 `LIMIT`には200以下の正整数を指定してください。
 それ以外の値を指定した場合はリクエストが失敗する可能性があります。
 
