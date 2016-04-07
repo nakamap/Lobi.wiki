@@ -34,7 +34,7 @@
   **若無法支援時，請將錄影功能設定為無法開啟之狀態**。
 - **請勿儲存**裝置是否支援錄影功能的標記，
   而是固定經由`bool LobiAndroidRec::isSupported()`取得資訊。
-- [支援Recording SDK的裝置](./Android-Cocos2dx-Support-Devices)  
+- [支援Recording SDK的裝置](./Android-Cocos2dx-Support-Devices-TW)  
 
 <a name="1"></a>
 
@@ -45,7 +45,7 @@ LobiRecSDK可提供Android應用程式遊戲實況錄影功能。
 - 支援OS：Android 4.1以上版本  
 - 基本系統需求：Android 2.2（不支援錄影）
 - 建議Cocos2dx版本：2.2.x, 3.x
-- 支援Recording SDK的裝置：[一覽](./Android-Cocos2dx-Support-Devices)  
+- 支援Recording SDK的裝置：[一覽](./Android-Cocos2dx-Support-Devices-TW)  
 - 需事先準備的檔案與資料
     - LobiRecSDK  
     - Client ID  
