@@ -32,6 +32,8 @@
 
 ***
  - [SDK摘要](./Home-TW)
+   - [Android](./Android-Introduction-LobiSDK-TW)
+   - [iOS](./iOS-Introduction-LobiSDK-TW)
  - SDK導入流程
    - [Android](./Android-Implement-Native-SDK-TW)
    - [iOS](./iOS-Introduction-LobiSDK-TW)
