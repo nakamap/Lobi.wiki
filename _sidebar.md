@@ -36,7 +36,7 @@
    - [iOS](./iOS-Introduction-LobiSDK-TW)
  - SDK導入流程
    - [Android](./Android-Implement-Native-SDK-TW)
-   - [iOS](./iOS-Introduction-LobiSDK-TW)
+   - [iOS](./iOS-Implement-Native-SDK-TW)
    - [Unity Android](./Android-Implement-Unity-SDK-TW)
    - [Unity iOS](./iOS-Implement-Unity-SDK-TW)
  - Ranking的安裝及導入方法
