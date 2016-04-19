@@ -22,8 +22,7 @@ iOS
 - [BuildPipeline.BuildPlayer() を使い、Unity で Xcode プロジェクトの自動設定を利用してビルドすると、「UriFormatException」エラーが発生します](#6)
 - [Unity の iOS アプリのファイルサイズを減らしたい](#7)
 - [Cocos2d 及び Cocos2d-x でバックグラウンドで音楽を再生中は、そちらを優先したい](#8)
-- [録画中画面が真っ暗になる。](#9)
-- [一部のカメラしか録画されない。](#9)
+- [録画中画面が真っ暗になる]又は[一部のカメラしか録画されない](#9)
 
 <a name="1"></a>
 ## Q. ExID とはなんですか？
@@ -205,8 +204,7 @@ if([LobiRec sharedInstance].micEnable){
 > モードを変更してください。その後、ゲームBGM再生させる必要があります。
 
 <a name="9"></a>
-## Q. 録画中画面が真っ暗になる
-## Q. 一部のカメラしか録画されない
+## Q. 録画中画面が真っ暗になる。 （又は） 一部のカメラしか録画されない。
 
 #### A. Unityから Assets/LobiSDK/Scripts/LobiRecCamera.cs を録画したい全てのカメラにアタッチしてください。
 
