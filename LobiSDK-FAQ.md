@@ -208,7 +208,7 @@ if([LobiRec sharedInstance].micEnable){
 
 #### A. Unityから Assets/LobiSDK/Scripts/LobiRecCamera.cs を録画したい全てのカメラにアタッチしてください。
 
-> **NOTE** 
+> **NOTE**   
 > 全ての Camera に LobiRecCamera.cs をアタッチする必要があります。
 > 通常は、シーンの開始時に LobiRec.cs の AutoRecord() メソッドで、シーン内のすべてのカメラに LobiRecCamera.cs がアタッチされます。
 > しかし、シーンの途中でカメラを追加した場合や、手動で1つのカメラだけにアタッチしている場合では、全てのカメラに LobiRecCamera.cs がアタッチされません。
