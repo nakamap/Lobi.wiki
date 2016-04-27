@@ -251,7 +251,7 @@ LobiRecBridge.PresentLobiPlay(string userExid, string category, bool letsplay, s
    - `LobiRecBridge.PresetnLobiPlay("", "", false, "{\"stage\":\"森\",\"boss\":\"ドラゴン\"}")`
 
 > **NOTE**   
-> PresetnLobiPlayメッソドの「string userExid」パラメータは、暗号化する以前のExId文字列です。   
+> PresetnLobiPlayメッソドの「string userExid」パラメータは、暗号化する前のExId文字列です。   
 
 
 <a name="h1-faq"></a>
