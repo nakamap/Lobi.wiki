@@ -1,6 +1,6 @@
 # Android Cocos2d-x Lobi Rec SDK 導入手順書
 
-![](images/modularize/rec-common09.png)  
+![](images/modularize/rec-common09.png)
 
 - [Cocos2d-x 導入準備](#1)
 - [Cocos2d-x への導入](#2)
@@ -16,7 +16,7 @@
 ***************************************************************
 
 RecSDK導入に関してお困りのことがありましたら、
-お気軽にお問い合わせください。  
+お気軽にお問い合わせください。
 すべてのメールに回答いたします。
 
 お問い合わせ先：[info@lobi.co](mailto:info@lobi.co?subject=Cocos2d%2dx%20LobiRecSDK%20for%20Android)
@@ -34,27 +34,27 @@ RecSDK導入に関してお困りのことがありましたら、
   **対応しない場合はユーザが録画機能を有効にできないように**してください。
 - 端末が録画機能に対応しているかのフラグは**保存せず**、
   常に`bool LobiAndroidRec::isSupported()`を用いて取得してください。
-- [動作確認端末の一覧](./Android-Cocos2dx-Support-Devices)  
+- [動作確認端末の一覧](./Android-Cocos2dx-Support-Devices)
 
 <a name="1"></a>
 
-## Cocos2d-x 導入準備  
+## Cocos2d-x 導入準備
 
-LobiRecSDKではAndroidアプリにゲーム実況録画機能を提供します。  
+LobiRecSDKではAndroidアプリにゲーム実況録画機能を提供します。
 
-- 対応OS: Android 4.1 またはそれ以降のバージョン  
+- 対応OS: Android 4.1 またはそれ以降のバージョン
 - 最小動作OS: Android 2.2（録画はできません）
 - 対応Cocos2dx : 2.2.x, 3.x
-- 動作確認端末 : [一覧](./Android-Cocos2dx-Support-Devices)  
-- 事前に用意いただくファイル・情報  
-    - LobiRecSDK  
-    - Client ID  
+- 動作確認端末 : [一覧](./Android-Cocos2dx-Support-Devices)
+- 事前に用意いただくファイル・情報
+    - LobiRecSDK
+    - Client ID
 
-### LobiRecSDK構成  
+### LobiRecSDK構成
 
 LobiRecSDKは[LobiSDK](https://github.com/kayac/Lobi)に含まれています。
 
-以下のファイル群で構成されています。  
+以下のファイル群で構成されています。
 
 #### Android ライブラリプロジェクト
 
@@ -76,16 +76,20 @@ Android/LobiRec/cocos2dx/cpp
 - `LobiRec/LobiAndroidRec.h`
 - `LobiInterface.cpp`
 - `LobiInterface.h`
+- `AudioEngine/AudioEngine-inl.cpp`
+- `AudioEngine/AudioEngine-inl.h`
+- `AudioEngine/LobiAudioEngine.cpp`
+- `AudioEngine/LobiAudioEngine.h`
 
 ### Client ID
 
-Lobi SDKを利用するには、クライアントIDを用意する必要があります。  
-クライアントIDは[開発者向けページ](http://developer.lobi.co)にて取得することができます。  
-詳しくは[Lobi SDK導入までのフロー](./Android-Introduction-LobiSDK)を参照してください。  
+Lobi SDKを利用するには、クライアントIDを用意する必要があります。
+クライアントIDは[開発者向けページ](http://developer.lobi.co)にて取得することができます。
+詳しくは[Lobi SDK導入までのフロー](./Android-Introduction-LobiSDK)を参照してください。
 
 <a name="2"></a>
 
-## Cocos2d-x への導入  
+## Cocos2d-x への導入
 
 - [Cocos2d-xライブラリプロジェクトのファイルを上書き](#2.1)
 - [Eclipseへのインポート](#2.2)
@@ -116,7 +120,7 @@ Lobi SDKを利用するには、クライアントIDを用意する必要があ�
 なお、上記の上書き作業を行ったCocos2d-x v2.2のライブラリプロジェクトは、以下に同梱されています。
 `Android/cocos2d-x/platform/android/java`
 
-> Cocos2d-x 3.6以降のAudioEngine, SimpleAudioEngineは対応作業中です。
+> Cocos2d-x 3.9以降のAudioEngine, SimpleAudioEngineは対応作業中です。
 
 <a name="2.2"></a>
 
@@ -140,11 +144,12 @@ Eclipseに以下の4プロジェクトをインポートしてください。
 参照先プロジェクトを選択してください。
 
 <a name="3"></a>
- 
+
 ## プログラムの実装 - Lobi SDK初期化処理
 
 - [LobiRecSDK用ファイルの追加](#3.1)
-- [AndroidManifest.xmlの修正](#3.2)
+- [SimpleAudioEngine、AudioEngineの音声に対応させる(Cocos2d-x 3.3以降)](#3.2)
+- [AndroidManifest.xmlの修正](#3.3)
 
 <a name="3.1"></a>
 
@@ -177,10 +182,10 @@ LOCAL_SRC_FILES := hellocpp/main.cpp \
 # LobiRecSDKで使用するために追加
 LOCAL_SRC_FILES += ../../Classes/LobiRec/LobiAndroidRec.cpp ../../Classes/LobiInterface.cpp
 
-LOCAL_C_INCLUDES := $(LOCAL_PATH)/../../Classes                   
+LOCAL_C_INCLUDES := $(LOCAL_PATH)/../../Classes
 
 LOCAL_WHOLE_STATIC_LIBRARIES := cocos2dx_static cocosdenshion_static
-            
+
 include $(BUILD_SHARED_LIBRARY)
 
 $(call import-module,CocosDenshion/android)
@@ -195,8 +200,40 @@ $(call import-module,cocos2dx)
 APP_ABI := armeabi armeabi-v7a x86
 ```
 
-
 <a name="3.2"></a>
+
+### SimpleAudioEngine、AudioEngine音声に対応させる(Cocos2d-x 3.3以降)
+
+Cocos2d-x 3.3以降の`SimpleAudioEngine`、`AudioEngine`による音声に対応する場合、
+`<COCOS2DX_PROJECT_ROOT>/cocos2d/cocos/audio/android`ディレクトリ内で、次を行ってください。
+
+- `LobiAudioEngine.cpp`
+- `LobiAudioEngine.h`
+
+の2ファイルを、`Android/LobiRec/cocos2dx/cpp/AudioEngine`内の同名ファイルで上書きしてください。
+
+`Android/LobiRec/cocos2dx/cpp/AudioEngine`内の以下の2ファイルを追加してください。
+
+- `AudioEngine/LobiAudioEngine.cpp`
+- `AudioEngine/LobiAudioEngine.h`
+
+また、`android.mk`内の`audioengine_static`モジュールの`LOCAL_SRC_FILES`に`LobiAueioEngine.cpp`を追加してください。
+
+```make
+...
+
+LOCAL_MODULE := audioengine_static
+
+LOCAL_MODULE_FILENAME := libaudioengine
+
+LOCAL_SRC_FILES := AudioEngine-inl.cpp \
+                   ../AudioEngine.cpp \
+                   LobiAudioEngine.cpp
+
+...
+```
+
+<a name="3.3"></a>
 
 ### AndroidManifest.xmlの修正
 
@@ -222,7 +259,7 @@ APP_ABI := armeabi armeabi-v7a x86
 
 録画機能がサポートされるかのチェックを行います。
 
-> **NOTE**  
+> **NOTE**
 > サポートされていない端末でも、リプレイ動画一覧画面を開くことができます。
 
 
@@ -230,38 +267,38 @@ APP_ABI := armeabi armeabi-v7a x86
 bool LobiAndroidRec::isSupported();
 ```
 
-録画機能をサポートするかどうかは、端末のスペックに依存します。  
-[対応状況](#1)  
+録画機能をサポートするかどうかは、端末のスペックに依存します。
+[対応状況](#1)
 
-本SDKは必要に応じて通信を行い、最新のサポート状況を反映します。  
+本SDKは必要に応じて通信を行い、最新のサポート状況を反映します。
 この反映処理はアプリ起動時に非同期で行われ、
 反映処理が終了するまでは、この関数は常に`false`を返します。
 
 
 ### 録画開始処理
 
-ゲーム録画は任意のタイミングで行えます。録画の開始をする場合は`LobiAndroidRec::startCapturing()`を呼びます。  
-録画開始までに以下の録画設定を行うことができます。  
+ゲーム録画は任意のタイミングで行えます。録画の開始をする場合は`LobiAndroidRec::startCapturing()`を呼びます。
+録画開始までに以下の録画設定を行うことができます。
 
-- `LobiAndroidRec::setMicEnable(bool enabled)`  
-録画中のマイク入力可否を設定します。  
-- `LobiAndroidRec::setMicVolume(double volume)`  
-録画中のマイク入力ボリュームの大きさを設定します。(0.0以上。推奨2.0程度)  
-- `LobiAndroidRec::setGameSoundVolume(double volume)`  
-録画中のゲームボリュームの大きさを設定します。(0.0 - 1.0)  
-- `LobiAndroidRec::setCapturePerFrame(int frames)`  
-何フレームに1回キャプチャするかを設定します。より大きな値にすることで録画処理の負荷が小さくなります。 
-- `LobiAndroidRec::setLiveWipeStatus(LobiAndroidRec::LiveWipeStatus status)`  
+- `LobiAndroidRec::setMicEnable(bool enabled)`
+録画中のマイク入力可否を設定します。
+- `LobiAndroidRec::setMicVolume(double volume)`
+録画中のマイク入力ボリュームの大きさを設定します。(0.0以上。推奨2.0程度)
+- `LobiAndroidRec::setGameSoundVolume(double volume)`
+録画中のゲームボリュームの大きさを設定します。(0.0 - 1.0)
+- `LobiAndroidRec::setCapturePerFrame(int frames)`
+何フレームに1回キャプチャするかを設定します。より大きな値にすることで録画処理の負荷が小さくなります。
+- `LobiAndroidRec::setLiveWipeStatus(LobiAndroidRec::LiveWipeStatus status)`
 録画中に表示するワイプの状態を設定します。
-- `LobiAndroidRec::setWipePosition(int x, int y)`  
+- `LobiAndroidRec::setWipePosition(int x, int y)`
 録画中に表示するワイプの位置を指定します。
-- `LobiAndroidRec::setWipeSquareSize(int wipeSize)`  
+- `LobiAndroidRec::setWipeSquareSize(int wipeSize)`
 録画中に表示するワイプの大きさを指定します。
 
-なお、上記以外のiOS版に実装されている機能は、現在Android版ではサポートされません。  
+なお、上記以外のiOS版に実装されている機能は、現在Android版ではサポートされません。
 
-ゲーム開始処理の実装例は`LobiInterface::recStart()`にあります。  
-用途に応じて書き換えてご利用ください。  
+ゲーム開始処理の実装例は`LobiInterface::recStart()`にあります。
+用途に応じて書き換えてご利用ください。
 
 **組み込み例** ：
 
@@ -276,7 +313,7 @@ LobiInterface::recStart();
 
 ### 録画終了処理
 
-録画の終了をする場合は`LobiAndroidRec::stopCapturing()`を呼びます。  
+録画の終了をする場合は`LobiAndroidRec::stopCapturing()`を呼びます。
 
 **組み込み例** ：
 
@@ -329,10 +366,10 @@ LobiInterface::presentLobiPlay();
 
 ### 通知のハンドリング
 
-LobiRecSDKでは以下のイベント発生時に`Broadcast Intent`の送信を行います。  
-適宜通知を受け取った際に処理してください。  
+LobiRecSDKでは以下のイベント発生時に`Broadcast Intent`の送信を行います。
+適宜通知を受け取った際に処理してください。
 
-- `com.kayac.lobi.libnakamap.rec.LobiRec.ACTION_MOVIE_CREATED`  
+- `com.kayac.lobi.libnakamap.rec.LobiRec.ACTION_MOVIE_CREATED`
 プレイ動画情報をサーバにPOSTした際に、Extraに`com.kayac.lobi.libnakamap.rec.LobiRec.EXTRA_MOVIE_CREATED_URL`をキーとした、投稿動画情報を格納して通知する通知名称です。動画情報は以下のようなjson形式です。
 
 ```json
@@ -342,16 +379,16 @@ LobiRecSDKでは以下のイベント発生時に`Broadcast Intent`の送信を�
 }
 ```
 
-- `com.kayac.lobi.libnakamap.rec.LobiRec.ACTION_MOVIE_CREATED_ERROR`  
-プレイ動画情報をサーバにPOST中にエラーが発生した際に通知する通知名称です。  
+- `com.kayac.lobi.libnakamap.rec.LobiRec.ACTION_MOVIE_CREATED_ERROR`
+プレイ動画情報をサーバにPOST中にエラーが発生した際に通知する通知名称です。
 
-- `com.kayac.lobi.libnakamap.rec.LobiRec.ACTION_MOVIE_UPLOADED`  
-プレイ動画ファイルをサーバにPOSTした際に通知する通知名称です。  
+- `com.kayac.lobi.libnakamap.rec.LobiRec.ACTION_MOVIE_UPLOADED`
+プレイ動画ファイルをサーバにPOSTした際に通知する通知名称です。
 
-- `com.kayac.lobi.libnakamap.rec.LobiRec.ACTION_MOVIE_UPLOADED_ERROR`  
-プレイ動画ファイルをサーバにPOST中にエラーが発生した際に通知する通知名称です。  
+- `com.kayac.lobi.libnakamap.rec.LobiRec.ACTION_MOVIE_UPLOADED_ERROR`
+プレイ動画ファイルをサーバにPOST中にエラーが発生した際に通知する通知名称です。
 
-- `com.kayac.lobi.libnakamap.rec.LobiRec.ACTION_FINISH_POST_VIDEO_ACTIVITY`  
+- `com.kayac.lobi.libnakamap.rec.LobiRec.ACTION_FINISH_POST_VIDEO_ACTIVITY`
 プレイ動画シェア画面(`com.kayac.lobi.sdk.rec.activity.RecPostVideoActivity`)を閉じた際に,`EXTRA_FINISH_POST_VIDEO_ACTIVITY_TRY_POST`に投稿画面の状態・投稿を試みたかの情報を格納して通知する通知名称です。以下のようなjson形式で格納されます。
 
 ```
@@ -406,7 +443,7 @@ apkを作成しようとした際に以下のエラーが発生する
 [xxxx-xx-xx xx:xx:xx - xxxxxxxxxx] Conversion to Dalvik format failed: Unable to execute dex: Multiple dex files define Landroid/support/v4/accessibilityservice/AccessibilityServiceInfoCompat$AccessibilityServiceInfoVersionImpl;
 ```
 
-`android-support-v4.jar`が重複しています。  
+`android-support-v4.jar`が重複しています。
 `Android/LobiCore/libs/android-support-v4.jar`を削除後、再度apkを作成してください
 
 ビルド後にLobiRec関連のActivityへ遷移すると強制終了する場合は、重複していた`android-support-v4.jar`が古いことが考えられます。
@@ -453,13 +490,13 @@ Ranking機能を用いない場合、 `LobiRanking` は不要ですのでEclipse
 
 ワイプ機能は次のようにして切り替えられます。
 
-* `LobiAndroidRec::setLiveWipeStatus(LobiAndroidRec::LIVE_WIPE_STATUS_NONE);`  
+* `LobiAndroidRec::setLiveWipeStatus(LobiAndroidRec::LIVE_WIPE_STATUS_NONE);`
 ワイプを無効にする。
 
-* `LobiAndroidRec::setLiveWipeStatus(LobiAndroidRec::LIVE_WIPE_STATUS_IN_CAMERA);`  
+* `LobiAndroidRec::setLiveWipeStatus(LobiAndroidRec::LIVE_WIPE_STATUS_IN_CAMERA);`
 フロントカメラの映像を表示するワイプを有効にする。
 
-* `LobiAndroidRec::setLiveWipeStatus(LobiAndroidRec::LIVE_WIPE_STATUS_ICON);`  
+* `LobiAndroidRec::setLiveWipeStatus(LobiAndroidRec::LIVE_WIPE_STATUS_ICON);`
 Rec SDKのユーザーのアイコンを表示するワイプを有効にする。
 
 フロントカメラを用いたワイプ機能がサポートされており(`LobiAndroidRec::isFaceCaptureSupported()`が`true`)、カメラ映像を使用したワイプを有効にしているにも関わらず、アイコンのワイプが表示される場合、アプリがフロントカメラの取得に失敗していることが考えられます。
