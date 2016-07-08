@@ -23,24 +23,3 @@ LobiSDKをiOS9SDKで動作させる方法です。
 `Info.plist`の`LSApplicationQueriesSchemes`に`line` を追記して下さい。
 
 ※ LINEへのシェアに必要な設定となります
-
-#### App Transport Security の例外設定
-
-ATSを有効にしている場合、ATS の条件を下げる設定を`Info.plist`に記載して下さい。
-
-```
-<key>NSAppTransportSecurity</key>
-<dict>
-    <key>NSExceptionDomains</key>
-    <dict>
-        <key>cloudfront.net</key>
-        <dict>
-            <key>NSExceptionRequiresForwardSecrecy</key>
-            <false/>
-            <key>NSIncludesSubdomains</key>
-            <true/>
-        </dict>
-    </dict>
-</dict>
-```
-※動画の再生に必要な設定となります
