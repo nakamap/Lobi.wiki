@@ -23,17 +23,17 @@ iOS9以降でLobiアプリを起動するために、
 `Info.plist`の`LSApplicationQueriesSchemes`に`lobi` を追記して下さい。
 
 ### Android: ゲームを起動するためのスキーム(ゲームにもどるボタンの有効化)
- 
-ゲームにもどるボタンを有効化するために、バックスキームを実装し<ゲームを起動するためのスキーム>をパラメータとして追加していただきます。
-※こちらの機能はAndroidのみ対応が必要となります（iOSに関しては、ステータスバーの「前のアプリに戻るボタン」の使用を想定しております）
+~~ゲームにもどるボタンを有効化するために、バックスキームを実装し<ゲームを起動するためのスキーム>をパラメータとして追加していただきます。
+※こちらの機能はAndroidのみ対応が必要となります（iOSに関しては、ステータスバーの「前のアプリに戻るボタン」の使用を想定しております）~~  
 
-パラメータは
- 
-```
-backScheme=<ゲームを起動するためのスキーム>
-ex) backScheme=hogehoge:
-backSchemeには「:」の付与を忘れないように注意してください
-```
+~~パラメータは~~   
+~~backScheme=<ゲームを起動するためのスキーム>~~  
+~~ex) backScheme=hogehoge:~~  
+~~backSchemeには「:」の付与を忘れないように注意してください~~  
+  
+
+※Androidに関しても、Backキーの使用を想定しており、バックスキームは2016年現在は非推奨とさせていただいております。Androidの場合、Lobiアプリ起動のための lobi:// スキームを利用するのに必要な特別な設定はありません。
+
  
 #### iOSの実装サンプル
  
@@ -74,10 +74,10 @@ public static void openOfficialCommunity(Context context) {
     final String uri;
     if (launchIntent == null) {
         // Lobi is not installed
-       uri = String.format("https://web.lobi.co/special/community-lp/%s?backScheme=<ゲームを起動するためのスキーム>", LOBI_GAMEPAGE_ID);
+       uri = String.format("https://web.lobi.co/special/community-lp/%s", LOBI_GAMEPAGE_ID);
     } else {
         // Lobi is installed
-       uri = String.format("lobi://game_community?gameId=%s&backScheme=<ゲームを起動するためのスキーム>", LOBI_GAMEPAGE_ID);
+       uri = String.format("lobi://game_community?gameId=%s", LOBI_GAMEPAGE_ID);
     }
     context.startActivity(new Intent(
             Intent.ACTION_VIEW, 
