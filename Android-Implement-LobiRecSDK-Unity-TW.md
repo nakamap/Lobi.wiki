@@ -56,7 +56,7 @@ LobiRecSDK可提供Android應用程式遊戲實況錄影功能。
 
 - 支援OS：Android 4.1以上版本 
 - 基本系統需求：Android 2.2（不支援錄影）
-- 建議Unity版本：4.3, 4.5, 4.7, 5.0, 5.1, 5.2, 5.3
+- 建議Unity版本：4.3, 4.5, 4.7, 5.0, 5.1, 5.2, 5.3, 5.4
 - 支援Recording SDK的裝置：[一覽](./Android-Unity-Support-Devices-TW)  
 - 需事先準備的檔案與資料
     - Lobi.unitypackage

@@ -120,8 +120,6 @@ Lobi SDKを利用するには、クライアントIDを用意する必要があ�
 なお、上記の上書き作業を行ったCocos2d-x v2.2のライブラリプロジェクトは、以下に同梱されています。
 `Android/cocos2d-x/platform/android/java`
 
-> Cocos2d-x 3.9以降のAudioEngine, SimpleAudioEngineは対応作業中です。
-
 <a name="2.2"></a>
 
 ### Eclipseへのインポート

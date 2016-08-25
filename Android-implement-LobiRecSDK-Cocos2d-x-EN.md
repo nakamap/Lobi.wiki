@@ -115,8 +115,6 @@ to new files which is being restored as the same file name at
 The overwritten Cocos2d-x v2.2 library project will be restored at below.
 `Android/cocos2d-x/platform/android/java`
 
-> We are now keeping up with AudioEngine and SimpleAudioEngine of Cocos2d-x 3.6 or later.
-
 <a name="2.2"></a>
 
 ### Import to Eclipse
