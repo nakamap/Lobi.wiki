@@ -37,8 +37,7 @@ NSPhotoLibraryUsageDescription="We use your photos to set profile image";
 <string>音声を録音するため、マイクを利用します。このメッセージは1回のみ表示されます。</string>
 ```
 
-- 実況用にマイクを有効にした場合は、マイクUsageDescription追加は必須です。   
-（RecのmicEnable）
+- 実況用にマイクを有効(micEnable)の場合は、マイクUsageDescription追加は必須です。   
 - 上記の設定がない状態で、Xcode8でビルドしたアプリをiOS10で実行すると、   
 録画開始時に**クラッシュ**します。
 - UsageDescription文字列はInfoPlist.stringでローカライズ対応ができます。
