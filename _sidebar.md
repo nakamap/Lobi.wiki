@@ -21,6 +21,7 @@
  - [よくある質問](./LobiSDK-FAQ)  
    - [LobiSDKのアカウントについて](./About-LobiAccount)
    - [iOS9対応について](./LobiSDK-iOS9)
+   - [iOS10対応について](./LobiSDK-iOS10)
 
 ***
 
