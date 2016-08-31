@@ -12,10 +12,8 @@ LobiSDKをiOS10SDKで動作させる方法です。
 <key>NSPhotoLibraryUsageDescription</key>
 <string>画像投稿又はプロフィールの画像設定に使用するため、写真を利用します。このメッセージは1回のみ表示されます。</string>
 ```
-##### 上記の設定がない状態で、Xcode8でビルドしたアプリをiOS10で実行すると、
-アプリのカメラ・写真利用時にクラッシュします。
-##### カメラと写真の利用に関するUsageDescription文字列は、
-InfoPlist.stringでローカライズ対応ができます。
+> 上記の設定がない状態で、Xcode8でビルドしたアプリをiOS10で実行すると、アプリのカメラ・写真利用時にクラッシュします。
+> カメラと写真の利用に関するUsageDescription文字列は、InfoPlist.stringでローカライズ対応ができます。
 
 ######（例） XcodeプロジェクトのInfo.plistに写真利用のUsageDescriptionを設定した例
 ```
@@ -36,9 +34,7 @@ NSPhotoLibraryUsageDescription="We use your photos to set profile image";
 <key>NSMicrophoneUsageDescription</key>
 <string>ゲーム録画時に音声も録音するため、マイクを利用します。このメッセージは1回のみ表示されます。</string>
 ```
-###### 実況用にマイクを有効にした場合は、
-マイクUsageDescription追加は必須です。（RecのmicEnable）
-###### 上記の設定がない状態で、Xcode8でビルドしたアプリをiOS10で実行すると、
-録画開始時にクラッシュします。
-###### マイクの利用に関するUsageDescription文字列は、
-InfoPlist.stringでローカライズ対応ができます。
+
+> 実況用にマイクを有効にした場合は、マイクUsageDescription追加は必須です。（RecのmicEnable）
+> 上記の設定がない状態で、Xcode8でビルドしたアプリをiOS10で実行すると、録画開始時にクラッシュします。
+> マイクの利用に関するUsageDescription文字列は、InfoPlist.stringでローカライズ対応ができます。
