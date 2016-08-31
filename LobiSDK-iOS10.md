@@ -4,8 +4,8 @@ LobiSDKをiOS10SDKで動作させる方法です。
 
 ## 全SDK共通
 
-#### Info.plist へカメラ・写真利用に関するUsageDescriptionを追加
-（例） XcodeプロジェクトのInfo.plistにカメラ・写真利用のUsageDescriptionを設定する場合
+### Info.plist へカメラ・写真利用に関するUsageDescriptionを追加
+#### （例） XcodeプロジェクトのInfo.plistにカメラ・写真利用のUsageDescriptionを設定する場合
 ```
 	<key>NSCameraUsageDescription</key>
 	<string>プロフィールの画像設定に使用するため、カメラを利用します。このメッセージは1回のみ表示されます。</string>
@@ -15,7 +15,7 @@ LobiSDKをiOS10SDKで動作させる方法です。
 - 注意 ： Xcode8でビルドしたアプリをiOS10で実行すると、アプリのカメラ・写真利用時にクラッシュします。
 - 参考 ： カメラと写真の利用に関するUsageDescription文字列は、InfoPlist.stringでローカライズ対応ができます。
 
-（例） XcodeプロジェクトのInfo.plistに写真利用のUsageDescriptionを設定した例
+#### （例） XcodeプロジェクトのInfo.plistに写真利用のUsageDescriptionを設定した例
 ```
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>画像投稿又はプロフィールの画像設定に使用するため、写真を利用します。</string>
@@ -28,8 +28,8 @@ LobiSDKをiOS10SDKで動作させる方法です。
 
 ## LobiRec
 
-#### Recの場合は Info.plist へマイク利用に関してUsageDescriptionも追加
-（例） XcodeプロジェクトのInfo.plistにマイク利用のUsageDescriptionを設定する場合
+### Recの場合は Info.plist へマイク利用に関してUsageDescriptionも追加
+#### （例） XcodeプロジェクトのInfo.plistにマイク利用のUsageDescriptionを設定する場合
 ```
 	<key>NSMicrophoneUsageDescription</key>
 	<string>ゲーム録画時に音声も録音するため、マイクを利用します。このメッセージは1回のみ表示されます。</string>
