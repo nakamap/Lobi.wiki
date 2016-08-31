@@ -32,9 +32,9 @@ NSPhotoLibraryUsageDescription="We use your photos to set profile image";
 ######（例） XcodeプロジェクトのInfo.plistにマイク利用のUsageDescriptionを設定する場合
 ```
 <key>NSMicrophoneUsageDescription</key>
-<string>ゲーム録画時に音声も録音するため、マイクを利用します。このメッセージは1回のみ表示されます。</string>
+<string>音声を録音するため、マイクを利用します。このメッセージは1回のみ表示されます。</string>
 ```
 
 + 実況用にマイクを有効にした場合は、マイクUsageDescription追加は必須です。（RecのmicEnable）
 + 上記の設定がない状態で、Xcode8でビルドしたアプリをiOS10で実行すると、録画開始時にクラッシュします。
-+ マイクの利用に関するUsageDescription文字列は、InfoPlist.stringでローカライズ対応ができます。
++ <font size="2">マイクの利用に関するUsageDescription文字列は、InfoPlist.stringでローカライズ対応ができます。</font>
