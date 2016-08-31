@@ -7,17 +7,26 @@ LobiSDKをiOS10SDKで動作させる方法です。
 #### Info.plist へカメラ・写真利用に関するUsageDescriptionを追加
 
 	<key>NSCameraUsageDescription</key>
-	<string>カメラの利用に関する案内（InfoPlist.stringで言語別対応可能）</string>
+	<string>プロフィールの画像設定に使用するため、カメラを利用します。</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>写真利用に関する案内（InfoPlist.stringで言語別対応可能）</string>
+	<string>画像投稿又はプロフィールの画像設定に使用するため、写真を利用します。</string>
 
-上記を設定しない場合は、アプリのカメラ・写真利用時にクラッシュします。
+- Xcode8でビルドしたアプリが上記を設定しない場合、アプリのカメラ・写真利用時にクラッシュします。
+- カメラと写真の利用に関するUsageDescription文字列は、InfoPlist.stringでローカライズ対応ができます。
+
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>画像投稿又はプロフィールの画像設定に使用するため、写真を利用します。</string>
+
+	/* Localized versions of Info.plist keys : eg. English */
+	NSPhotoLibraryUsageDescription="We use your photos to set profile image";
 
 ## LobiRec
 
 #### Recの場合は Info.plist へマイク利用に関してUsageDescriptionも追加
 
 	<key>NSMicrophoneUsageDescription</key>
-	<string>マイクの利用に関する案内（InfoPlist.stringで言語別対応可能）</string>
+	<string>ゲーム録画時に音声も録音するため、マイクを利用します。</string>
 	
-上記を設定しない場合は、アプリのマイク利用時にクラッシュします。（録画開始時）
+- Xcode8でビルドしたアプリが上記を設定しない場合、録画開始時にクラッシュします。
+- RecのmicEnable機能を利用して、録画中のマイク入力可否を設定できます。参考：http://kayac.github.io/Lobi/iOS/LobiSDK/LobiReference/Classes/LobiRec.html#//api/name/micEnable
+- マイクの利用に関するUsageDescription文字列は、InfoPlist.stringでローカライズ対応ができます。
