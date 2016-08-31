@@ -7,9 +7,9 @@ LobiSDKをiOS10SDKで動作させる方法です。
 #### Info.plist へカメラ・写真利用に関するUsageDescriptionを追加
 ```
 	<key>NSCameraUsageDescription</key>
-	<string>プロフィールの画像設定に使用するため、カメラを利用します。</string>
+	<string>プロフィールの画像設定に使用するため、カメラを利用します。このメッセージは1回のみ表示されます。</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>画像投稿又はプロフィールの画像設定に使用するため、写真を利用します。</string>
+	<string>画像投稿又はプロフィールの画像設定に使用するため、写真を利用します。このメッセージは1回のみ表示されます。</string>
 ```
 - 注意 ： Xcode8でビルドしたアプリをiOS10で実行すると、アプリのカメラ・写真利用時にクラッシュします。
 - 参考 ： カメラと写真の利用に関するUsageDescription文字列は、InfoPlist.stringでローカライズ対応ができます。
@@ -27,7 +27,7 @@ LobiSDKをiOS10SDKで動作させる方法です。
 #### Recの場合は Info.plist へマイク利用に関してUsageDescriptionも追加
 
 	<key>NSMicrophoneUsageDescription</key>
-	<string>ゲーム録画時に音声も録音するため、マイクを利用します。</string>
+	<string>ゲーム録画時に音声も録音するため、マイクを利用します。このメッセージは1回のみ表示されます。</string>
 	
 - 注意 ： Xcode8でビルドしたアプリをiOS10で実行すると、録画開始時にクラッシュします。
 - 参考 ： RecのmicEnable機能を利用して、録画中のマイク入力可否を設定できます。
