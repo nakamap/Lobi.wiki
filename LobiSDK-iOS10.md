@@ -17,7 +17,6 @@ LobiSDKをiOS10SDKで動作させる方法です。
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>画像投稿又はプロフィールの画像設定に使用するため、写真を利用します。</string>
 ```
-***
 ```
 	/* Localized versions of Info.plist keys : eg. English */
 	NSPhotoLibraryUsageDescription="We use your photos to set profile image";
