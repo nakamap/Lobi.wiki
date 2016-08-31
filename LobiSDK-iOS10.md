@@ -30,7 +30,7 @@ NSPhotoLibraryUsageDescription="We use your photos to set profile image";
 
 ## LobiRec
 
-### Recの場合は Info.plist へマイク利用に関してUsageDescriptionも追加
+#### Recの場合は Info.plist へマイク利用に関してUsageDescriptionを追加
 ######（例） XcodeプロジェクトのInfo.plistにマイク利用のUsageDescriptionを設定する場合
 ```
 <key>NSMicrophoneUsageDescription</key>
