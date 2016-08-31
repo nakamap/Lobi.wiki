@@ -14,6 +14,7 @@ LobiSDKをiOS10SDKで動作させる方法です。
 ```
 - 注意 ： Xcode8でビルドしたアプリをiOS10で実行すると、アプリのカメラ・写真利用時にクラッシュします。
 - 参考 ： カメラと写真の利用に関するUsageDescription文字列は、InfoPlist.stringでローカライズ対応ができます。
+
 例）
 ```
 	<key>NSPhotoLibraryUsageDescription</key>
