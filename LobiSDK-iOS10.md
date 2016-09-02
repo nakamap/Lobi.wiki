@@ -8,9 +8,9 @@ LobiSDKをiOS10SDKで動作させる方法です。
 ######（例） XcodeプロジェクトのInfo.plistにカメラ・写真利用のUsageDescriptionを設定する場合
 ```
 <key>NSCameraUsageDescription</key>
-<string>プロフィールの画像設定に使用するため、カメラを利用します。このメッセージは1回のみ表示されます。</string>
+<string>プロフィールの画像設定に使用するため、カメラを利用します。</string>
 <key>NSPhotoLibraryUsageDescription</key>
-<string>画像投稿又はプロフィールの画像設定に使用するため、写真を利用します。このメッセージは1回のみ表示されます。</string>
+<string>画像投稿又はプロフィールの画像設定に使用するため、写真を利用します。</string>
 ```
 
 - 上記の設定がない状態で、Xcode8でビルドしたアプリをiOS10で実行すると、   
@@ -34,9 +34,9 @@ NSPhotoLibraryUsageDescription="We use your photos to set profile image";
 ######（例） XcodeプロジェクトのInfo.plistにマイク利用のUsageDescriptionを設定する場合
 ```
 <key>NSMicrophoneUsageDescription</key>
-<string>音声を録音するため、マイクを利用します。このメッセージは1回のみ表示されます。</string>
+<string>音声を録音するため、マイクを利用します。</string>
 <key>NSCameraUsageDescription</key>
-<string>実況用ワイプのため、カメラを利用します。このメッセージは1回のみ表示されます。</string>
+<string>実況用ワイプのため、カメラを利用します。</string>
 ```
 
 - 実況用にマイク機能が有効(micEnableがtrue)の場合、マイクUsageDescription追加は必須です。   
