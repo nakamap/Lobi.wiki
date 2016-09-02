@@ -39,7 +39,7 @@ NSPhotoLibraryUsageDescription="We use your photos to set profile image";
 <string>実況用ワイプのため、カメラを利用します。このメッセージは1回のみ表示されます。</string>
 ```
 
-- 実況用にマイク機能が有効(micEnable)の場合、マイクUsageDescription追加は必須です。   
+- 実況用にマイク機能が有効(micEnableがtrue)の場合、マイクUsageDescription追加は必須です。   
 - 実況用にワイプ機能が有効(hideFaceOnPreviewがfalse)の場合、カメラUsageDescription追加は必須です。   
 - 上記の設定がない状態で、Xcode8でビルドしたアプリをiOS10で実行すると、   
 録画開始時に**クラッシュ**します。（注意！）
