@@ -15,7 +15,8 @@ LobiSDKをiOS10SDKで動作させる方法です。
 
 - 上記の設定がない状態で、Xcode8でビルドしたアプリをiOS10で実行すると、   
 アプリのカメラ・写真利用時に**クラッシュ**します。（注意！）
-- UsageDescription文字列はInfoPlist.stringで多国語対応ができます。この場合はInfo.plistのUserDescriptionより優先されます。
+- UsageDescription文字列はInfoPlist.stringで多国語対応ができます。
+この場合はInfo.plistのUserDescriptionより優先されます。
 
 ######（例） XcodeプロジェクトのInfo.plistに写真利用のUsageDescriptionを設定した例
 ```
@@ -43,5 +44,6 @@ NSPhotoLibraryUsageDescription="We use your photos to set profile image";
 - 実況用にワイプ機能が有効(hideFaceOnPreviewがfalse)の場合、カメラUsageDescription追加は必須です。   
 - 上記の設定がない状態で、Xcode8でビルドしたアプリをiOS10で実行すると、   
 録画開始時に**クラッシュ**します。（注意！）
-- UsageDescription文字列はInfoPlist.stringで多国語対応ができます。この場合はInfo.plistのUserDescriptionより優先されます。
+- UsageDescription文字列はInfoPlist.stringで多国語対応ができます。
+この場合はInfo.plistのUserDescriptionより優先されます。
 
