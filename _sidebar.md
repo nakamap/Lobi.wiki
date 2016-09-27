@@ -22,6 +22,7 @@
    - [LobiSDKのアカウントについて](./About-LobiAccount)
    - [iOS9対応について](./LobiSDK-iOS9)
    - [iOS10対応について](./LobiSDK-iOS10)
+   - [Unity5対応について](./LobiSDK-Unity5)
 
 ***
 
