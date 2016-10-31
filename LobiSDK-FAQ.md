@@ -119,6 +119,8 @@ Xcode 上で `LobiCore.framework` ファイル内の `LobiCore.h` ファイル�
 #### A. 必要なbundleファイルがXcodeプロジェクトに設定されていない可能性があります
 Xcode プロジェクトに各 Lobi SDK の bundle ファイルを追加してください。また、Copy Bundle Resources に bundle ファイルを追加してください。
 
+Unity5.4以降の場合、デフォルトでは bundle ファイルが iOS のビルド対象に設定されておりません。Unity Editor の Inspector 上でbundle ファイルを iOS のビルド対象に設定してください。
+
 <a name="3"></a>
 ## Q. Lobi SDK の API を呼び出すと「Terminating app due to uncaught exception 'NSInvalidArgumentException', reason: '-[__NSPlaceholderDictionary initWithObjects:forKeys:count:]: attempt to insert nil object from objects[3]'」エラーが発生します
 #### A. Lobi SDK 初期化時のパラメーターが不正な可能性があります
