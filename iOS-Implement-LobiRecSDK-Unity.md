@@ -76,7 +76,9 @@ LobiSDKとUnityプログラムとの連携を行うためのファイルが格�
 - Plugins/iOS/LobiCoreBridge.h
 - Plugins/iOS/LobiCoreBridge.m
 - Plugins/iOS/LobiCoreAPIBridge.m
+- Plugins/iOS/LobiRecBridge.h
 - Plugins/iOS/LobiRecBridge.m
+- Plugins/iOS/LobiUnityAppContoroller.m
 - Scripts/LobiCoreBridge.cs
 - Scripts/LobiCoreAPIBridge.cs
 - Scripts/LobiRecBridge.cs
