@@ -5,13 +5,15 @@
 - [Cocos2d-x 導入準備](#1)
 - [Cocos2d-x への導入](#2)
 - [プログラムの実装 - Lobi SDK初期化処理](#3)
-- [プログラムの実装 - 録画開始/終了](#4)
-- [プログラムの実装 - プレイ動画シェア画面](#5)
-- [プログラムの実装 - リプレイ動画一覧画面](#6)
-- [プログラムの実装 - 通知のハンドリング](#7)
-- [プログラムの実装 - カテゴリについて](#8)
-- [プログラムの実装 - メタ情報について](#9)
-- [FAQ](#10)
+- [プログラムの実装 - 録画準備処理(Android 7.0以上に対応する場合)](#4)
+- [プログラムの実装 - 録画開始/終了](#5)
+- [プログラムの実装 - LobiRecorderサービスを終了する(Android 7.0以上に対応する場合)](#6)
+- [プログラムの実装 - プレイ動画シェア画面](#7)
+- [プログラムの実装 - リプレイ動画一覧画面](#8)
+- [プログラムの実装 - 通知のハンドリング](#9)
+- [プログラムの実装 - カテゴリについて](#10)
+- [プログラムの実装 - メタ情報について](#11)
+- [FAQ](#12)
 
 ***************************************************************
 
@@ -35,6 +37,13 @@ RecSDK導入に関してお困りのことがありましたら、
 - 端末が録画機能に対応しているかのフラグは**保存せず**、
   常に`bool LobiAndroidRec::isSupported()`を用いて取得してください。
 - [動作確認端末の一覧](./Android-Cocos2dx-Support-Devices)
+- Android 7.0以上の端末での録画には、バージョン8.9.2以上のLobiアプリに含まれる録画機能サービス(以下、**LobiRecorderサービス**と呼びます)を使用します。
+  - LobiRecorderサービスを使用するためには、ゲーム中に別途処理を追加する必要があります。
+  - LobiRecorderサービスは、Android 7.0以上のすべての端末に対応しています。
+  - LobiRecorderサービスによる録画では、Android 7.0未満で使用される録画機能と以下の点で異なります。ご了承ください。
+    - ゲーム映像でなく、端末の画面の映像を録画します(ステータスバーや通知、コントロールボタンが映像に含まれるようになります)。
+    - マイク音声も必ず録音されます。
+    - ワイプ機能には対応していません。
 
 <a name="1"></a>
 
@@ -244,6 +253,7 @@ LOCAL_SRC_FILES := AudioEngine-inl.cpp \
 ## プログラムの実装 - 録画処理
 
 - 録画機能のサポートチェック処理
+- 録画準備処理(Android 7.0以上に対応する場合)
 - 録画開始処理
 - 録画終了処理
 - 状態の取得
@@ -256,6 +266,7 @@ LOCAL_SRC_FILES := AudioEngine-inl.cpp \
 ### 録画機能のサポートチェック処理
 
 録画機能がサポートされるかのチェックを行います。
+Android 7.0以上の端末では、LobiRecorderサービスを含むLobiアプリが端末にインストールされているかをチェックします。
 
 > **NOTE**
 > サポートされていない端末でも、リプレイ動画一覧画面を開くことができます。
@@ -265,18 +276,55 @@ LOCAL_SRC_FILES := AudioEngine-inl.cpp \
 bool LobiAndroidRec::isSupported();
 ```
 
-録画機能をサポートするかどうかは、端末のスペックに依存します。
+Android 7.0未満の端末では、録画機能をサポートするかどうかは端末のスペックに依存します。
 [対応状況](#1)
 
 本SDKは必要に応じて通信を行い、最新のサポート状況を反映します。
 この反映処理はアプリ起動時に非同期で行われ、
 反映処理が終了するまでは、この関数は常に`false`を返します。
 
+### 録画準備処理(Android 7.0以上に対応する場合)
+
+Android 7.0以上の端末での録画は、Lobiアプリに含まれるLobiRecorderサービスを用います。
+LobiRecorderサービスを使用するには、録画開始前に以下のコードを呼ぶ必要があります。
+
+```cpp
+void LobiAndroidRec::prepare()
+```
+
+このメソッドにより、Lobiアプリの録画準備画面が開き、以下を行います。
+
+- 録画に必要な端末のパーミッション(`WRITE_EXTERNAL_STORAGE`、`RECORD_AUDIO`)の取得要求
+- 録画に必要なAndroid osの画面キャプチャー機能の使用の要求
+
+上記2点の処理が成功した場合、
+
+```cpp
+void LobiAndroidRec::isPrepareRecording()
+```
+
+が`true`を返すようになり、録画処理が可能になります。
+
+この録画処理が可能な状態は、
+- アプリが終了する
+- `LobiAndroidRec::reset()`を呼ぶ
+- 録画処理でエラーが発生する
+
+などが起こると終了します。
+
+そのため以下のように、録画開始前には録画準備が完了している状態か判定し、
+まだ準備が完了していないときは録画準備画面を開くようにしてください。
+
+```cpp
+if (!LobiAndroidRec::isPrepareRecording()) {
+    LobiAndroidRec::prepare();
+}
+```
 
 ### 録画開始処理
 
 ゲーム録画は任意のタイミングで行えます。録画の開始をする場合は`LobiAndroidRec::startCapturing()`を呼びます。
-録画開始までに以下の録画設定を行うことができます。
+録画開始までに以下の録画設定を行うことができます(Android 7.0以上では対応していません)。
 
 - `LobiAndroidRec::setMicEnable(bool enabled)`
 録画中のマイク入力可否を設定します。
@@ -327,6 +375,18 @@ LobiInterface::recStop();
 
 - `bool LobiAndroidRec::hasMovie()` 未送信の録画ファイルがあるかどうかを返します。
 - `bool LobiAndroidRec::isCapturing()` 録画中かどうかを返します。
+
+### LobiRecorderサービスを終了する(Android 7.0以上に対応する場合)
+録画を頻繁に行わない場合、録画終了後に以下のメソッドを使用し、LobiRecorderサービスをリセットしてください。
+
+```cpp
+void LobiAndroidRec::reset()
+```
+
+`LobiAndroidRec::prepare()`を行うことで、再び録画処理が可能になります。
+また、動画投稿は`reset()`後でも可能です。
+
+`reset()`により、Android osの画面キャプチャー機能の解放や、LobiRecorderサービスの終了を行います。
 
 <a name="5"></a>
 
@@ -498,3 +558,36 @@ Ranking機能を用いない場合、 `LobiRanking` は不要ですのでEclipse
 Rec SDKのユーザーのアイコンを表示するワイプを有効にする。
 
 フロントカメラを用いたワイプ機能がサポートされており(`LobiAndroidRec::isFaceCaptureSupported()`が`true`)、カメラ映像を使用したワイプを有効にしているにも関わらず、アイコンのワイプが表示される場合、アプリがフロントカメラの取得に失敗していることが考えられます。
+
+### LobiRecorderサービスが使用される場合、されない場合で処理を分けたい
+
+Android 7.0以上の端末の場合、`LobiRecorderサービス`が使用されます。
+`LobiRecorderサービス`が使用されるかは`LobiAndroidRec::shouldUseRecAfterNougat()`によっても取得できます。
+
+> **Note**`shouldUseRecAfterNougat()`は、使用されている端末がAndroid 7.0以上であるかどうかのみチェックしています。
+> `LobiRecorderサービス`が使用可能であるかは[下記](#h2-is-supported-rec-nougat)を参照ください。
+
+<a name="h2-is-supported-rec-nougat"></a>
+
+### LobiRecorderサービスが使用できるLobiアプリが端末にインストールされているか確認したい
+
+Android 7.0以上の端末の場合、`LobiAndroidRec::isSupported()`で判定できます
+(Android 7.0未満の場合では、`IsSupported()`は、端末が録画機能に対応しているかを判定します)。
+
+録画機能を有効にするため、Lobiアプリのインストールを促したい場合、`LobiAndroidRec::showDownloadLobiDialog()`をご使用ください。
+以下のダイアログが表示されます。
+
+<img src="images/android/rec_cocos2dx_download_lobi_dialog.png" width="300px">
+
+ダウンロードボタンが押された場合、PlayストアのLobiダウンロードページへ移動します。
+
+以下のようにご使用ください。
+
+```cpp
+// 録画を使用するボタンが押された場合
+if (LobiAndroidRec::isSupported()) {
+    LobiAndroidRec::prepare();
+} else {
+    LobiAndroidRec::showDownloadLobiDialog();
+}
+```
