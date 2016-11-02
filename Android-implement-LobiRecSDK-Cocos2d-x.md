@@ -386,7 +386,7 @@ void LobiAndroidRec::reset()
 `LobiAndroidRec::prepare()`を行うことで、再び録画処理が可能になります。
 また、動画投稿は`reset()`後でも可能です。
 
-`reset()`により、Android osの画面キャプチャー機能の解放や、LobiRecorderサービスの終了を行います。
+`reset()`により、Android osの画面キャプチャー機能の解放や、LobiRecorderサービスの終了処理を行います。
 
 <a name="5"></a>
 
