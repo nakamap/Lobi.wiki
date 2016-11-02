@@ -493,8 +493,8 @@ Android 7.0以上の端末の場合、`LobiRecBridge.IsSupported()`で判定で�
 
 録画機能を有効にするため、Lobiアプリのインストールを促したい場合、`LobiRecBridge.ShowDownloadLobiDialog()`をご使用ください。
 以下のようなダイアログが表示されます。
-
-![](images/android/rec_unity_lobi_download_dialog.png)  
+  
+<img src="images/android/rec_unity_lobi_download_dialog.png" width="300px">
 
 ダウンロードボタンが押された場合、PlayストアのLobiダウンロードページへ移動します。
 以下のようにご使用ください。
