@@ -497,10 +497,11 @@ Android 7.0以上の端末の場合、`LobiRecBridge.IsSupported()`で判定で�
 <img src="images/android/rec_unity_lobi_download_dialog.png" width="300px">
 
 ダウンロードボタンが押された場合、PlayストアのLobiダウンロードページへ移動します。
+
 以下のようにご使用ください。
 
 ```csharp
-// 録画を使用するボタンが押された場合
+// 録画機能を有効にするボタンが押された場合
 if (LobiRecBridge.IsSupported()) {
     LobiRecBridge.Prepare();
 } else {
