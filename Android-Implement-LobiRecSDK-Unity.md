@@ -8,8 +8,10 @@
     - [プレハブの設置](#h2-put-prefab)
     - [動作確認](#h2-how-to-build)
     
-- [録画機能の実装](#h1-implementaion)  
+- [録画機能の実装](#h1-implementaion)
+	- [録画準備処理(Android 7.0以上に対応する場合)](#h2-prepare)
 	- [録画を開始、終了する](#h2-how-to-record)
+	- [LobiRecorderサービスを終了する(Android 7.0以上に対応する場合)](#h2-finish)
 	- [プレイ動画の投稿画面を表示する](#h2-how-to-post)
 	- [動画一覧画面を表示する](#h2-how-to-list)
 - [FAQ](#h1-faq)
@@ -22,7 +24,8 @@
     - [マルチスレッドレンダリングを有効にして録画したい](#h2-multithreaded-rendering)
     - [Unity 5系に組み込みたい](#h2-unity5)
     - [ワイプの有効/無効を切り替えたい](#h2-wipe)
-
+    - [LobiRecorderサービスが使用される場合、されない場合で処理を分けたい](#h2-should-use-rec-nougat)
+    - [LobiRecorderサービスが使用できるLobiアプリがインストールされているか確認したい](#h2-is-supported-rec-nougat)
 
 ***************************************************************
 
@@ -50,6 +53,13 @@ RecSDK導入に関してお困りのことがありましたら、
 - 端末が録画機能に対応しているかのフラグは**保存せず**、
   常に`LobiRecBridge.IsSupported()`を用いて取得してください。
 - [動作確認端末の一覧](./Android-Unity-Support-Devices)  
+- Android 7.0以上の端末での録画には、バージョン8.9.2以上のLobiアプリに含まれる録画機能サービス(以下、**LobiRecorderサービス**と呼びます)を使用します。
+  - LobiRecorderサービスを使用するためには、ゲーム中に別途処理を追加する必要があります。
+  - LobiRecorderサービスは、Android 7.0以上のすべての端末に対応しています。
+  - LobiRecorderサービスによる録画では、Android 7.0未満で使用される録画機能と以下の点で異なります。ご了承ください。
+    - ゲーム映像でなく、端末の画面の映像を録画します(ステータスバーや通知、コントロールボタンが映像に含まれるようになります)。
+    - マイク音声も必ず録音されます。
+    - ワイプ機能には対応していません。
 
 ## Unity 導入準備
 
@@ -58,6 +68,8 @@ LobiRecSDKではAndroidアプリにゲーム実況録画機能を提供します
 - 対応OS: Android 4.1 またはそれ以降のバージョン  
 - 最小動作OS: Android 2.2（録画はできません）
 - 推奨Unity : 4.3, 4.5, 4.7, 5.0, 5.1, 5.2, 5.3, 5.4
+  - Android 7.0以上に対応している場合、4.3以上のすべての場合に対応できます。
+
 - 動作確認端末 : [一覧](./Android-Unity-Support-Devices)  
 - 事前に用意いただくファイル・情報  
     - Lobi.unitypackage
@@ -98,6 +110,47 @@ LobiRecSDKではAndroidアプリにゲーム実況録画機能を提供します
 
 ## 録画機能の実装
 
+
+<a name="h2-prepare"></a>
+
+### 録画準備処理(Android 7.0以上に対応する場合)
+
+Android 7.0以上の端末での録画は、Lobiアプリに含まれるLobiRecorderサービスを用います。
+LobiRecorderサービスを使用するには、録画開始前に以下のコードを呼ぶ必要があります。
+
+```csharp
+LobiRecBridge.Prepare()
+```
+
+このメソッドにより、Lobiアプリの録画準備画面が開き、以下を行います。
+
+- 録画に必要な端末のパーミッション(`WRITE_EXTERNAL_STORAGE`、`RECORD_AUDIO`)の取得要求
+- 録画に必要なAndroid osの画面キャプチャー機能の使用の要求
+
+上記2点の処理が成功した場合、
+
+```csharp
+LobiRecBridge.IsPrepareRecording()
+```
+
+が`true`を返すようになり、録画処理が可能になります。
+
+この録画処理が可能な状態は、
+- アプリが終了する
+- `LobiRecBridge.Reset()`を呼ぶ
+- 録画処理でエラーが発生する
+
+などが起こると終了します。
+
+そのため以下のように、録画開始前に、録画準備が完了している状態か判定し、
+まだ準備がされていないときは録画準備画面を開くようにしてください。
+
+```csharp
+if (!LobiRecBridge.IsPrepareRecording()) {
+    LobiRecBridge.Prepare();
+}
+```
+
 <a name="h2-how-to-record"></a>
 
 ### 録画を開始、終了する
@@ -135,6 +188,39 @@ public class RecWrapper : object {
 }
 
 ```
+
+LobiRecorderサービスが使用される場合、非対応の機能(マイクの設定やワイプ)に関するメソッドは呼んでも問題ありませんが、ログに`unsupported`という文言が出力されます。
+LobiRecorderサービスが使用されるかは`LobiRecBridge.ShouldUseRecAfterNougat()`により取得できますので、
+LobiRecorderサービス使用時に非対応機能のメソッドを呼ばないようにする場合、
+
+```csharp
+void StartRecoding() {
+	if (!LobiRecBridge.ShouldUseRecAfterNougat()) {
+		... // 7.0未満の場合だけ有効な設定
+	}
+
+	LobiRecBridge.StartCapturing();         // 録画を開始する
+}
+```
+
+のようにしてください。
+
+
+<a name="h2-finish"></a>
+
+### LobiRecorderサービスを終了する(Android 7.0以上に対応する場合)
+
+録画を頻繁に行わない場合、録画終了後に以下のメソッドを使用し、LobiRecorderサービスを終了してください。
+
+```csharp
+LobiRecBridge.Reset()
+```
+
+`LobiRecBridge.Prepare()`を行うことで、再び録画処理が可能になります。
+また、動画投稿は`Reset()`後でも可能です。
+
+`Reset()`により、Android osの画面キャプチャー機能の解放や、LobiRecorderサービスの終了処理を行います
+(ゲームアプリが終了した場合もLobiRecorederサービスは終了します)。
 
 <a name="h2-how-to-post"></a>
 
@@ -387,3 +473,37 @@ Lobi Rec はUnity5に一部対応しています。
 Rec SDKのユーザーのアイコンを表示するワイプを有効にする。
 
 フロントカメラを用いたワイプ機能がサポートされており(`LobiRecBridge.IsFaceCaptureSupported()`が`true`)、カメラ映像を使用したワイプを有効にしているにも関わらず、アイコンのワイプが表示される場合、アプリがフロントカメラの取得に失敗していることが考えられます。
+
+<a name="h2-should-use-rec-nougat"></a>
+
+### LobiRecorderサービスが使用される場合、されない場合で処理を分けたい
+
+Android 7.0以上の端末の場合、`LobiRecorderサービス`が使用されます。
+`LobiRecorderサービス`が使用されるかは`LobiRecBridge.ShouldUseRecAfterNougat()`によっても取得できます。
+
+> **Note** `ShouldUseRecAfterNougat()`は、使用されている端末がAndroid 7.0以上であるかどうかのみチェックしています。
+> `LobiRecorderサービス`が使用可能であるかは[下記](#h2-is-supported-rec-nougat)を参照ください。
+
+<a name="h2-is-supported-rec-nougat"></a>
+
+### LobiRecorderサービスが使用できるLobiアプリがインストールされているか確認したい
+
+Android 7.0以上の端末の場合、`LobiRecBridge.IsSupported()`で判定できます
+(Android 7.0未満の場合では、`IsSupported()`は、端末が録画機能に対応しているかを判定します)。
+
+録画機能を有効にするため、Lobiアプリのインストールを促したい場合、`LobiRecBridge.ShowDownloadLobiDialog()`をご使用ください。
+以下のようなダイアログが表示されます。
+
+
+
+ダウンロードボタンが押された場合、PlayストアのLobiダウンロードページへ移動します。
+以下のようにご使用ください。
+
+```csharp
+// 録画を使用するボタンが押された場合
+if (LobiRecBridge.IsSupported()) {
+    LobiRecBridge.Prepare();
+} else {
+    LobiRecBridge.ShowDownloadLobiDialog();
+}
+```
