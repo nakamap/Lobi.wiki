@@ -277,6 +277,14 @@ else {
 LobiRanking.presentRanking();
 ```
 
+## 組み込みのUIを用いない場合の注意事項
+
+`LobiRankingBridge.PresentRanking();` を使用せずに本ランキング機能をご利用になる場合は、
+ランキング表示画面にLobiへのリンク機能を実装していただく必要がございます。
+
+実装手順はこちらの「Lobi 公認コミュニティ」をご参照ください。
+https://github.com/kayac/Lobi/wiki/Lobi-OfficialCommunity
+
 <a name="cocos2dx"></a>
 
 ## Cocos2d-x
