@@ -1,10 +1,15 @@
 # Lobi Rec SDK、Ranking SDKのご利用に関して
 
-Rec SDK、Ranking SDKは、2016年をもちまして配布を終了いたしました。 ご不明点等ございましたら、お問い合わせください。
+Rec SDK、Ranking SDKは、2016年をもちまして配布を終了いたしました。   
+新規のアプリでご利用いただくことはできません。   
+ご不明点等ございましたら、お問い合わせください。
 
 # すでにSDKを導入いただいている開発者の皆さまへ
 
-今後、アップデートしたRec SDK、Ranking SDKは、Google Driveにて配布いたします。 最新版のSDKをご利用になる場合、 こちらより、 SDKにアクセスするためのGoogleアカウントをご連絡ください。
+今後、アップデートしたRec SDK、Ranking SDKは、Google Driveにて配布いたします。  
+最新版のSDKをご利用になる場合、 [こちら](https://developer.lobi.co/ja/help)より、
+SDKにアクセスするためのGoogleアカウントをご連絡ください。  
+なお、現在SDKを導入いただいていない開発者様への配布は行っておりません。ご了承ください。
 
 [繁體中文](./Home-TW)
 
