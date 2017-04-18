@@ -1,7 +1,6 @@
-アプリから「Lobi 公認コミュニティページ」と「マルチ募集一覧ページ」を開く方法について説明します。
+アプリから「Lobi 公認コミュニティページ」を開く方法について説明します。
 
  - [Lobi 公認コミュニティ](#1)
- - [Lobi マルチ募集一覧](#2)
 
 <a name="1"></a>
 # Lobi 公認コミュニティ
@@ -104,14 +103,14 @@ public class CommunityBridge : object {
             
 			if (launchIntent == null) {
 				// Lobi is not installed
-				Application.OpenURL("https://web.lobi.co/special/community-lp/<ゲームページID>?backScheme=<ゲームを起動するためのスキーム>");
+				Application.OpenURL("https://web.lobi.co/special/community-lp/<ゲームページID>");
 			} else {
 				// Lobi is installed
 				launchIntent.Dispose();
 				using (AndroidJavaObject gamePageIntent = new AndroidJavaObject("android.content.Intent"))
 				using (AndroidJavaClass uri = new AndroidJavaClass("android.net.Uri")) {
 					gamePageIntent.Call<AndroidJavaObject>("setAction", "android.intent.action.VIEW");
-					gamePageIntent.Call<AndroidJavaObject>("setData", uri.CallStatic<AndroidJavaObject>("parse", "lobi://game_community?gameId=<ゲームページID>&backScheme=<ゲームを起動するためのスキーム>"));
+					gamePageIntent.Call<AndroidJavaObject>("setData", uri.CallStatic<AndroidJavaObject>("parse", "lobi://game_community?gameId=<ゲームページID>"));
 					currentActivity.Call ("startActivity", gamePageIntent);
 				}
 			}
@@ -157,18 +156,3 @@ void OpenOfficialCommunity_ios()
 	}
 }
 ```
-
-<a name="2"></a>
-# Lobi マルチ募集一覧
-
-Lobi 公認コミュニティのコードの
-
-```
-"...<ゲームページID>"
-```
-を
-
-```
-"...<ゲームページID>&page=multiplay"
-```
-に変更すると、Lobi マルチ募集一覧ページを開くことができます。
