@@ -76,25 +76,41 @@ Androidでは、Lobiアプリ起動のために必要な設定は特にありま
 ### Androidの実装サンプル
  
 ```java
-// Lobiチームよりご案内した<ゲームページID>と<ゲームを起動するためのスキーム>を設定してください。
-private static final String LOBI_GAMEPAGE_ID = "<ゲームページID>";
- 
-public static void openOfficialCommunity(Context context) {
-    PackageManager packageManager = context.getPackageManager();
-    Intent launchIntent = packageManager.getLaunchIntentForPackage("com.kayac.nakamap");
+    /** Lobiチームよりご案内した <ゲームページID> を設定してください */
+    private static final String LOBI_GAME_PAGE_ID = "<ゲームページID>";
+    
+    /** 公認コミュニティ Lobi web URL */
+    private static final String LOBI_WEB_URL = "https://web.lobi.co/special/community-lp/%s";
+    
+    /** 公認コミュニティ URL Scheme */
+    private static final String LOBI_URL_SCHEME = "lobi://game_community?gameId=%s";
+    
+    /** Lobiアプリのインストールチェックに使用するパッケージ情報 */
+    private static final String LOBI_APP_PACKAGE = "com.kayac.nakamap";
 
-    final String uri;
-    if (launchIntent == null) {
-        // Lobi is not installed
-       uri = String.format("https://web.lobi.co/special/community-lp/%s", LOBI_GAMEPAGE_ID);
-    } else {
-        // Lobi is installed
-       uri = String.format("lobi://game_community?gameId=%s", LOBI_GAMEPAGE_ID);
+    /**
+     * 公認コミュニティページを表示する<br>
+     * Lobiアプリがインストール済みであれば、Lobiアプリで、
+     * Lobiアプリが未インストールであれば、Webブラウザで公認コミュニティを表示する
+     *
+     * @param context Activity Context
+     */
+    public static void openOfficialCommunity(Context context) {
+        PackageManager packageManager = context.getPackageManager();
+        Intent launchIntent = packageManager.getLaunchIntentForPackage(LOBI_APP_PACKAGE);
+
+        String uri;
+        if (launchIntent == null) {
+            // Lobiアプリ未インストール
+            uri = String.format(LOBI_WEB_URL, LOBI_GAME_PAGE_ID);
+        } else {
+            // Lobiアプリインストール済み
+            uri = String.format(LOBI_URL_SCHEME, LOBI_GAME_PAGE_ID);
+        }
+
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(uri));
+        ContextCompat.startActivity(context, intent, null);
     }
-    context.startActivity(new Intent(
-            Intent.ACTION_VIEW, 
-            Uri.parse(uri)));
-}
 ```
  
 ---
