@@ -87,20 +87,4 @@
 - [Unity向けLobi チャットの実装・導入方法(iOS)](./iOS-Implement-LobiChatSDK-Unity)
 - [Unity向けLobi チャットの実装・導入方法(Android)](./Android-Implement-LobiChatSDK-Unity)
 
-----
-
-<a name="4"></a>
-# 他のフレームワークの紹介
-
-## Lobi ランキング
-
-iOS / Android 両プラットフォームで見られるゲームランキングを提供します。  
-
-[Lobi ランキングでできる事もっと詳しく！](./About-LobiRankingSDK)  
-
-## Lobi Rec
-
-ゲーム実況録画機能を提供します。  
-
-[Lobi Recでできる事もっと詳しく！](./About-LobiRecSDK)  
 
