@@ -54,7 +54,3 @@ Lobi SDKの動作には、`AndroidManifest.xml`の編集が必要です。
     </intent-filter>
 </activity>
 ```
-
-## 各種機能の実装
- - [Ranking機能の実装 (Android Unity)](./Android-Implement-LobiRankingSDK-Unity)
- - [Rec機能の実装 (Anroid Unity)](./Android-Implement-LobiRecSDK-Unity)
