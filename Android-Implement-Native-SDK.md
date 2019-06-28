@@ -30,7 +30,7 @@ Lobi SDKの動作には、`AndroidManifest.xml`の編集が必要です。
         android:resource="@xml/provider_paths" />
 </provider>
 
-<!-- Client Id (ChatSDKテスト環境用) -->
+<!-- Client Id -->
 <meta-data
     android:name="com.kayac.lobi.sdk.clientId"
     android:value="[Client Id]" />
