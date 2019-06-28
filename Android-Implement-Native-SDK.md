@@ -14,13 +14,15 @@
 Lobi SDKの動作には、`AndroidManifest.xml`の編集が必要です。
 
 組み込み先アプリの`AndroidManifest.xml`に以下を追加して下さい。
+なお、[developer登録の際に作成した](Android-Introduction-LobiSDK#lobi-developer-%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E7%99%BB%E9%8C%B2)Client IDが必要です。
 
-※ [developer登録の際に作成した](Android-Introduction-LobiSDK#lobi-developer-%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E7%99%BB%E9%8C%B2)Client IDが必要です。
+※ [組み込み先アプリのpackage name]、[Client Id]をそれぞれ置き換えてください。
 
+```xml
 <!-- Chat SDKで使用するFileProvider -->
 <provider
     android:name="android.support.v4.content.FileProvider"
-    android:authorities="[package name].lobichatfileprovider"
+    android:authorities="[組み込み先アプリのpackage name].lobichatfileprovider"
     android:exported="false"
     android:grantUriPermissions="true">
     <meta-data
@@ -31,7 +33,7 @@ Lobi SDKの動作には、`AndroidManifest.xml`の編集が必要です。
 <!-- Client Id (ChatSDKテスト環境用) -->
 <meta-data
     android:name="com.kayac.lobi.sdk.clientId"
-    android:value="f92bd261db0bf4a1cf277fcee37d26d07d1e06ec" />
+    android:value="[Client Id]" />
 
 <!-- Chat SDKのActivityを起動するintent filter -->
 <activity android:name="com.kayac.lobi.sdk.activity.RootActivity">
@@ -39,7 +41,7 @@ Lobi SDKの動作には、`AndroidManifest.xml`の編集が必要です。
         <action android:name="android.intent.action.VIEW" />
         <category android:name="android.intent.category.DEFAULT" />
         <category android:name="android.intent.category.BROWSABLE" />
-        <data android:scheme="nakamapapp-f92bd261db0bf4a1cf277fcee37d26d07d1e06ec" />
+        <data android:scheme="nakamapapp-[Client Id]" />
     </intent-filter>
 </activity>
 ```
