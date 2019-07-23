@@ -127,8 +127,6 @@ void CreateGroupWithGroupExIdCallback(string message) {
 - 作成したチャットグループを表示すること。
 - 初回起動時にグループ一覧上に利用規約に同意する画面が表示されていること。　
 
-<a name="6"></a>
-
 <a name="4.1"></a>
 
 ## プログラムの実装 - external idをつかったサインアップ
@@ -175,6 +173,16 @@ void SignupWithBaseNameCallback(string message){
 
 LobiAPIの詳細な利用方法は、こちらの[ドキュメント](http://kayac.github.io/Lobi/iOS/LobiSDK/LobiReference/Classes/LobiAPI.html)を参照してください。
 
+<a name="6"></a>
+
+## プログラムの実装 - フレンドの設定
+
+SDK内のフレンドを設定する方法です。
+
+```
+string[] friendsList = new string[] {"exid-1","exid-2"};
+LobiChatBridge.SetFriendsList(friendsList);
+```
 
 <a name="7"></a>
 
